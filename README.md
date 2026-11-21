@@ -1,0 +1,107 @@
+# Bhav · भाव
+
+**Sahi bhav. Sahi samay.** Mandi intelligence for Uttar Pradesh farmers, built on a year of real Agmarknet data.
+The concept and evidence are in [CONCEPT.md](CONCEPT.md); how it was built, step by step, is in [docs/GUIDEBOOK.md](docs/GUIDEBOOK.md); hackathon form text is in [FORM_ANSWERS.md](FORM_ANSWERS.md).
+
+```
+bhav/
+  app/            FastAPI backend (money engine, Pulse inference, slip audit, Atlas, WhatsApp/IVR channels, Claude language layer)
+  static/         Web app (vanilla JS on the shared design system; liquid glass on navigation only)
+  mobile/         Native Android/iOS app (Expo SDK 58, React Native)
+  design/         Single-source design system: tokens, icons, strings, logo generator
+  collectors/     Agmarknet 2.0 public-API collector (daily, resumable)
+  ml/             build_dataset.py -> train.py -> opportunity.py
+  tests/          22 pytest tests (money maths, slip audit, parsing, channels, API)
+  submission/     one-pager PDF, screenshots, demo video, architecture, make_zip.py
+  data/           raw extracts + processed parquet (rebuildable)
+  models/         pulse.joblib, metrics.json, tide.json, season.json, opportunity.json
+```
+
+**Shareable demo links:** `http://localhost:8000/?d=Kannuj&c=Potato&n=Ramu&lang=hi&q=50#home` pre-fills district, crop, name, language and quantity (`theme=dark`, `still=1` for screenshots).
+
+**Tests:** `python -m pytest -q`
+
+## WhatsApp and phone (IVR)
+
+Farmers can use Bhav without the app. Both channels share one brain (`app/channels.py`) and remember each phone number's crop, quantity and district, so the next day one word, *भाव*, is enough.
+
+| Channel | Webhook | Notes |
+|---|---|---|
+| WhatsApp | `POST /whatsapp` | Twilio WhatsApp format (`From`, `Body`), replies in TwiML |
+| Phone call | `POST /ivr/voice`, `POST /ivr/answer` | Twilio Voice: listens in Hindi (`hi-IN` speech), answers aloud |
+| Simulator | `POST /api/chat`, web app → **व्हाट्सऐप** tab | Test both flows without any account; the phone button speaks the answer |
+
+To go live, expose the server (e.g. `ngrok http 8000`) and paste the HTTPS URLs into a Twilio WhatsApp sandbox and a Twilio phone number.
+
+**Submission pack:** `python submission/make_zip.py` builds `submission/Bhav_submission.zip` (under 20 MB).
+
+## 1 · Run the backend + web app
+
+```powershell
+cd bhav
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Open http://localhost:8000. Startup takes about 15 seconds; it also pulls any missing recent days from Agmarknet.
+For real liquid-glass refraction use Chrome or Edge; other browsers get frosted glass.
+
+Optional `bhav/.env`:
+
+```
+ANTHROPIC_API_KEY=...      # Claude: free-text Hindi parsing, spoken-style answers, Parchi slip reading
+BHAV_DISABLE_LLM=1         # force offline rules (bad venue Wi-Fi)
+```
+
+## 2 · Android app
+
+**Option A: Expo Go (tested on a Pixel 10 emulator, Android).** Install *Expo Go* from the Play Store, then:
+
+```powershell
+cd bhav/mobile
+npx expo start
+```
+
+Scan the QR code. The phone must be on the same Wi-Fi as the PC running the backend. Inside the app, tap ⚙ and set the server to `http://<your-PC-IP>:8000` (default `http://192.172.1.143:8000`, set in `mobile/app.json → extra.apiUrl`). Windows may ask to allow Python through the firewall on private networks. Allow it.
+
+**Option B: a standalone APK.** On Windows, React Native's native C++ build creates paths over 260 characters, so it needs Windows long paths enabled first (admin PowerShell, then reboot):
+
+```powershell
+New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
+```
+
+Then build from a short folder (e.g. a copy at `C:\b`): `npx expo prebuild -p android` followed by `cd android; .\gradlew assembleRelease`, with `JAVA_HOME` set to Android Studio's `jbr`. Alternatively, `npx eas-cli build -p android --profile preview` builds it in Expo's cloud (free Expo account).
+
+## Design system (one source, both apps)
+
+```
+design/tokens.json   colours (light + dark), type scale, spacing, radii, motion
+design/icons.json    43 line icons (24×24, 1.75 stroke)
+design/strings.json  every UI string in हिन्दी and English (168 keys)
+design/build.py      generates static/css/tokens.css, static/js/{icons,strings}.js,
+                     mobile/src/design/{tokens,icons,strings}.ts
+```
+
+Edit the JSON, then run `python design/build.py`. Components live in `static/js/ui.js` (web) and `mobile/src/kit.tsx` (Android). Both apps show every element on **Settings → Design system**.
+
+Settings in both apps: district, main crop, usual quantity, units (quintal or bori), commission, market fee, labour, app language, answer language (हिन्दी, English, भोजपुरी, अवधी — the last two need Claude), read aloud, theme (system, light or dark), Liquid Glass (full, reduced or off), text size, and reduce motion.
+
+## 3 · Refresh data and retrain
+
+```powershell
+python collectors/agmarknet_daily.py --days 365   # resumable, ~1 request / 2 s
+python ml/build_dataset.py
+python ml/train.py
+python ml/opportunity.py
+```
+
+## Data sources
+
+Agmarknet 2.0 public API (Directorate of Marketing & Inspection), data.gov.in AGMARKNET daily feed, UPAG (DA&FW) state-monthly prices and MSP. All re-used under the [Government Open Data License – India](https://www.data.gov.in/Godl). Historical extracts via [herrrickshaw/india-mandi-arrivals](https://github.com/herrrickshaw/india-mandi-arrivals) and [herrrickshaw/agri-commodity-tracker](https://github.com/herrrickshaw/agri-commodity-tracker).
+
+## Design rules
+
+- The LLM never does arithmetic. `engine.py` computes every rupee; Claude only parses, explains and reads slips.
+- Mandi reports older than 4 days are excluded from advice and from distress alerts.
+- Mandis far from the state's typical price for a crop are treated as a different variety, not a real option.
+- Pulse publishes its held-out error, and shrinks its median to "price stays" when it can't beat it.

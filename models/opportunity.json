@@ -1,0 +1,79 @@
+{
+ "method": "How much money is left on the table by selling at the home-district mandi?",
+ "radius_km": 150,
+ "freight_rs_per_q_km": 0.65,
+ "period": [
+  "2025-11-30",
+  "2026-11-20"
+ ],
+ "observations": 71193,
+ "by_crop": {
+  "Mustard": {
+   "n": 5124,
+   "mean_gain_rs_q": 534.6,
+   "median_gain_rs_q": 156.3,
+   "mean_gain_pct": 8.38,
+   "median_gain_pct": 2.35,
+   "caveat": "Upper bound: includes variety/grade differences between mandis.",
+   "share_days_gain_over_5pct": 0.353,
+   "share_home_is_best": 0.306,
+   "gain_on_50q_rs": 26728
+  },
+  "Onion": {
+   "n": 10100,
+   "mean_gain_rs_q": 348.7,
+   "median_gain_rs_q": 242.1,
+   "mean_gain_pct": 25.24,
+   "median_gain_pct": 17.09,
+   "caveat": "Upper bound: includes variety/grade differences between mandis.",
+   "share_days_gain_over_5pct": 0.674,
+   "share_home_is_best": 0.253,
+   "gain_on_50q_rs": 17436
+  },
+  "Paddy": {
+   "n": 11863,
+   "mean_gain_rs_q": 453.2,
+   "median_gain_rs_q": 302.9,
+   "mean_gain_pct": 20.62,
+   "median_gain_pct": 13.04,
+   "caveat": "Upper bound: includes variety/grade differences between mandis.",
+   "share_days_gain_over_5pct": 0.687,
+   "share_home_is_best": 0.171,
+   "gain_on_50q_rs": 22658
+  },
+  "Potato": {
+   "n": 13862,
+   "mean_gain_rs_q": 230.2,
+   "median_gain_rs_q": 185.1,
+   "mean_gain_pct": 38.06,
+   "median_gain_pct": 28.29,
+   "caveat": "Upper bound: includes variety/grade differences between mandis.",
+   "share_days_gain_over_5pct": 0.793,
+   "share_home_is_best": 0.139,
+   "gain_on_50q_rs": 11510
+  },
+  "Tomato": {
+   "n": 10912,
+   "mean_gain_rs_q": 534.9,
+   "median_gain_rs_q": 423.2,
+   "mean_gain_pct": 40.32,
+   "median_gain_pct": 24.39,
+   "caveat": "Upper bound: includes variety/grade differences between mandis.",
+   "share_days_gain_over_5pct": 0.748,
+   "share_home_is_best": 0.184,
+   "gain_on_50q_rs": 26745
+  },
+  "Wheat": {
+   "n": 19332,
+   "mean_gain_rs_q": 78.9,
+   "median_gain_rs_q": 66.4,
+   "mean_gain_pct": 3.22,
+   "median_gain_pct": 2.67,
+   "caveat": "Upper bound: includes variety/grade differences between mandis.",
+   "share_days_gain_over_5pct": 0.241,
+   "share_home_is_best": 0.205,
+   "gain_on_50q_rs": 3943
+  }
+ },
+ "overall_mean_gain_pct": 22.08
+}

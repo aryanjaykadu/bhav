@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0.15" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset=".5" stop-color="#FF9F45"/><stop offset="1" stop-color="#F0603A"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#FFEEC4" stop-opacity=".55"/><stop offset="1" stop-color="#FFEEC4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DBE6E"/><stop offset="1" stop-color="#0F5E33"/></linearGradient>
+    <clipPath id="sq"><rect width="512" height="512" rx="115"/></clipPath>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5A1E00" flood-opacity=".4"/></filter>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="512" height="512" fill="url(#sky)"/>
+    <circle cx="358.4" cy="307.2" r="168.96" fill="url(#glow)"/>
+    <circle cx="358.4" cy="307.2" r="84.48" fill="#FFF4D6"/>
+    <polygon points="0.0,334.8 16.0,332.7 32.0,330.7 48.0,328.8 64.0,327.0 80.0,325.4 96.0,323.8 112.0,322.4 128.0,321.1 144.0,320.1 160.0,319.2 176.0,318.4 192.0,317.9 208.0,317.6 224.0,317.4 240.0,317.5 256.0,317.8 272.0,318.2 288.0,318.9 304.0,319.7 320.0,320.8 336.0,322.0 352.0,323.3 368.0,324.8 384.0,326.5 400.0,328.2 416.0,330.1 432.0,332.1 448.0,334.1 464.0,336.2 480.0,338.3 496.0,340.5 512.0,342.6 512,512 0,512" fill="url(#field)"/>
+    <g stroke="#fff" stroke-opacity=".23" stroke-width="4" clip-path="url(#sq)"><line x1="358.4" y1="327.9" x2="-11.5" y2="512" /><line x1="358.4" y1="327.9" x2="183.0" y2="512" /><line x1="358.4" y1="327.9" x2="377.6" y2="512" /><line x1="358.4" y1="327.9" x2="572.2" y2="512" /><line x1="358.4" y1="327.9" x2="766.7" y2="512" /></g>
+    <text x="215.04" y="340.48" text-anchor="middle" font-family="Noto Sans Devanagari, Nirmala UI, sans-serif" font-weight="700" font-size="236" fill="#fff" filter="url(#sh)">भ</text>
+  </g>
+</svg>

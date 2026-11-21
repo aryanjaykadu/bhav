@@ -1,0 +1,21 @@
+# secrets and personal data
+.env
+.env.*
+data/channel_users.json
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# mobile build output
+mobile/node_modules/
+mobile/android/
+mobile/ios/
+mobile/.expo/
+
+# logs and bulky rebuildable files
+*.log
+data/raw/tracker_mandi_prices_snapshot.csv
+submission/Bhav_submission.zip
+submission/Bhav_android_demo.mp4

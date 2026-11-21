@@ -1,0 +1,50 @@
+date,commodity,state,district,market,mkt_id,arrival_t,modal_price
+2026-03-04,Paddy(Common),Uttar Pradesh,Amethi,Sultanpur APMC,659,29.64,2050.0
+2026-03-04,Paddy(Common),Uttar Pradesh,Badaun,Dataganj APMC,1792,25.21,2275.0
+2026-03-04,Paddy(Common),Uttar Pradesh,Bahraich,Bahraich APMC,299,30.50,2050.0
+2026-03-04,Paddy(Common),Uttar Pradesh,Basti,Basti APMC,662,25.00,2100.0
+2026-03-04,Paddy(Common),Uttar Pradesh,Prayagraj,Sirsa APMC,1749,8.50,2150.0
+2026-03-04,Paddy(Common),Uttar Pradesh,Siddharth Nagar,Sahiyapur APMC,1740,30.00,2120.0
+2026-03-04,Paddy(Common),Uttar Pradesh,Varanasi,Varanasi APMC,327,20.42,2150.0
+2026-03-04,Wheat,Uttar Pradesh,Kanpur,Kanpur(Grain) APMC,311,21.00,2380.0
+2026-03-04,Wheat,Uttar Pradesh,Kaushambi,Bharwari APMC,1766,29.50,2430.0
+2026-03-04,Wheat,Uttar Pradesh,Mahoba,Mahoba APMC,797,15.90,2373.3
+2026-03-04,Onion,Uttar Pradesh,Gorakhpur,Gorakhpur APMC,307,30.00,1200.0
+2026-03-04,Onion,Uttar Pradesh,Saharanpur,Saharanpur APMC,321,67.00,1081.12
+2026-03-04,Potato,Uttar Pradesh,Agra,Achnera APMC,2194,40.00,400.0
+2026-03-04,Potato,Uttar Pradesh,Agra,Agra APMC,297,25.00,500.0
+2026-03-04,Potato,Uttar Pradesh,Agra,Samsabad APMC,2198,35.00,600.0
+2026-03-04,Potato,Uttar Pradesh,Badaun,Bisoli APMC,2213,69.50,1100.0
+2026-03-04,Potato,Uttar Pradesh,Badaun,Shahaswan APMC,2216,6.00,800.0
+2026-03-04,Potato,Uttar Pradesh,Badaun,Ujhani APMC,1744,16.00,450.0
+2026-03-04,Potato,Uttar Pradesh,Barabanki,Barabanki APMC,301,426.40,700.0
+2026-03-04,Potato,Uttar Pradesh,Barabanki,Safdarganj APMC,1760,108.70,700.0
+2026-03-04,Potato,Uttar Pradesh,Bulandshahar,Buland Shahr APMC,647,26.50,450.0
+2026-03-04,Potato,Uttar Pradesh,Bulandshahar,Divai APMC,1781,13.00,800.0
+2026-03-04,Potato,Uttar Pradesh,Bulandshahar,Jahangirabad APMC,2182,44.00,450.0
+2026-03-04,Potato,Uttar Pradesh,Etawah,Jasvantnagar APMC,1770,20.00,500.0
+2026-03-04,Potato,Uttar Pradesh,Fatehpur,Fatehpur APMC,795,26.24,600.0
+2026-03-04,Potato,Uttar Pradesh,Firozabad,Shikohabad APMC,1758,41.00,500.0
+2026-03-04,Potato,Uttar Pradesh,Firozabad,Sirsaganj APMC,2204,230.00,500.0
+2026-03-04,Potato,Uttar Pradesh,Hathras,Haathras APMC,1730,80.00,500.0
+2026-03-04,Potato,Uttar Pradesh,Hathras,Shadabad APMC,2200,19.00,500.0
+2026-03-04,Potato,Uttar Pradesh,Kannuj,Chhibramau APMC,4665,44.00,500.0
+2026-03-04,Potato,Uttar Pradesh,Kannuj,Kannauj APMC,1718,5.00,500.0
+2026-03-04,Potato,Uttar Pradesh,Kasganj,Kasganj APMC,1139,449.50,501.94
+2026-03-04,Potato,Uttar Pradesh,Mainpuri,Ghiraur APMC,1757,14000.00,315.93
+2026-03-04,Potato,Uttar Pradesh,Mainpuri,Mainpuri APMC,316,660.00,500.0
+2026-03-04,Potato,Uttar Pradesh,Mathura,Mathura APMC,653,5.00,800.0
+2026-03-04,Potato,Uttar Pradesh,Meerut,Mawana APMC,2178,22.00,627.27
+2026-03-04,Potato,Uttar Pradesh,Saharanpur,Saharanpur APMC,321,167.50,322.1
+2026-03-04,Potato,Uttar Pradesh,Sambhal,Bhehjoi APMC,1786,15.00,400.0
+2026-03-04,Potato,Uttar Pradesh,Sambhal,Sambhal APMC,1788,744.90,498.58
+2026-03-04,Potato,Uttar Pradesh,Shahjahanpur,Jalalabad APMC,1789,20.00,500.0
+2026-03-04,Potato,Uttar Pradesh,Shahjahanpur,Powayan APMC,4684,69.62,500.0
+2026-03-04,Potato,Uttar Pradesh,Sitapur,Mehmoodabad APMC,1774,26.00,610.0
+2026-03-04,Potato,Uttar Pradesh,Varanasi,Varanasi APMC,327,12.20,800.0
+2026-03-04,Tomato,Uttar Pradesh,Amroha,Amroha APMC,1140,21.40,1000.0
+2026-03-04,Tomato,Uttar Pradesh,Ayodhya,Ayodhya APMC,4681,30.00,1300.0
+2026-03-04,Tomato,Uttar Pradesh,Barabanki,Barabanki APMC,301,1.40,1300.0
+2026-03-04,Tomato,Uttar Pradesh,Ghazipur,Yusufpur APMC,2241,10.00,400.0
+2026-03-04,Tomato,Uttar Pradesh,Khiri (Lakhimpur),Mohammdi APMC,1968,51.50,800.0
+2026-03-04,Tomato,Uttar Pradesh,Meerut,Mawana APMC,2178,2.40,1200.0

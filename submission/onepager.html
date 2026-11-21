@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bhav — one-pager</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Noto+Sans+Devanagari:wght@400..700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans Devanagari",sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:14mm 14mm 12mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.hero{display:flex;align-items:center;gap:16px;margin-bottom:6mm}
+.hero img{width:64px;height:64px;border-radius:15px}
+h1{font-size:34px;letter-spacing:-.03em;margin:0;line-height:1}
+h1 span{color:#1E7F4B}
+.tag{font-size:15px;color:#6E6E73;margin-top:4px}
+.band{border-radius:18px;padding:16px 18px;color:#fff;background:linear-gradient(135deg,#F0A04B,#9A5320);margin-bottom:5mm}
+.band b{font-size:17px}
+.band p{margin:6px 0 0;font-size:13.5px;line-height:1.5;opacity:.95}
+h2{font-size:15px;margin:5mm 0 2.5mm;letter-spacing:-.01em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border-radius:14px;background:#F2F2F7;padding:12px 14px}
+.stat .n{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.stat .l{font-size:11.5px;color:#6E6E73;line-height:1.35;margin-top:2px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:12.5px;line-height:1.45}
+.feat div{padding-left:12px;border-left:3px solid #1E7F4B}
+.feat b{display:block;font-size:13px}
+.shots{display:grid;grid-template-columns:1.9fr 1fr 1fr;gap:10px;align-items:start}
+.shots img{width:100%;height:78mm;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 6px 20px -10px rgba(0,0,0,.35);border:1px solid #E5E5EA}
+.foot{position:absolute;left:14mm;right:14mm;bottom:8mm;font-size:10px;color:#8E8E93;display:flex;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid #E5E5EA}
+td.r,th.r{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:14px;background:#F7F7FA;padding:12px 14px;font-size:12.5px;line-height:1.5}
+.box ul{margin:4px 0 0;padding-left:16px}
+.arch{width:100%;border-radius:12px;border:1px solid #E5E5EA}
+</style></head>
+<body>
+<section class="page">
+  <div class="hero"><img src="../static/brand/mark.svg" alt=""><div><h1>Bhav <span>· भाव</span></h1><div class="tag">Sahi bhav. Sahi samay. — the right price, at the right time, in the farmer's own words.</div></div></div>
+  <div class="band"><b>Farmer Market Price Intelligence · Mandi Advisory · Uttar Pradesh</b>
+    <p>A farmer asks by WhatsApp, a phone call or the app, in Hindi: "आलू आज बेचूँ या रुकूँ?" Bhav answers with the mandi that puts the most money in hand after freight and fees, whether to sell or hold, the MSP that applies, and warnings when a mandi is flooded. It runs today on live government data.</p></div>
+
+  <h2>What a year of real Agmarknet data says</h2>
+  <div class="grid3">
+    <div class="stat"><div class="n">₹303/q</div><div class="l">paddy: median extra in the best mandi within 150 km vs home district, after freight</div></div>
+    <div class="stat"><div class="n">₹185/q</div><div class="l">potato — and ₹66/q even for wheat, the most uniform crop</div></div>
+    <div class="stat"><div class="n">34</div><div class="l">UP districts where common paddy trades below the new ₹2,441 MSP right now</div></div>
+  </div>
+  <p style="font-size:12px;color:#6E6E73;margin:6px 0 0">161,090 daily reports · 258 mandis · 6 crops · Nov 2025 → Nov 2026. Nobody can call tomorrow's price (our model doesn't beat "today's price stays"), so Bhav gives an honest range and puts the money where it's knowable: <b>where</b> you sell.</p>
+
+  <h2>What it does</h2>
+  <div class="feat">
+    <div><b>Markets — money in hand</b>Ranks every mandi within 160 km after the cheapest vehicle, commission, market fee and labour. Flags the "quote trap".</div>
+    <div><b>Prices — honest ranges</b>Calibrated 7/14/28-day ranges (≈80% of real outcomes fall inside) and the best month to sell. Says when it can't tell.</div>
+    <div><b>Slip — audit the parchi</b>Photograph the sale slip: weight vs bags, the maths, every cut and the rate vs the official price. Shows the shortfall in rupees.</div>
+    <div><b>WhatsApp & phone</b>Remembers each farmer's crop and district: next morning one word — "भाव" — is enough. IVR answers in spoken Hindi.</div>
+    <div><b>Share a truck</b>Pool neighbours into one vehicle; everyone's freight per quintal drops.</div>
+    <div><b>Atlas — for government</b>Live district map of below-MSP selling and arrival surges, ranked into procurement-centre priorities.</div>
+  </div>
+
+  <h2>It already runs</h2>
+  <div class="shots">
+    <img src="screenshots/web-1-home.png" alt="">
+    <img src="screenshots/android-3-markets.png" alt="">
+    <img src="screenshots/android-6-slip.png" alt="">
+  </div>
+  <div class="foot"><span>Bhav · भाव</span><span>Data: Agmarknet (DMI), UPAG (DA&amp;FW), data.gov.in — Government Open Data License – India</span><span>1 / 2</span></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">How it's built</h2>
+  <img class="arch" src="architecture.svg" alt="architecture">
+
+  <div class="two" style="margin-top:5mm">
+    <div class="box"><b>Trust by design</b><ul>
+      <li>All rupee maths is deterministic code; the AI never invents a number.</li>
+      <li>Every price shows its mandi and date; reports older than 4 days are excluded.</li>
+      <li>Variety/grade outliers are filtered before ranking.</li>
+      <li>Says "no MSP" plainly for potato, onion and tomato.</li>
+      <li>Publishes its own error rate; abstains when data is thin.</li></ul></div>
+    <div class="box"><b>Design</b><ul>
+      <li>One design system (tokens, 45 icons, 191 हिन्दी/English strings) drives web and Android.</li>
+      <li>Each crop has its own colour; the home sky follows the time of day.</li>
+      <li>Liquid glass only on navigation; animations on the GPU / UI thread.</li>
+      <li>Settings: language, answer language (हिन्दी, English, भोजपुरी, अवधी), costs, theme, glass, text size.</li></ul></div>
+  </div>
+
+  <h2>Model card (held-out last 45 days)</h2>
+  <table><tr><th>Horizon</th><th class="r">Error if "price stays"</th><th class="r">Range coverage (target 80%)</th><th class="r">Direction right on big moves</th></tr>
+    <tr><td>7 days</td><td class="r">₹68/q</td><td class="r">78%</td><td class="r">54%</td></tr>
+    <tr><td>14 days</td><td class="r">₹120/q</td><td class="r">82%</td><td class="r">48%</td></tr>
+    <tr><td>28 days</td><td class="r">₹180/q</td><td class="r">77%</td><td class="r">72%</td></tr></table>
+
+  <div class="two" style="margin-top:5mm">
+    <div class="box"><b>Built so far</b><ul>
+      <li>Live collector for the public Agmarknet API (a year back-filled).</li>
+      <li>FastAPI engine, Pulse model, slip audit, Atlas.</li>
+      <li>WhatsApp + IVR webhooks with an in-app simulator.</li>
+      <li>Web app and Expo Android app; 22 automated tests.</li></ul></div>
+    <div class="box"><b>On hackathon day</b><ul>
+      <li>Connect a real WhatsApp number and a phone line (Twilio/Exotel).</li>
+      <li>Field-test slip reading on real parchis; Bhojpuri/Awadhi voice.</li>
+      <li>Ship the Android APK; road distances instead of straight-line.</li>
+      <li>Price alerts: "tell me when Sitapur crosses ₹900".</li></ul></div>
+  </div>
+  <div class="foot"><span>Bhav · भाव</span><span>Paddy MSP ₹2,441 (KMS 2026-27, Cabinet 13 May 2026) · Wheat ₹2,585 · Mustard ₹6,200 (RMS 2026-27)</span><span>2 / 2</span></div>
+</section>
+</body></html>

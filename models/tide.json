@@ -1,0 +1,50 @@
+{
+ "Mustard": {
+  "n": 8833,
+  "same_day_prem_pct_per_doubling": -0.05,
+  "next_week_pct_per_doubling": 0.05,
+  "surge_days_prem_pct": -1.18,
+  "normal_days_prem_pct": 0.28,
+  "surge_n": 1610
+ },
+ "Onion": {
+  "n": 16175,
+  "same_day_prem_pct_per_doubling": 0.06,
+  "next_week_pct_per_doubling": -0.06,
+  "surge_days_prem_pct": -0.96,
+  "normal_days_prem_pct": 1.19,
+  "surge_n": 2360
+ },
+ "Paddy": {
+  "n": 23491,
+  "same_day_prem_pct_per_doubling": -0.56,
+  "next_week_pct_per_doubling": 0.08,
+  "surge_days_prem_pct": 0.0,
+  "normal_days_prem_pct": 0.77,
+  "surge_n": 6181
+ },
+ "Potato": {
+  "n": 31772,
+  "same_day_prem_pct_per_doubling": -0.17,
+  "next_week_pct_per_doubling": -0.06,
+  "surge_days_prem_pct": 4.27,
+  "normal_days_prem_pct": 4.02,
+  "surge_n": 5070
+ },
+ "Tomato": {
+  "n": 18198,
+  "same_day_prem_pct_per_doubling": -0.08,
+  "next_week_pct_per_doubling": -0.45,
+  "surge_days_prem_pct": -8.15,
+  "normal_days_prem_pct": -0.18,
+  "surge_n": 2577
+ },
+ "Wheat": {
+  "n": 47149,
+  "same_day_prem_pct_per_doubling": -0.05,
+  "next_week_pct_per_doubling": 0.04,
+  "surge_days_prem_pct": 0.06,
+  "normal_days_prem_pct": 0.32,
+  "surge_n": 8719
+ }
+}

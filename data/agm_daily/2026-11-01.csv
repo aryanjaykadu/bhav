@@ -1,0 +1,11 @@
+date,commodity,state,district,market,mkt_id,arrival_t,modal_price
+2026-11-01,Wheat,Uttar Pradesh,Agra,Khairagarh APMC,2195,2.00,2675.0
+2026-11-01,Mustard,Uttar Pradesh,Agra,Khairagarh APMC,2195,3.00,8600.0
+2026-11-01,Onion,Uttar Pradesh,Agra,Samsabad APMC,2198,1.00,3200.0
+2026-11-01,Potato,Uttar Pradesh,Agra,Khairagarh APMC,2195,20.00,550.0
+2026-11-01,Potato,Uttar Pradesh,Agra,Samsabad APMC,2198,510.00,500.0
+2026-11-01,Potato,Uttar Pradesh,Badaun,Babrala APMC,2215,120.00,790.0
+2026-11-01,Potato,Uttar Pradesh,Prayagraj,Sirsa APMC,1749,3.50,720.0
+2026-11-01,Potato,Uttar Pradesh,Sambhal,Bhehjoi APMC,1786,22.00,705.0
+2026-11-01,Tomato,Uttar Pradesh,Agra,Samsabad APMC,2198,0.50,1400.0
+2026-11-01,Tomato,Uttar Pradesh,Prayagraj,Sirsa APMC,1749,3.00,1774.0

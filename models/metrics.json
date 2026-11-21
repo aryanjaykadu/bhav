@@ -1,0 +1,192 @@
+{
+ "trained_at": "2026-11-21T00:58:01",
+ "data_start": "2025-11-01",
+ "data_end": "2026-11-20",
+ "calib_from": "2026-08-22",
+ "test_from": "2026-10-06",
+ "rows_total": 161090,
+ "markets": 258,
+ "sources": {
+  "agmarknet_api": 159270,
+  "agmarknet_sample": 1779,
+  "data_gov_in": 41
+ },
+ "horizons": {
+  "7": {
+   "test_rows": 18142,
+   "mae_model_rs": 68.3,
+   "mae_naive_rs": 68.4,
+   "mae_seasonal_naive_rs": 79.0,
+   "skill_vs_naive_pct": 0.0,
+   "direction_accuracy_big_moves": 0.538,
+   "big_move_share": 0.233,
+   "p10_p90_coverage": 0.783,
+   "median_band_width_pct": 7.0,
+   "per_crop": {
+    "Mustard": {
+     "n": 905,
+     "mae_model": 264.6,
+     "mae_naive": 264.7,
+     "skill_pct": 0.0
+    },
+    "Onion": {
+     "n": 1136,
+     "mae_model": 103.5,
+     "mae_naive": 103.4,
+     "skill_pct": -0.1
+    },
+    "Paddy": {
+     "n": 5990,
+     "mae_model": 91.5,
+     "mae_naive": 91.6,
+     "skill_pct": 0.0
+    },
+    "Potato": {
+     "n": 3704,
+     "mae_model": 18.8,
+     "mae_naive": 18.8,
+     "skill_pct": -0.1
+    },
+    "Tomato": {
+     "n": 1659,
+     "mae_model": 85.3,
+     "mae_naive": 85.3,
+     "skill_pct": -0.0
+    },
+    "Wheat": {
+     "n": 4748,
+     "mae_model": 25.9,
+     "mae_naive": 26.0,
+     "skill_pct": 0.0
+    }
+   },
+   "alpha": 0.05,
+   "band_margin": 0.0017,
+   "train_rows": 122514
+  },
+  "14": {
+   "test_rows": 15364,
+   "mae_model_rs": 119.6,
+   "mae_naive_rs": 119.6,
+   "mae_seasonal_naive_rs": 129.3,
+   "skill_vs_naive_pct": 0.0,
+   "direction_accuracy_big_moves": 0.478,
+   "big_move_share": 0.373,
+   "p10_p90_coverage": 0.817,
+   "median_band_width_pct": 18.8,
+   "per_crop": {
+    "Mustard": {
+     "n": 782,
+     "mae_model": 433.8,
+     "mae_naive": 433.8,
+     "skill_pct": 0.0
+    },
+    "Onion": {
+     "n": 989,
+     "mae_model": 174.6,
+     "mae_naive": 174.6,
+     "skill_pct": 0.0
+    },
+    "Paddy": {
+     "n": 4970,
+     "mae_model": 165.4,
+     "mae_naive": 165.4,
+     "skill_pct": 0.0
+    },
+    "Potato": {
+     "n": 3114,
+     "mae_model": 33.0,
+     "mae_naive": 33.0,
+     "skill_pct": 0.0
+    },
+    "Tomato": {
+     "n": 1419,
+     "mae_model": 158.9,
+     "mae_naive": 158.9,
+     "skill_pct": 0.0
+    },
+    "Wheat": {
+     "n": 4090,
+     "mae_model": 42.7,
+     "mae_naive": 42.7,
+     "skill_pct": 0.0
+    }
+   },
+   "alpha": 0.0,
+   "band_margin": 0.011,
+   "train_rows": 113835
+  },
+  "28": {
+   "test_rows": 9052,
+   "mae_model_rs": 179.6,
+   "mae_naive_rs": 179.6,
+   "mae_seasonal_naive_rs": 190.3,
+   "skill_vs_naive_pct": 0.0,
+   "direction_accuracy_big_moves": 0.718,
+   "big_move_share": 0.511,
+   "p10_p90_coverage": 0.771,
+   "median_band_width_pct": 21.8,
+   "per_crop": {
+    "Mustard": {
+     "n": 458,
+     "mae_model": 497.7,
+     "mae_naive": 497.7,
+     "skill_pct": 0.0
+    },
+    "Onion": {
+     "n": 539,
+     "mae_model": 226.2,
+     "mae_naive": 226.2,
+     "skill_pct": 0.0
+    },
+    "Paddy": {
+     "n": 2829,
+     "mae_model": 292.7,
+     "mae_naive": 292.7,
+     "skill_pct": 0.0
+    },
+    "Potato": {
+     "n": 1868,
+     "mae_model": 45.3,
+     "mae_naive": 45.3,
+     "skill_pct": 0.0
+    },
+    "Tomato": {
+     "n": 842,
+     "mae_model": 238.6,
+     "mae_naive": 238.6,
+     "skill_pct": 0.0
+    },
+    "Wheat": {
+     "n": 2516,
+     "mae_model": 64.5,
+     "mae_naive": 64.5,
+     "skill_pct": 0.0
+    }
+   },
+   "alpha": 0.0,
+   "band_margin": 0.0175,
+   "train_rows": 96924
+  }
+ },
+ "feature_importance_h14": {
+  "vol28": 0.00041,
+  "msp_ratio": 0.00016,
+  "prem": 0.00013,
+  "r7": 0.0001,
+  "lp": 9e-05,
+  "state_r7": 6e-05,
+  "arr_ratio": 4e-05,
+  "r14": 3e-05,
+  "doy_sin": -1e-05,
+  "state_arr_ratio": -4e-05,
+  "n_obs_60": -6e-05,
+  "r28": -0.00013,
+  "doy_cos": -0.00021,
+  "state_r28": -0.00034,
+  "season_drift_7": -0.00035,
+  "commodity_code": -0.00044,
+  "season_drift_14": -0.00063,
+  "season_drift_28": -0.00098
+ }
+}

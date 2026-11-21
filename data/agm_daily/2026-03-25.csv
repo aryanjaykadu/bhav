@@ -1,0 +1,557 @@
+date,commodity,state,district,market,mkt_id,arrival_t,modal_price
+2026-03-25,Paddy(Common),Uttar Pradesh,Aligarh,Aligarh APMC,1720,400.50,2526.37
+2026-03-25,Paddy(Common),Uttar Pradesh,Ambedkarnagar,Akbarpur APMC,1721,24.30,1900.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Amethi,Jafarganj APMC,1761,119.52,2075.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Amethi,Sultanpur APMC,659,446.87,2118.49
+2026-03-25,Paddy(Common),Uttar Pradesh,Auraiya,Achalda APMC,2223,46.84,1800.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Auraiya,Auraiya APMC,796,68.41,1830.11
+2026-03-25,Paddy(Common),Uttar Pradesh,Auraiya,Dibiapur APMC,1765,30.40,1800.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Ayodhya,Ayodhya APMC,4681,28.57,2000.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Ayodhya,Rudauli APMC,2239,216.50,2101.26
+2026-03-25,Paddy(Common),Uttar Pradesh,Azamgarh,Azamgarh APMC,663,51.91,2200.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Badaun,Bilsi APMC,1790,15.57,3520.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Badaun,Bisoli APMC,2213,4.22,2400.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Badaun,Dataganj APMC,1792,42.63,2248.65
+2026-03-25,Paddy(Common),Uttar Pradesh,Badaun,Wazirganj APMC,2214,2.76,2410.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Bahraich,Bahraich APMC,299,232.15,1915.8
+2026-03-25,Paddy(Common),Uttar Pradesh,Bahraich,Naanpara APMC,1763,76.81,1765.61
+2026-03-25,Paddy(Common),Uttar Pradesh,Bahraich,Rupaidiha APMC,4821,50.75,2126.99
+2026-03-25,Paddy(Common),Uttar Pradesh,Balrampur,Balrampur APMC,1722,38.00,1749.74
+2026-03-25,Paddy(Common),Uttar Pradesh,Balrampur,Panchpedwa APMC,2251,24.00,2000.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Balrampur,Tulsipur APMC,1772,149.93,1938.02
+2026-03-25,Paddy(Common),Uttar Pradesh,Balrampur,Utraula APMC,4809,76.20,2110.65
+2026-03-25,Paddy(Common),Uttar Pradesh,Banda,Baberu APMC,1801,22.55,3000.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Barabanki,Barabanki APMC,301,246.69,2015.4
+2026-03-25,Paddy(Common),Uttar Pradesh,Barabanki,Safdarganj APMC,1760,118.64,2291.52
+2026-03-25,Paddy(Common),Uttar Pradesh,Bareilly,Anwala APMC,2212,92.90,4182.05
+2026-03-25,Paddy(Common),Uttar Pradesh,Bareilly,Baheri APMC,1745,1.13,2369.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Bareilly,Bareilly APMC,302,70.42,2223.97
+2026-03-25,Paddy(Common),Uttar Pradesh,Basti,Basti APMC,662,218.01,2186.78
+2026-03-25,Paddy(Common),Uttar Pradesh,Bulandshahar,Jahangirabad APMC,2182,5.20,2900.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Chitrakut,Karvi APMC,1967,14.49,2458.86
+2026-03-25,Paddy(Common),Uttar Pradesh,Deoria,Devariya APMC,661,22.00,2200.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Etawah,Bharthna APMC,1741,127.90,2000.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Farukhabad,Kamlaganj APMC,2221,20.20,2750.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Farukhabad,Mohamadabad APMC,2222,10.01,3009.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Fatehpur,Bindki APMC,1748,203.55,2602.87
+2026-03-25,Paddy(Common),Uttar Pradesh,Fatehpur,Fatehpur APMC,795,106.31,2000.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Fatehpur,Kishunpur APMC,1767,25.00,2000.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Gautam Budh Nagar,Dankaur APMC,2187,118.84,3935.09
+2026-03-25,Paddy(Common),Uttar Pradesh,Gautam Budh Nagar,Jewar APMC,4814,37.73,3912.62
+2026-03-25,Paddy(Common),Uttar Pradesh,Ghaziabad,Hapur APMC,1726,51.80,2817.92
+2026-03-25,Paddy(Common),Uttar Pradesh,Ghazipur,Jangipura APMC,2801,108.03,2146.24
+2026-03-25,Paddy(Common),Uttar Pradesh,Ghazipur,Saidpur APMC,4825,39.00,2100.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Gonda,Colonelganj APMC,4682,20.00,1750.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Gonda,Gonda APMC,658,23.60,1750.95
+2026-03-25,Paddy(Common),Uttar Pradesh,Gonda,Nawabganj APMC,2240,40.96,2089.4
+2026-03-25,Paddy(Common),Uttar Pradesh,Gorakhpur,Gorakhpur APMC,307,8.35,2200.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Gorakhpur,Sehjanwa APMC,1751,33.23,2150.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Hardoi,Hardoi APMC,308,769.74,1865.21
+2026-03-25,Paddy(Common),Uttar Pradesh,Hardoi,Madhoganj APMC,1777,54.40,1800.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Hardoi,Sandi APMC,2230,208.40,1920.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Hardoi,Sandila APMC,1775,119.25,1830.78
+2026-03-25,Paddy(Common),Uttar Pradesh,Hardoi,Shahabad(New Mandi) APMC,1776,31.52,1800.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Hathras,Haathras APMC,1730,196.09,3162.52
+2026-03-25,Paddy(Common),Uttar Pradesh,Jaunpur,Jaunpur APMC,310,103.41,2110.15
+2026-03-25,Paddy(Common),Uttar Pradesh,Jaunpur,Mugrabaadshahpur APMC,1780,166.23,2128.57
+2026-03-25,Paddy(Common),Uttar Pradesh,Jaunpur,Shahganj APMC,1779,26.00,2100.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Kannuj,Chhibramau APMC,4665,47.10,1943.63
+2026-03-25,Paddy(Common),Uttar Pradesh,Kannuj,Kannauj APMC,1718,70.33,1750.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Kanpur,Choubepur APMC,2218,725.12,2232.81
+2026-03-25,Paddy(Common),Uttar Pradesh,Kanpur,Kanpur(Grain) APMC,311,280.58,1931.88
+2026-03-25,Paddy(Common),Uttar Pradesh,Kanpur,Uttaripura APMC,2219,1424.20,2050.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Kanpur Dehat,Jhijhank APMC,1752,234.61,1800.28
+2026-03-25,Paddy(Common),Uttar Pradesh,Kanpur Dehat,Pukharayan APMC,1141,27.87,2370.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Kanpur Dehat,Rura APMC,2220,8.00,2370.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Kaushambi,Manjhanpur APMC,4390,30.16,2000.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Khiri (Lakhimpur),Tikonia APMC,1969,29.73,1725.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Kushinagar,Kushinagar APMC,4683,36.00,2260.42
+2026-03-25,Paddy(Common),Uttar Pradesh,Lakhimpur,Golagokarnath APMC,1731,51.84,1834.69
+2026-03-25,Paddy(Common),Uttar Pradesh,Lakhimpur,Lakhimpur APMC,313,54.66,1851.79
+2026-03-25,Paddy(Common),Uttar Pradesh,Lakhimpur,Paliakala APMC,1746,50.50,1800.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Lucknow,Banthara APMC,2224,237.34,2326.69
+2026-03-25,Paddy(Common),Uttar Pradesh,Lucknow,Lucknow APMC,315,16.79,2100.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Maharajganj,Anandnagar APMC,1773,12.50,2210.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Maharajganj,Gadaura APMC,2250,17.34,2200.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Maharajganj,Nautnava APMC,1771,245.48,2204.6
+2026-03-25,Paddy(Common),Uttar Pradesh,Maharajganj,Partaval APMC,1716,116.80,2200.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Mainpuri,Mainpuri APMC,316,252.32,2548.96
+2026-03-25,Paddy(Common),Uttar Pradesh,Mau(Maunathbhanjan),Doharighat APMC,2244,74.88,2226.55
+2026-03-25,Paddy(Common),Uttar Pradesh,Pillibhit,Pilibhit APMC,320,26.03,1850.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Pillibhit,Puranpur APMC,1732,434.23,1904.99
+2026-03-25,Paddy(Common),Uttar Pradesh,Pratapgarh,Pratapgarh APMC,660,358.00,2010.44
+2026-03-25,Paddy(Common),Uttar Pradesh,Prayagraj,Ajuha APMC,1724,61.94,2087.51
+2026-03-25,Paddy(Common),Uttar Pradesh,Prayagraj,Jasra APMC,1764,103.80,2250.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Prayagraj,Prayagraj APMC,298,370.51,2021.84
+2026-03-25,Paddy(Common),Uttar Pradesh,Prayagraj,Sirsa APMC,1749,23.70,1860.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Raebarelli,Bachranwa APMC,2226,123.91,2263.52
+2026-03-25,Paddy(Common),Uttar Pradesh,Raebarelli,Lalganj APMC,2225,56.20,2200.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Raebarelli,Raibareilly APMC,657,311.05,2216.35
+2026-03-25,Paddy(Common),Uttar Pradesh,Raebarelli,Salon APMC,2227,167.56,2041.16
+2026-03-25,Paddy(Common),Uttar Pradesh,Rampur,Bilaspur APMC,1734,247.67,2230.39
+2026-03-25,Paddy(Common),Uttar Pradesh,Rampur,Milak APMC,2808,5.70,2370.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Sambhal,Chandausi APMC,656,30.60,2633.5
+2026-03-25,Paddy(Common),Uttar Pradesh,Sambhal,Muradabad APMC,318,8.10,2400.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Sant Kabir Nagar,Khalilabad APMC,2249,30.33,2062.33
+2026-03-25,Paddy(Common),Uttar Pradesh,Shahjahanpur,Jalalabad APMC,1789,69.90,2486.41
+2026-03-25,Paddy(Common),Uttar Pradesh,Shahjahanpur,Powayan APMC,4684,34.48,2123.66
+2026-03-25,Paddy(Common),Uttar Pradesh,Shahjahanpur,Shahjahanpur APMC,322,48.17,1850.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Shravasti,Bhinga APMC,4391,29.48,1928.94
+2026-03-25,Paddy(Common),Uttar Pradesh,Shravasti,Payagpur APMC,2252,209.00,2055.98
+2026-03-25,Paddy(Common),Uttar Pradesh,Siddharth Nagar,Bansi APMC,2253,110.40,2150.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Siddharth Nagar,Sahiyapur APMC,1740,287.94,2137.76
+2026-03-25,Paddy(Common),Uttar Pradesh,Sitapur,Hargaon (Laharpur) APMC,2229,28.32,1800.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Sitapur,Mehmoodabad APMC,1774,13.51,2000.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Sitapur,Mishrit APMC,4904,4.00,1900.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Sitapur,Sitapur APMC,324,98.90,1831.37
+2026-03-25,Paddy(Common),Uttar Pradesh,Sonbhadra,Robertsganj APMC,1719,587.00,2470.77
+2026-03-25,Paddy(Common),Uttar Pradesh,Unnao,Bangarmau APMC,1733,239.84,1845.21
+2026-03-25,Paddy(Common),Uttar Pradesh,Unnao,Purwa APMC,2217,28.85,2750.0
+2026-03-25,Paddy(Common),Uttar Pradesh,Unnao,Unnao APMC,1143,117.60,2405.06
+2026-03-25,Paddy(Common),Uttar Pradesh,Varanasi,Varanasi APMC,327,5.00,2150.0
+2026-03-25,Wheat,Uttar Pradesh,Agra,Achnera APMC,2194,113.48,2400.99
+2026-03-25,Wheat,Uttar Pradesh,Agra,Agra APMC,297,25.00,2700.0
+2026-03-25,Wheat,Uttar Pradesh,Agra,Fatehpur Sikri APMC,2197,0.60,2380.0
+2026-03-25,Wheat,Uttar Pradesh,Agra,Jagnair APMC,2196,53.80,2400.0
+2026-03-25,Wheat,Uttar Pradesh,Aligarh,Atrauli APMC,2199,61.00,2453.79
+2026-03-25,Wheat,Uttar Pradesh,Aligarh,Charra APMC,1755,130.05,2450.0
+2026-03-25,Wheat,Uttar Pradesh,Ambedkarnagar,Akbarpur APMC,1721,91.29,2450.0
+2026-03-25,Wheat,Uttar Pradesh,Ambedkarnagar,Tanda Akbarpur APMC,4824,31.30,2425.0
+2026-03-25,Wheat,Uttar Pradesh,Amethi,Jafarganj APMC,1761,94.16,2335.98
+2026-03-25,Wheat,Uttar Pradesh,Amethi,Sultanpur APMC,659,26.70,2450.0
+2026-03-25,Wheat,Uttar Pradesh,Auraiya,Achalda APMC,2223,323.94,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Auraiya,Auraiya APMC,796,30.00,2400.0
+2026-03-25,Wheat,Uttar Pradesh,Ayodhya,Ayodhya APMC,4681,46.57,2300.65
+2026-03-25,Wheat,Uttar Pradesh,Ayodhya,Rudauli APMC,2239,51.63,2450.0
+2026-03-25,Wheat,Uttar Pradesh,Azamgarh,Azamgarh APMC,663,106.60,2444.38
+2026-03-25,Wheat,Uttar Pradesh,Badaun,Badayoun APMC,655,159.39,2351.78
+2026-03-25,Wheat,Uttar Pradesh,Badaun,Bilsi APMC,1790,30.00,2400.0
+2026-03-25,Wheat,Uttar Pradesh,Badaun,Bisoli APMC,2213,13.96,2388.32
+2026-03-25,Wheat,Uttar Pradesh,Badaun,Dataganj APMC,1792,319.20,2450.0
+2026-03-25,Wheat,Uttar Pradesh,Badaun,Shahaswan APMC,2216,18.98,2521.11
+2026-03-25,Wheat,Uttar Pradesh,Badaun,Ujhani APMC,1744,114.03,2382.98
+2026-03-25,Wheat,Uttar Pradesh,Badaun,Wazirganj APMC,2214,29.56,2410.0
+2026-03-25,Wheat,Uttar Pradesh,Bahraich,Bahraich APMC,299,164.35,2430.0
+2026-03-25,Wheat,Uttar Pradesh,Bahraich,Mihipurwa APMC,4815,7.00,2550.0
+2026-03-25,Wheat,Uttar Pradesh,Bahraich,Risia APMC,4820,79.40,2250.0
+2026-03-25,Wheat,Uttar Pradesh,Ballia,Ballia APMC,300,13.10,2556.87
+2026-03-25,Wheat,Uttar Pradesh,Ballia,Vilthararoad APMC,2247,28.70,2500.0
+2026-03-25,Wheat,Uttar Pradesh,Balrampur,Balrampur APMC,1722,3.07,2100.0
+2026-03-25,Wheat,Uttar Pradesh,Balrampur,Panchpedwa APMC,2251,141.78,2316.38
+2026-03-25,Wheat,Uttar Pradesh,Balrampur,Utraula APMC,4809,160.80,2423.43
+2026-03-25,Wheat,Uttar Pradesh,Banda,Atarra APMC,1747,33.44,2350.0
+2026-03-25,Wheat,Uttar Pradesh,Banda,Baberu APMC,1801,105.00,2600.0
+2026-03-25,Wheat,Uttar Pradesh,Banda,Banda APMC,1725,62.76,2600.28
+2026-03-25,Wheat,Uttar Pradesh,Barabanki,Barabanki APMC,301,169.61,2400.62
+2026-03-25,Wheat,Uttar Pradesh,Barabanki,Safdarganj APMC,1760,240.15,2400.0
+2026-03-25,Wheat,Uttar Pradesh,Bareilly,Anwala APMC,2212,104.50,2404.33
+2026-03-25,Wheat,Uttar Pradesh,Bareilly,Baheri APMC,1745,17.00,2585.0
+2026-03-25,Wheat,Uttar Pradesh,Bareilly,Bareilly APMC,302,123.84,2404.49
+2026-03-25,Wheat,Uttar Pradesh,Basti,Basti APMC,662,117.10,2455.02
+2026-03-25,Wheat,Uttar Pradesh,Bijnor,Bijnaur APMC,1138,45.10,2472.53
+2026-03-25,Wheat,Uttar Pradesh,Bulandshahar,Anoop Shahar APMC,2185,38.20,2457.93
+2026-03-25,Wheat,Uttar Pradesh,Bulandshahar,Buland Shahr APMC,647,6.50,2585.0
+2026-03-25,Wheat,Uttar Pradesh,Bulandshahar,Divai APMC,1781,28.00,2500.0
+2026-03-25,Wheat,Uttar Pradesh,Bulandshahar,Jahangirabad APMC,2182,60.30,2601.07
+2026-03-25,Wheat,Uttar Pradesh,Bulandshahar,Khurja APMC,1753,12.00,2590.0
+2026-03-25,Wheat,Uttar Pradesh,Bulandshahar,Sikanderabad APMC,2184,58.12,2563.92
+2026-03-25,Wheat,Uttar Pradesh,Bulandshahar,Siyana APMC,2183,11.79,2591.7
+2026-03-25,Wheat,Uttar Pradesh,Chitrakut,Karvi APMC,1967,99.25,2600.0
+2026-03-25,Wheat,Uttar Pradesh,Chitrakut,Mau(Chitrakut) APMC,2233,4.68,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Deoria,Devariya APMC,661,110.29,2452.18
+2026-03-25,Wheat,Uttar Pradesh,Etah,Aliganj APMC,2202,42.44,2400.0
+2026-03-25,Wheat,Uttar Pradesh,Etah,Etah APMC,652,494.60,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Etawah,Bharthna APMC,1741,95.84,2350.05
+2026-03-25,Wheat,Uttar Pradesh,Etawah,Etawah APMC,309,26.08,2425.0
+2026-03-25,Wheat,Uttar Pradesh,Fatehpur,Bindki APMC,1748,348.76,2328.74
+2026-03-25,Wheat,Uttar Pradesh,Fatehpur,Fatehpur APMC,795,263.72,2400.0
+2026-03-25,Wheat,Uttar Pradesh,Fatehpur,Khaga APMC,2238,49.00,2408.69
+2026-03-25,Wheat,Uttar Pradesh,Fatehpur,Kishunpur APMC,1767,14.89,2500.0
+2026-03-25,Wheat,Uttar Pradesh,Firozabad,Firozabad APMC,816,0.80,2590.0
+2026-03-25,Wheat,Uttar Pradesh,Firozabad,Tundla APMC,2205,2.80,2595.72
+2026-03-25,Wheat,Uttar Pradesh,Gautam Budh Nagar,Jewar APMC,4814,42.60,2451.1
+2026-03-25,Wheat,Uttar Pradesh,Ghaziabad,Hapur APMC,1726,1.40,2585.0
+2026-03-25,Wheat,Uttar Pradesh,Ghazipur,Jangipura APMC,2801,20.00,2425.0
+2026-03-25,Wheat,Uttar Pradesh,Gonda,Gonda APMC,658,440.83,2117.42
+2026-03-25,Wheat,Uttar Pradesh,Gonda,Nawabganj APMC,2240,34.23,2445.4
+2026-03-25,Wheat,Uttar Pradesh,Gorakhpur,Gorakhpur APMC,307,51.94,2503.55
+2026-03-25,Wheat,Uttar Pradesh,Gorakhpur,Sehjanwa APMC,1751,34.52,2432.16
+2026-03-25,Wheat,Uttar Pradesh,Hamirpur,Bharuasumerpur APMC,1795,208.90,2300.98
+2026-03-25,Wheat,Uttar Pradesh,Hamirpur,Kurara APMC,2237,12.00,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Hamirpur,Maudaha APMC,1794,94.74,2250.0
+2026-03-25,Wheat,Uttar Pradesh,Hamirpur,Muskara APMC,2236,263.00,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Hamirpur,Raath APMC,1728,117.96,2593.18
+2026-03-25,Wheat,Uttar Pradesh,Hardoi,Hardoi APMC,308,722.44,2307.33
+2026-03-25,Wheat,Uttar Pradesh,Hardoi,Madhoganj APMC,1777,158.27,2285.72
+2026-03-25,Wheat,Uttar Pradesh,Hardoi,Sandila APMC,1775,169.03,2430.25
+2026-03-25,Wheat,Uttar Pradesh,Hardoi,Shahabad(New Mandi) APMC,1776,24.90,2280.0
+2026-03-25,Wheat,Uttar Pradesh,Hathras,Haathras APMC,1730,115.31,2586.52
+2026-03-25,Wheat,Uttar Pradesh,Jalaun (Orai),Ait APMC,1797,193.20,2355.36
+2026-03-25,Wheat,Uttar Pradesh,Jalaun (Orai),Jalaun APMC,1793,128.00,2585.0
+2026-03-25,Wheat,Uttar Pradesh,Jalaun (Orai),Kalpi APMC,1802,1105.50,2350.41
+2026-03-25,Wheat,Uttar Pradesh,Jalaun (Orai),Orai APMC,1717,78.30,2415.52
+2026-03-25,Wheat,Uttar Pradesh,Jaunpur,Jaunpur APMC,310,49.45,2494.79
+2026-03-25,Wheat,Uttar Pradesh,Jaunpur,Mugrabaadshahpur APMC,1780,11.00,2425.0
+2026-03-25,Wheat,Uttar Pradesh,Jaunpur,Shahganj APMC,1779,65.53,2350.0
+2026-03-25,Wheat,Uttar Pradesh,Jhansi,Chirgaon APMC,1799,73.30,2429.64
+2026-03-25,Wheat,Uttar Pradesh,Jhansi,Gurusarai APMC,1750,219.20,2428.52
+2026-03-25,Wheat,Uttar Pradesh,Jhansi,Jhansi APMC,666,154.70,2302.8
+2026-03-25,Wheat,Uttar Pradesh,Jhansi,Mauranipur APMC,1739,658.37,2303.39
+2026-03-25,Wheat,Uttar Pradesh,Jhansi,Moth APMC,1800,463.50,2450.0
+2026-03-25,Wheat,Uttar Pradesh,Kannuj,Chhibramau APMC,4665,29.90,2490.0
+2026-03-25,Wheat,Uttar Pradesh,Kanpur,Baripaal APMC,1768,25.95,2334.49
+2026-03-25,Wheat,Uttar Pradesh,Kanpur,Choubepur APMC,2218,0.50,2450.0
+2026-03-25,Wheat,Uttar Pradesh,Kanpur,Kanpur(Grain) APMC,311,81.71,2343.33
+2026-03-25,Wheat,Uttar Pradesh,Kanpur Dehat,Jhijhank APMC,1752,97.54,2311.49
+2026-03-25,Wheat,Uttar Pradesh,Kanpur Dehat,Rura APMC,2220,72.91,2304.2
+2026-03-25,Wheat,Uttar Pradesh,Kasganj,Ganj Dundwara APMC,4811,5.00,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Kasganj,Kasganj APMC,1139,207.48,2380.29
+2026-03-25,Wheat,Uttar Pradesh,Khiri (Lakhimpur),Maigalganj APMC,2231,24.82,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Khiri (Lakhimpur),Mohammdi APMC,1968,47.30,2258.41
+2026-03-25,Wheat,Uttar Pradesh,Lakhimpur,Lakhimpur APMC,313,76.54,2282.0
+2026-03-25,Wheat,Uttar Pradesh,Lalitpur,Lalitpur APMC,314,1113.45,2258.12
+2026-03-25,Wheat,Uttar Pradesh,Lalitpur,Mehrauni APMC,1798,363.42,2258.04
+2026-03-25,Wheat,Uttar Pradesh,Lucknow,Banthara APMC,2224,187.29,2786.99
+2026-03-25,Wheat,Uttar Pradesh,Lucknow,Lucknow APMC,315,375.20,2490.0
+2026-03-25,Wheat,Uttar Pradesh,Maharajganj,Anandnagar APMC,1773,30.00,2500.0
+2026-03-25,Wheat,Uttar Pradesh,Maharajganj,Gadaura APMC,2250,39.77,2500.0
+2026-03-25,Wheat,Uttar Pradesh,Maharajganj,Nautnava APMC,1771,23.83,2500.0
+2026-03-25,Wheat,Uttar Pradesh,Maharajganj,Partaval APMC,1716,61.00,2550.0
+2026-03-25,Wheat,Uttar Pradesh,Mahoba,Charkhari APMC,1796,1285.19,2303.66
+2026-03-25,Wheat,Uttar Pradesh,Mahoba,Mahoba APMC,797,120.26,2522.89
+2026-03-25,Wheat,Uttar Pradesh,Mainpuri,Mainpuri APMC,316,116.00,2261.0
+2026-03-25,Wheat,Uttar Pradesh,Mathura,Kosikalan APMC,1142,22.83,2450.11
+2026-03-25,Wheat,Uttar Pradesh,Mathura,Mathura APMC,653,96.06,2550.79
+2026-03-25,Wheat,Uttar Pradesh,Mau(Maunathbhanjan),Doharighat APMC,2244,70.40,2200.0
+2026-03-25,Wheat,Uttar Pradesh,Mau(Maunathbhanjan),Kopaganj APMC,1715,15.10,2481.3
+2026-03-25,Wheat,Uttar Pradesh,Meerut,Meerut APMC,317,33.16,2690.0
+2026-03-25,Wheat,Uttar Pradesh,Muzaffarnagar,Khatauli APMC,651,3.90,2600.0
+2026-03-25,Wheat,Uttar Pradesh,Muzaffarnagar,Shahpur APMC,2192,0.61,2530.49
+2026-03-25,Wheat,Uttar Pradesh,Pillibhit,Pilibhit APMC,320,232.70,2380.23
+2026-03-25,Wheat,Uttar Pradesh,Pillibhit,Puranpur APMC,1732,938.27,2369.13
+2026-03-25,Wheat,Uttar Pradesh,Pratapgarh,Pratapgarh APMC,660,154.90,2320.89
+2026-03-25,Wheat,Uttar Pradesh,Prayagraj,Ajuha APMC,1724,14.80,2400.0
+2026-03-25,Wheat,Uttar Pradesh,Prayagraj,Prayagraj APMC,298,99.80,2258.67
+2026-03-25,Wheat,Uttar Pradesh,Raebarelli,Bachranwa APMC,2226,367.77,2425.0
+2026-03-25,Wheat,Uttar Pradesh,Raebarelli,Jayas APMC,1743,62.90,2380.0
+2026-03-25,Wheat,Uttar Pradesh,Raebarelli,Lalganj APMC,2225,26.20,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Raebarelli,Raibareilly APMC,657,42.02,2450.0
+2026-03-25,Wheat,Uttar Pradesh,Raebarelli,Salon APMC,2227,42.00,2425.0
+2026-03-25,Wheat,Uttar Pradesh,Rampur,Bilaspur APMC,1734,323.40,2497.34
+2026-03-25,Wheat,Uttar Pradesh,Rampur,Milak APMC,2808,16.50,2532.73
+2026-03-25,Wheat,Uttar Pradesh,Saharanpur,Nanuta APMC,4817,10.00,2500.0
+2026-03-25,Wheat,Uttar Pradesh,Sambhal,Bhehjoi APMC,1786,215.82,2412.92
+2026-03-25,Wheat,Uttar Pradesh,Sambhal,Chandausi APMC,656,10.00,2502.25
+2026-03-25,Wheat,Uttar Pradesh,Sambhal,Muradabad APMC,318,19.15,2598.71
+2026-03-25,Wheat,Uttar Pradesh,Sant Kabir Nagar,Khalilabad APMC,2249,74.73,2467.44
+2026-03-25,Wheat,Uttar Pradesh,Shahjahanpur,Jalalabad APMC,1789,264.42,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Shahjahanpur,Meeranpur Katra APMC,4818,291.47,2287.23
+2026-03-25,Wheat,Uttar Pradesh,Shahjahanpur,Powayan APMC,4684,837.15,2371.67
+2026-03-25,Wheat,Uttar Pradesh,Shahjahanpur,Shahjahanpur APMC,322,355.33,2300.15
+2026-03-25,Wheat,Uttar Pradesh,Shahjahanpur,Tilhar APMC,1736,292.77,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Shamli,Thanabhawan APMC,2191,6.56,2500.0
+2026-03-25,Wheat,Uttar Pradesh,Siddharth Nagar,Bansi APMC,2253,4.20,2350.0
+2026-03-25,Wheat,Uttar Pradesh,Siddharth Nagar,Naugarh APMC,1727,25.64,2311.42
+2026-03-25,Wheat,Uttar Pradesh,Siddharth Nagar,Sahiyapur APMC,1740,48.20,2483.82
+2026-03-25,Wheat,Uttar Pradesh,Siddharth Nagar,Shohratgarh APMC,4822,21.61,2350.0
+2026-03-25,Wheat,Uttar Pradesh,Sitapur,Mehmoodabad APMC,1774,15.10,2318.64
+2026-03-25,Wheat,Uttar Pradesh,Sitapur,Mishrit APMC,4904,6.00,2400.0
+2026-03-25,Wheat,Uttar Pradesh,Sitapur,Sitapur APMC,324,128.97,2300.0
+2026-03-25,Wheat,Uttar Pradesh,Sitapur,Viswan APMC,2228,505.62,2202.06
+2026-03-25,Wheat,Uttar Pradesh,Sonbhadra,Robertsganj APMC,1719,18.00,2450.0
+2026-03-25,Wheat,Uttar Pradesh,Unnao,Bangarmau APMC,1733,102.29,2252.66
+2026-03-25,Wheat,Uttar Pradesh,Unnao,Purwa APMC,2217,25.00,2350.0
+2026-03-25,Wheat,Uttar Pradesh,Unnao,Unnao APMC,1143,188.50,2480.0
+2026-03-25,Wheat,Uttar Pradesh,Varanasi,Varanasi APMC,327,52.60,2444.01
+2026-03-25,Mustard,Uttar Pradesh,Agra,Achnera APMC,2194,15.82,6000.0
+2026-03-25,Mustard,Uttar Pradesh,Agra,Agra APMC,297,19.74,5514.47
+2026-03-25,Mustard,Uttar Pradesh,Agra,Fatehabad APMC,2193,6.80,5619.12
+2026-03-25,Mustard,Uttar Pradesh,Agra,Jagnair APMC,2196,59.80,6403.26
+2026-03-25,Mustard,Uttar Pradesh,Agra,Jarar APMC,4813,10.10,6700.0
+2026-03-25,Mustard,Uttar Pradesh,Aligarh,Aligarh APMC,1720,95.69,5894.2
+2026-03-25,Mustard,Uttar Pradesh,Aligarh,Atrauli APMC,2199,146.60,5887.62
+2026-03-25,Mustard,Uttar Pradesh,Aligarh,Charra APMC,1755,86.10,6002.25
+2026-03-25,Mustard,Uttar Pradesh,Aligarh,Khair APMC,1759,67.35,6000.28
+2026-03-25,Mustard,Uttar Pradesh,Amethi,Sultanpur APMC,659,18.90,5200.0
+2026-03-25,Mustard,Uttar Pradesh,Amroha,Hasanpur APMC,1787,35.50,6296.96
+2026-03-25,Mustard,Uttar Pradesh,Auraiya,Auraiya APMC,796,146.75,6200.03
+2026-03-25,Mustard,Uttar Pradesh,Badaun,Badayoun APMC,655,78.02,6232.89
+2026-03-25,Mustard,Uttar Pradesh,Badaun,Islam Nagar APMC,4812,0.71,5900.0
+2026-03-25,Mustard,Uttar Pradesh,Badaun,Ujhani APMC,1744,10.71,6500.0
+2026-03-25,Mustard,Uttar Pradesh,Baghpat,Baraut APMC,649,1.91,6000.0
+2026-03-25,Mustard,Uttar Pradesh,Balrampur,Balrampur APMC,1722,0.43,5000.0
+2026-03-25,Mustard,Uttar Pradesh,Banda,Atarra APMC,1747,80.50,6079.5
+2026-03-25,Mustard,Uttar Pradesh,Banda,Banda APMC,1725,35.00,6235.88
+2026-03-25,Mustard,Uttar Pradesh,Barabanki,Barabanki APMC,301,57.60,5356.25
+2026-03-25,Mustard,Uttar Pradesh,Barabanki,Safdarganj APMC,1760,65.10,5300.0
+2026-03-25,Mustard,Uttar Pradesh,Bulandshahar,Anoop Shahar APMC,2185,29.59,5600.0
+2026-03-25,Mustard,Uttar Pradesh,Bulandshahar,Gulavati APMC,1783,23.86,5676.33
+2026-03-25,Mustard,Uttar Pradesh,Bulandshahar,Jahangirabad APMC,2182,42.62,6039.61
+2026-03-25,Mustard,Uttar Pradesh,Bulandshahar,Khurja APMC,1753,14.90,5549.33
+2026-03-25,Mustard,Uttar Pradesh,Bulandshahar,Siyana APMC,2183,32.18,6001.07
+2026-03-25,Mustard,Uttar Pradesh,Chitrakut,Karvi APMC,1967,278.56,6207.46
+2026-03-25,Mustard,Uttar Pradesh,Chitrakut,Mau(Chitrakut) APMC,2233,46.40,6022.2
+2026-03-25,Mustard,Uttar Pradesh,Etah,Etah APMC,652,27.40,5700.0
+2026-03-25,Mustard,Uttar Pradesh,Farukhabad,Kayamganj APMC,1737,13.30,6000.0
+2026-03-25,Mustard,Uttar Pradesh,Fatehpur,Kishunpur APMC,1767,9.10,5700.0
+2026-03-25,Mustard,Uttar Pradesh,Firozabad,Tundla APMC,2205,7.60,6195.0
+2026-03-25,Mustard,Uttar Pradesh,Gautam Budh Nagar,Jewar APMC,4814,2.28,6026.93
+2026-03-25,Mustard,Uttar Pradesh,Ghaziabad,Ghaziabad APMC,306,0.75,6000.0
+2026-03-25,Mustard,Uttar Pradesh,Ghaziabad,Hapur APMC,1726,11.00,6005.77
+2026-03-25,Mustard,Uttar Pradesh,Ghaziabad,Noida APMC,2803,0.28,15000.0
+2026-03-25,Mustard,Uttar Pradesh,Gonda,Gonda APMC,658,13.67,5300.0
+2026-03-25,Mustard,Uttar Pradesh,Hamirpur,Bharuasumerpur APMC,1795,190.60,6300.0
+2026-03-25,Mustard,Uttar Pradesh,Hamirpur,Maudaha APMC,1794,38.00,6300.0
+2026-03-25,Mustard,Uttar Pradesh,Hamirpur,Muskara APMC,2236,3.80,6200.0
+2026-03-25,Mustard,Uttar Pradesh,Hamirpur,Raath APMC,1728,9.00,5283.33
+2026-03-25,Mustard,Uttar Pradesh,Hardoi,Hardoi APMC,308,70.10,6043.51
+2026-03-25,Mustard,Uttar Pradesh,Hardoi,Madhoganj APMC,1777,8.60,6000.0
+2026-03-25,Mustard,Uttar Pradesh,Hardoi,Shahabad(New Mandi) APMC,1776,30.00,5800.0
+2026-03-25,Mustard,Uttar Pradesh,Hathras,Haathras APMC,1730,117.20,5621.66
+2026-03-25,Mustard,Uttar Pradesh,Jalaun (Orai),Kalpi APMC,1802,46.17,6300.0
+2026-03-25,Mustard,Uttar Pradesh,Jalaun (Orai),Madhogarh APMC,2234,4.50,6000.0
+2026-03-25,Mustard,Uttar Pradesh,Jalaun (Orai),Orai APMC,1717,4.59,6500.0
+2026-03-25,Mustard,Uttar Pradesh,Jhansi,Jhansi APMC,666,22.65,5251.68
+2026-03-25,Mustard,Uttar Pradesh,Kanpur,Baripaal APMC,1768,7.00,6200.0
+2026-03-25,Mustard,Uttar Pradesh,Kanpur,Kanpur(Grain) APMC,311,15.80,5400.0
+2026-03-25,Mustard,Uttar Pradesh,Kanpur Dehat,Pukharayan APMC,1141,6.29,5300.0
+2026-03-25,Mustard,Uttar Pradesh,Kanpur Dehat,Rura APMC,2220,9.50,5726.32
+2026-03-25,Mustard,Uttar Pradesh,Kasganj,Ganj Dundwara APMC,4811,34.00,5826.47
+2026-03-25,Mustard,Uttar Pradesh,Kasganj,Kasganj APMC,1139,60.68,6119.85
+2026-03-25,Mustard,Uttar Pradesh,Lakhimpur,Lakhimpur APMC,313,18.80,6000.0
+2026-03-25,Mustard,Uttar Pradesh,Lalitpur,Lalitpur APMC,314,14.80,6488.11
+2026-03-25,Mustard,Uttar Pradesh,Lucknow,Lucknow APMC,315,0.09,8000.0
+2026-03-25,Mustard,Uttar Pradesh,Mahoba,Charkhari APMC,1796,1.00,5600.0
+2026-03-25,Mustard,Uttar Pradesh,Mahoba,Mahoba APMC,797,11.00,6213.64
+2026-03-25,Mustard,Uttar Pradesh,Mainpuri,Ghiraur APMC,1757,5.00,6000.0
+2026-03-25,Mustard,Uttar Pradesh,Mathura,Kosikalan APMC,1142,20.25,6292.3
+2026-03-25,Mustard,Uttar Pradesh,Mathura,Mathura APMC,653,55.69,6010.99
+2026-03-25,Mustard,Uttar Pradesh,Muzaffarnagar,Muzzafarnagar APMC,682,1.00,5200.0
+2026-03-25,Mustard,Uttar Pradesh,Prayagraj,Jasra APMC,1764,5.50,6005.09
+2026-03-25,Mustard,Uttar Pradesh,Rampur,Shahabad APMC,2211,9.70,6010.99
+2026-03-25,Mustard,Uttar Pradesh,Saharanpur,Gangoh APMC,1754,11.40,6200.0
+2026-03-25,Mustard,Uttar Pradesh,Sambhal,Bhehjoi APMC,1786,7.00,5250.0
+2026-03-25,Mustard,Uttar Pradesh,Sambhal,Chandausi APMC,656,10.12,6225.3
+2026-03-25,Mustard,Uttar Pradesh,Shahjahanpur,Jalalabad APMC,1789,36.90,5090.24
+2026-03-25,Mustard,Uttar Pradesh,Shravasti,Bhinga APMC,4391,1.51,6250.0
+2026-03-25,Mustard,Uttar Pradesh,Sitapur,Mehmoodabad APMC,1774,36.20,5841.23
+2026-03-25,Mustard,Uttar Pradesh,Sitapur,Sidhauli APMC,4823,4.90,5819.8
+2026-03-25,Mustard,Uttar Pradesh,Sitapur,Sitapur APMC,324,131.40,6501.43
+2026-03-25,Mustard,Uttar Pradesh,Sitapur,Viswan APMC,2228,18.72,5376.28
+2026-03-25,Mustard,Uttar Pradesh,Sonbhadra,Robertsganj APMC,1719,61.51,6036.15
+2026-03-25,Onion,Uttar Pradesh,Agra,Agra APMC,297,2.38,2574.48
+2026-03-25,Onion,Uttar Pradesh,Agra,Khairagarh APMC,2195,6.50,800.0
+2026-03-25,Onion,Uttar Pradesh,Aligarh,Aligarh APMC,1720,10.20,1100.0
+2026-03-25,Onion,Uttar Pradesh,Auraiya,Auraiya APMC,796,4.90,1200.0
+2026-03-25,Onion,Uttar Pradesh,Ayodhya,Ayodhya APMC,4681,419.11,1104.52
+2026-03-25,Onion,Uttar Pradesh,Badaun,Shahaswan APMC,2216,29.60,1200.0
+2026-03-25,Onion,Uttar Pradesh,Baghpat,Baraut APMC,649,9.00,1000.0
+2026-03-25,Onion,Uttar Pradesh,Baghpat,Khekda APMC,2181,0.80,1250.0
+2026-03-25,Onion,Uttar Pradesh,Bahraich,Naanpara APMC,1763,71.60,1000.0
+2026-03-25,Onion,Uttar Pradesh,Barabanki,Barabanki APMC,301,159.00,1200.0
+2026-03-25,Onion,Uttar Pradesh,Bareilly,Bareilly APMC,302,787.50,1000.0
+2026-03-25,Onion,Uttar Pradesh,Bijnor,Chaandpur APMC,1742,9.50,800.0
+2026-03-25,Onion,Uttar Pradesh,Bijnor,Najibabad APMC,1791,89.00,827.53
+2026-03-25,Onion,Uttar Pradesh,Bulandshahar,Buland Shahr APMC,647,72.30,1200.0
+2026-03-25,Onion,Uttar Pradesh,Bulandshahar,Sikanderabad APMC,2184,7.00,1200.0
+2026-03-25,Onion,Uttar Pradesh,Deoria,Devariya APMC,661,186.30,1016.1
+2026-03-25,Onion,Uttar Pradesh,Etawah,Bharthna APMC,1741,1.50,2000.0
+2026-03-25,Onion,Uttar Pradesh,Farukhabad,Farukhabad APMC,305,1.42,1500.0
+2026-03-25,Onion,Uttar Pradesh,Ghaziabad,Ghaziabad APMC,306,44.20,1256.72
+2026-03-25,Onion,Uttar Pradesh,Ghaziabad,Hapur APMC,1726,25.13,2000.0
+2026-03-25,Onion,Uttar Pradesh,Ghaziabad,Noida APMC,2803,177.57,1746.46
+2026-03-25,Onion,Uttar Pradesh,Gonda,Nawabganj APMC,2240,4.00,1800.0
+2026-03-25,Onion,Uttar Pradesh,Gorakhpur,Gorakhpur APMC,307,100.00,1200.0
+2026-03-25,Onion,Uttar Pradesh,Hathras,Haathras APMC,1730,13.81,1268.95
+2026-03-25,Onion,Uttar Pradesh,Jalaun (Orai),Jalaun APMC,1793,5.62,800.0
+2026-03-25,Onion,Uttar Pradesh,Jalaun (Orai),Konch APMC,1738,4.00,1000.0
+2026-03-25,Onion,Uttar Pradesh,Jaunpur,Jaunpur APMC,310,21.00,1000.0
+2026-03-25,Onion,Uttar Pradesh,Jaunpur,Shahganj APMC,1779,30.39,900.0
+2026-03-25,Onion,Uttar Pradesh,Jhansi,Jhansi APMC,666,13.00,1200.0
+2026-03-25,Onion,Uttar Pradesh,Kanpur,Baripaal APMC,1768,34.00,1200.0
+2026-03-25,Onion,Uttar Pradesh,Kanpur,Kanpur(Grain) APMC,311,402.32,1044.25
+2026-03-25,Onion,Uttar Pradesh,Lakhimpur,Lakhimpur APMC,313,99.80,1063.44
+2026-03-25,Onion,Uttar Pradesh,Lakhimpur,Paliakala APMC,1746,30.00,1600.0
+2026-03-25,Onion,Uttar Pradesh,Lucknow,Lucknow APMC,315,559.32,1077.81
+2026-03-25,Onion,Uttar Pradesh,Mathura,Mathura APMC,653,2.69,1235.49
+2026-03-25,Onion,Uttar Pradesh,Meerut,Meerut APMC,317,0.30,2133.34
+2026-03-25,Onion,Uttar Pradesh,Prayagraj,Prayagraj APMC,298,220.17,1020.64
+2026-03-25,Onion,Uttar Pradesh,Raebarelli,Jayas APMC,1743,60.00,1200.0
+2026-03-25,Onion,Uttar Pradesh,Raebarelli,Lalganj APMC,2225,25.00,1100.0
+2026-03-25,Onion,Uttar Pradesh,Rampur,Rampur APMC,654,1.80,1709.05
+2026-03-25,Onion,Uttar Pradesh,Saharanpur,CHHUTMALPUR APMC,2188,0.40,1500.0
+2026-03-25,Onion,Uttar Pradesh,Saharanpur,Gangoh APMC,1754,38.00,936.84
+2026-03-25,Onion,Uttar Pradesh,Saharanpur,Saharanpur APMC,321,3.20,850.0
+2026-03-25,Onion,Uttar Pradesh,Sambhal,Muradabad APMC,318,199.00,800.0
+2026-03-25,Onion,Uttar Pradesh,Shahjahanpur,Meeranpur Katra APMC,4818,117.45,800.0
+2026-03-25,Onion,Uttar Pradesh,Shahjahanpur,Shahjahanpur APMC,322,229.00,1007.51
+2026-03-25,Onion,Uttar Pradesh,Shamli,Kairana APMC,2190,4.00,1200.0
+2026-03-25,Onion,Uttar Pradesh,Sonbhadra,Robertsganj APMC,1719,0.71,2613.34
+2026-03-25,Onion,Uttar Pradesh,Unnao,Unnao APMC,1143,1.72,1800.0
+2026-03-25,Onion,Uttar Pradesh,Varanasi,Varanasi APMC,327,834.64,818.99
+2026-03-25,Potato,Uttar Pradesh,Agra,Agra APMC,297,245.66,521.8
+2026-03-25,Potato,Uttar Pradesh,Agra,Fatehabad APMC,2193,240.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Agra,Fatehpur Sikri APMC,2197,75.00,550.0
+2026-03-25,Potato,Uttar Pradesh,Agra,Jagnair APMC,2196,30.00,1100.0
+2026-03-25,Potato,Uttar Pradesh,Agra,Khairagarh APMC,2195,1.50,600.0
+2026-03-25,Potato,Uttar Pradesh,Agra,Samsabad APMC,2198,240.00,514.58
+2026-03-25,Potato,Uttar Pradesh,Aligarh,Aligarh APMC,1720,33.00,611.06
+2026-03-25,Potato,Uttar Pradesh,Aligarh,Atrauli APMC,2199,14.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Aligarh,Khair APMC,1759,120.50,500.0
+2026-03-25,Potato,Uttar Pradesh,Ambedkarnagar,Akbarpur APMC,1721,29.80,1100.0
+2026-03-25,Potato,Uttar Pradesh,Amroha,Amroha APMC,1140,3.40,500.0
+2026-03-25,Potato,Uttar Pradesh,Amroha,Hasanpur APMC,1787,30.62,400.0
+2026-03-25,Potato,Uttar Pradesh,Auraiya,Auraiya APMC,796,40.20,600.0
+2026-03-25,Potato,Uttar Pradesh,Ayodhya,Rudauli APMC,2239,17.50,700.0
+2026-03-25,Potato,Uttar Pradesh,Badaun,Badayoun APMC,655,4.90,450.0
+2026-03-25,Potato,Uttar Pradesh,Badaun,Bilsi APMC,1790,191.00,578.53
+2026-03-25,Potato,Uttar Pradesh,Badaun,Bisoli APMC,2213,40.00,600.0
+2026-03-25,Potato,Uttar Pradesh,Badaun,Shahaswan APMC,2216,11.50,800.0
+2026-03-25,Potato,Uttar Pradesh,Badaun,Ujhani APMC,1744,211.50,450.0
+2026-03-25,Potato,Uttar Pradesh,Badaun,Wazirganj APMC,2214,10.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Baghpat,Baraut APMC,649,46.00,607.39
+2026-03-25,Potato,Uttar Pradesh,Baghpat,Khekda APMC,2181,2.00,740.0
+2026-03-25,Potato,Uttar Pradesh,Barabanki,Barabanki APMC,301,6104.81,606.79
+2026-03-25,Potato,Uttar Pradesh,Barabanki,Safdarganj APMC,1760,253.10,600.0
+2026-03-25,Potato,Uttar Pradesh,Bareilly,Bareilly APMC,302,60.50,600.0
+2026-03-25,Potato,Uttar Pradesh,Bijnor,Chaandpur APMC,1742,30.90,815.15
+2026-03-25,Potato,Uttar Pradesh,Bijnor,Kiratpur APMC,2206,2.10,500.0
+2026-03-25,Potato,Uttar Pradesh,Bulandshahar,Buland Shahr APMC,647,555.30,400.0
+2026-03-25,Potato,Uttar Pradesh,Bulandshahar,Jahangirabad APMC,2182,419.10,400.0
+2026-03-25,Potato,Uttar Pradesh,Bulandshahar,Khurja APMC,1753,29.10,409.24
+2026-03-25,Potato,Uttar Pradesh,Bulandshahar,Sikanderabad APMC,2184,94.50,564.02
+2026-03-25,Potato,Uttar Pradesh,Bulandshahar,Sikarpur APMC,2186,795.00,489.92
+2026-03-25,Potato,Uttar Pradesh,Bulandshahar,Siyana APMC,2183,4.50,700.0
+2026-03-25,Potato,Uttar Pradesh,Etah,Aliganj APMC,2202,24.50,500.0
+2026-03-25,Potato,Uttar Pradesh,Etah,Awagarh APMC,2203,25.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Etawah,Bharthna APMC,1741,46.50,506.45
+2026-03-25,Potato,Uttar Pradesh,Etawah,Etawah APMC,309,1041.37,560.01
+2026-03-25,Potato,Uttar Pradesh,Etawah,Jasvantnagar APMC,1770,116.00,550.0
+2026-03-25,Potato,Uttar Pradesh,Farukhabad,Farukhabad APMC,305,2541.73,452.15
+2026-03-25,Potato,Uttar Pradesh,Farukhabad,Kamlaganj APMC,2221,57.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Farukhabad,Kayamganj APMC,1737,135.40,450.0
+2026-03-25,Potato,Uttar Pradesh,Farukhabad,Mohamadabad APMC,2222,208.50,450.0
+2026-03-25,Potato,Uttar Pradesh,Fatehpur,Fatehpur APMC,795,23.47,528.48
+2026-03-25,Potato,Uttar Pradesh,Firozabad,Firozabad APMC,816,74.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Firozabad,Shikohabad APMC,1758,452.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Firozabad,Sirsaganj APMC,2204,1022.90,500.0
+2026-03-25,Potato,Uttar Pradesh,Firozabad,Tundla APMC,2205,124.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Ghaziabad,Ghaziabad APMC,306,24.80,746.37
+2026-03-25,Potato,Uttar Pradesh,Ghaziabad,Hapur APMC,1726,1129.00,863.18
+2026-03-25,Potato,Uttar Pradesh,Ghaziabad,Muradnagar APMC,2180,9.87,1141.5
+2026-03-25,Potato,Uttar Pradesh,Ghaziabad,Noida APMC,2803,122.33,859.28
+2026-03-25,Potato,Uttar Pradesh,Ghazipur,Yusufpur APMC,2241,13.00,1100.0
+2026-03-25,Potato,Uttar Pradesh,Hardoi,Hardoi APMC,308,5.00,600.0
+2026-03-25,Potato,Uttar Pradesh,Hardoi,Shahabad(New Mandi) APMC,1776,80.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Hathras,Haathras APMC,1730,173.88,536.09
+2026-03-25,Potato,Uttar Pradesh,Hathras,Shadabad APMC,2200,193.50,500.0
+2026-03-25,Potato,Uttar Pradesh,Jalaun (Orai),Konch APMC,1738,20.00,700.0
+2026-03-25,Potato,Uttar Pradesh,Kannuj,Chhibramau APMC,4665,1442.30,458.15
+2026-03-25,Potato,Uttar Pradesh,Kannuj,Kannauj APMC,1718,142.10,627.8
+2026-03-25,Potato,Uttar Pradesh,Kanpur,Baripaal APMC,1768,3.00,700.0
+2026-03-25,Potato,Uttar Pradesh,Kanpur,Kanpur(Grain) APMC,311,893.45,601.19
+2026-03-25,Potato,Uttar Pradesh,Kanpur,Uttaripura APMC,2219,171.50,500.0
+2026-03-25,Potato,Uttar Pradesh,Kasganj,Kasganj APMC,1139,911.83,600.0
+2026-03-25,Potato,Uttar Pradesh,Kushinagar,Kushinagar APMC,4683,60.00,1000.0
+2026-03-25,Potato,Uttar Pradesh,Lakhimpur,Golagokarnath APMC,1731,59.20,462.03
+2026-03-25,Potato,Uttar Pradesh,Lakhimpur,Lakhimpur APMC,313,3.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Lakhimpur,Paliakala APMC,1746,41.80,500.0
+2026-03-25,Potato,Uttar Pradesh,Lucknow,Lucknow APMC,315,400.05,615.4
+2026-03-25,Potato,Uttar Pradesh,Mainpuri,Bewar APMC,2201,104.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Mainpuri,Ghiraur APMC,1757,37.00,500.0
+2026-03-25,Potato,Uttar Pradesh,Mainpuri,Mainpuri APMC,316,1226.50,522.54
+2026-03-25,Potato,Uttar Pradesh,Mathura,Kosikalan APMC,1142,2.00,700.0
+2026-03-25,Potato,Uttar Pradesh,Mathura,Mathura APMC,653,62.40,612.9
+2026-03-25,Potato,Uttar Pradesh,Meerut,Meerut APMC,317,1.26,1029.02
+2026-03-25,Potato,Uttar Pradesh,Muzaffarnagar,Muzzafarnagar APMC,682,15.00,700.0
+2026-03-25,Potato,Uttar Pradesh,Pratapgarh,Pratapgarh APMC,660,17.80,800.0
+2026-03-25,Potato,Uttar Pradesh,Prayagraj,Prayagraj APMC,298,388.53,521.73
+2026-03-25,Potato,Uttar Pradesh,Raebarelli,Lalganj APMC,2225,80.52,1100.0
+2026-03-25,Potato,Uttar Pradesh,Raebarelli,Salon APMC,2227,50.00,600.0
+2026-03-25,Potato,Uttar Pradesh,Rampur,Rampur APMC,654,1.59,697.72
+2026-03-25,Potato,Uttar Pradesh,Rampur,Tanda(Rampur) APMC,2210,15.00,600.0
+2026-03-25,Potato,Uttar Pradesh,Saharanpur,CHHUTMALPUR APMC,2188,3.60,600.0
+2026-03-25,Potato,Uttar Pradesh,Saharanpur,Gangoh APMC,1754,9.80,500.0
+2026-03-25,Potato,Uttar Pradesh,Saharanpur,Nanuta APMC,4817,16.00,1000.0
+2026-03-25,Potato,Uttar Pradesh,Sambhal,Bhehjoi APMC,1786,16.00,400.0
+2026-03-25,Potato,Uttar Pradesh,Sambhal,Chandausi APMC,656,14.25,491.4
+2026-03-25,Potato,Uttar Pradesh,Sambhal,Muradabad APMC,318,18.00,510.0
+2026-03-25,Potato,Uttar Pradesh,Sambhal,Sambhal APMC,1788,2426.30,464.32
+2026-03-25,Potato,Uttar Pradesh,Shahjahanpur,Jalalabad APMC,1789,30.40,500.0
+2026-03-25,Potato,Uttar Pradesh,Shahjahanpur,Powayan APMC,4684,659.20,845.78
+2026-03-25,Potato,Uttar Pradesh,Shamli,Kairana APMC,2190,12.00,700.0
+2026-03-25,Potato,Uttar Pradesh,Shamli,Khandhla APMC,2800,3.00,800.0
+2026-03-25,Potato,Uttar Pradesh,Shamli,Shamli APMC,650,28.70,547.74
+2026-03-25,Potato,Uttar Pradesh,Sitapur,Mehmoodabad APMC,1774,660.98,600.0
+2026-03-25,Potato,Uttar Pradesh,Sitapur,Sidhauli APMC,4823,131.00,472.75
+2026-03-25,Potato,Uttar Pradesh,Sitapur,Sitapur APMC,324,71.00,535.21
+2026-03-25,Potato,Uttar Pradesh,Sonbhadra,Dudhi APMC,1778,0.10,800.0
+2026-03-25,Potato,Uttar Pradesh,Sonbhadra,Robertsganj APMC,1719,0.22,1359.42
+2026-03-25,Potato,Uttar Pradesh,Unnao,Unnao APMC,1143,4.39,969.0
+2026-03-25,Potato,Uttar Pradesh,Varanasi,Varanasi APMC,327,9.03,800.54
+2026-03-25,Tomato,Uttar Pradesh,Agra,Agra APMC,297,210.96,1637.12
+2026-03-25,Tomato,Uttar Pradesh,Agra,Fatehpur Sikri APMC,2197,0.30,1200.0
+2026-03-25,Tomato,Uttar Pradesh,Agra,Jagnair APMC,2196,1.00,1550.0
+2026-03-25,Tomato,Uttar Pradesh,Agra,Khairagarh APMC,2195,3.60,800.0
+2026-03-25,Tomato,Uttar Pradesh,Aligarh,Aligarh APMC,1720,6.20,1225.81
+2026-03-25,Tomato,Uttar Pradesh,Amroha,Amroha APMC,1140,132.80,1000.0
+2026-03-25,Tomato,Uttar Pradesh,Auraiya,Auraiya APMC,796,10.70,880.37
+2026-03-25,Tomato,Uttar Pradesh,Auraiya,Dibiapur APMC,1765,1.00,1800.0
+2026-03-25,Tomato,Uttar Pradesh,Ayodhya,Ayodhya APMC,4681,182.00,800.0
+2026-03-25,Tomato,Uttar Pradesh,Badaun,Badayoun APMC,655,8.60,1500.0
+2026-03-25,Tomato,Uttar Pradesh,Baghpat,Baraut APMC,649,11.00,1000.0
+2026-03-25,Tomato,Uttar Pradesh,Baghpat,Khekda APMC,2181,0.50,1200.0
+2026-03-25,Tomato,Uttar Pradesh,Barabanki,Barabanki APMC,301,36.30,800.0
+2026-03-25,Tomato,Uttar Pradesh,Barabanki,Safdarganj APMC,1760,7.70,800.0
+2026-03-25,Tomato,Uttar Pradesh,Bareilly,Bareilly APMC,302,27.90,1700.0
+2026-03-25,Tomato,Uttar Pradesh,Bijnor,Kiratpur APMC,2206,2.40,1200.0
+2026-03-25,Tomato,Uttar Pradesh,Bulandshahar,Buland Shahr APMC,647,5.70,1300.0
+2026-03-25,Tomato,Uttar Pradesh,Bulandshahar,Jahangirabad APMC,2182,0.40,1300.0
+2026-03-25,Tomato,Uttar Pradesh,Bulandshahar,Sikanderabad APMC,2184,19.00,800.0
+2026-03-25,Tomato,Uttar Pradesh,Bulandshahar,Sikarpur APMC,2186,0.50,1500.0
+2026-03-25,Tomato,Uttar Pradesh,Etah,Etah APMC,652,4.00,1000.0
+2026-03-25,Tomato,Uttar Pradesh,Etawah,Bharthna APMC,1741,1.25,600.0
+2026-03-25,Tomato,Uttar Pradesh,Fatehpur,Fatehpur APMC,795,15.00,1050.0
+2026-03-25,Tomato,Uttar Pradesh,Ghaziabad,Ghaziabad APMC,306,116.10,1356.49
+2026-03-25,Tomato,Uttar Pradesh,Ghaziabad,Muradnagar APMC,2180,0.83,2036.97
+2026-03-25,Tomato,Uttar Pradesh,Ghaziabad,Noida APMC,2803,108.69,1883.68
+2026-03-25,Tomato,Uttar Pradesh,Ghazipur,Jangipura APMC,2801,14.50,600.0
+2026-03-25,Tomato,Uttar Pradesh,Ghazipur,Yusufpur APMC,2241,10.00,400.0
+2026-03-25,Tomato,Uttar Pradesh,Gonda,Nawabganj APMC,2240,1.00,1200.0
+2026-03-25,Tomato,Uttar Pradesh,Hathras,Haathras APMC,1730,7.19,1422.53
+2026-03-25,Tomato,Uttar Pradesh,Jalaun (Orai),Jalaun APMC,1793,10.00,800.0
+2026-03-25,Tomato,Uttar Pradesh,Jalaun (Orai),Konch APMC,1738,14.00,1200.0
+2026-03-25,Tomato,Uttar Pradesh,Jaunpur,Jaunpur APMC,310,24.50,1118.37
+2026-03-25,Tomato,Uttar Pradesh,Jhansi,Jhansi APMC,666,9.00,1500.0
+2026-03-25,Tomato,Uttar Pradesh,Kanpur,Kanpur(Grain) APMC,311,5.59,1538.24
+2026-03-25,Tomato,Uttar Pradesh,Kasganj,Kasganj APMC,1139,2.50,700.0
+2026-03-25,Tomato,Uttar Pradesh,Khiri (Lakhimpur),Maigalganj APMC,2231,16.00,800.0
+2026-03-25,Tomato,Uttar Pradesh,Khiri (Lakhimpur),Mohammdi APMC,1968,36.50,600.0
+2026-03-25,Tomato,Uttar Pradesh,Lakhimpur,Golagokarnath APMC,1731,6.00,1000.0
+2026-03-25,Tomato,Uttar Pradesh,Lakhimpur,Lakhimpur APMC,313,0.70,900.0
+2026-03-25,Tomato,Uttar Pradesh,Lucknow,Lucknow APMC,315,1.28,1763.51
+2026-03-25,Tomato,Uttar Pradesh,Mathura,Kosikalan APMC,1142,1.50,800.0
+2026-03-25,Tomato,Uttar Pradesh,Mathura,Mathura APMC,653,30.25,885.8
+2026-03-25,Tomato,Uttar Pradesh,Mau(Maunathbhanjan),Kopaganj APMC,1715,172.00,1000.0
+2026-03-25,Tomato,Uttar Pradesh,Meerut,Meerut APMC,317,0.34,2022.16
+2026-03-25,Tomato,Uttar Pradesh,Mirzapur,Ahirora APMC,2243,2.00,2000.0
+2026-03-25,Tomato,Uttar Pradesh,Muzaffarnagar,Muzzafarnagar APMC,682,8.00,1200.0
+2026-03-25,Tomato,Uttar Pradesh,Prayagraj,Ajuha APMC,1724,2.50,1600.0
+2026-03-25,Tomato,Uttar Pradesh,Prayagraj,Prayagraj APMC,298,1.93,2087.8
+2026-03-25,Tomato,Uttar Pradesh,Raebarelli,Lalganj APMC,2225,2.50,1000.0
+2026-03-25,Tomato,Uttar Pradesh,Rampur,Rampur APMC,654,0.36,1490.63
+2026-03-25,Tomato,Uttar Pradesh,Saharanpur,CHHUTMALPUR APMC,2188,1.60,1700.0
+2026-03-25,Tomato,Uttar Pradesh,Saharanpur,Gangoh APMC,1754,2.80,1000.0
+2026-03-25,Tomato,Uttar Pradesh,Saharanpur,Saharanpur APMC,321,64.20,991.98
+2026-03-25,Tomato,Uttar Pradesh,Sambhal,Chandausi APMC,656,14.80,1025.95
+2026-03-25,Tomato,Uttar Pradesh,Sant Kabir Nagar,Khalilabad APMC,2249,81.50,800.0
+2026-03-25,Tomato,Uttar Pradesh,Shahjahanpur,Tilhar APMC,1736,6.00,1000.0
+2026-03-25,Tomato,Uttar Pradesh,Shamli,Kairana APMC,2190,2.00,1500.0
+2026-03-25,Tomato,Uttar Pradesh,Shamli,Khandhla APMC,2800,7.00,1400.0
+2026-03-25,Tomato,Uttar Pradesh,Shamli,Thanabhawan APMC,2191,0.80,1400.0
+2026-03-25,Tomato,Uttar Pradesh,Sitapur,Maholi APMC,4905,44.00,600.0
+2026-03-25,Tomato,Uttar Pradesh,Sitapur,Mishrit APMC,4904,85.50,500.0
+2026-03-25,Tomato,Uttar Pradesh,Sitapur,Sitapur APMC,324,19.50,600.0
+2026-03-25,Tomato,Uttar Pradesh,Sonbhadra,Robertsganj APMC,1719,0.06,2291.48
+2026-03-25,Tomato,Uttar Pradesh,Unnao,Unnao APMC,1143,2.81,1464.47
+2026-03-25,Tomato,Uttar Pradesh,Varanasi,Varanasi APMC,327,0.73,2398.47

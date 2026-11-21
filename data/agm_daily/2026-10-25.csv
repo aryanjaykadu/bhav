@@ -1,0 +1,7 @@
+date,commodity,state,district,market,mkt_id,arrival_t,modal_price
+2026-10-25,Wheat,Uttar Pradesh,Sambhal,Bhehjoi APMC,1786,32.00,2505.0
+2026-10-25,Onion,Uttar Pradesh,Agra,Samsabad APMC,2198,1.00,3200.0
+2026-10-25,Potato,Uttar Pradesh,Agra,Samsabad APMC,2198,470.00,500.0
+2026-10-25,Potato,Uttar Pradesh,Sonbhadra,Dudhi APMC,1778,10.00,1300.0
+2026-10-25,Tomato,Uttar Pradesh,Agra,Samsabad APMC,2198,2.00,1500.0
+2026-10-25,Tomato,Uttar Pradesh,Sonbhadra,Dudhi APMC,1778,5.60,2900.0
