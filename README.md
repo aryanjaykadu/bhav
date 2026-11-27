@@ -1,7 +1,7 @@
 # Bhav · भाव
 
 **Sahi bhav. Sahi samay.** Mandi intelligence for Uttar Pradesh farmers, built on a year of real Agmarknet data.
-The concept and evidence are in [CONCEPT.md](CONCEPT.md); how it was built, step by step, is in [docs/GUIDEBOOK.md](docs/GUIDEBOOK.md); hackathon form text is in [FORM_ANSWERS.md](FORM_ANSWERS.md).
+The concept and evidence are in [CONCEPT.md](CONCEPT.md); how it was built, step by step, is in [docs/GUIDEBOOK.md](docs/GUIDEBOOK.md); the business model and launch checklist are in [docs/COMMERCIAL_PLAN.md](docs/COMMERCIAL_PLAN.md); hackathon form text is in [FORM_ANSWERS.md](FORM_ANSWERS.md).
 
 ```
 bhav/
