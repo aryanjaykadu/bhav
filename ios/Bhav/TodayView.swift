@@ -313,6 +313,7 @@ struct RankRow: View {
     }
 }
 
+@MainActor
 enum Verdict {
     static func style(_ v: String, _ s: AppStore) -> (String, String, Color) {
         switch v {
