@@ -76,6 +76,7 @@ date,commodity,state,district,market,mkt_id,arrival_t,modal_price
 2026-11-27,Wheat,Uttar Pradesh,Kanpur Dehat,Rura APMC,2220,4.89,2780.0
 2026-11-27,Wheat,Uttar Pradesh,Lucknow,Banthara APMC,2224,21.92,2560.0
 2026-11-27,Wheat,Uttar Pradesh,Maharajganj,Anandnagar APMC,1773,8.10,2400.0
+2026-11-27,Wheat,Uttar Pradesh,Mathura,Kosikalan APMC,1142,14.00,2850.0
 2026-11-27,Wheat,Uttar Pradesh,Prayagraj,Prayagraj APMC,298,36.50,2700.0
 2026-11-27,Wheat,Uttar Pradesh,Saharanpur,Nakur APMC,4816,9.50,2610.0
 2026-11-27,Wheat,Uttar Pradesh,Shahjahanpur,Jalalabad APMC,1789,7.68,2550.0
@@ -105,6 +106,7 @@ date,commodity,state,district,market,mkt_id,arrival_t,modal_price
 2026-11-27,Potato,Uttar Pradesh,Kanpur,Uttaripura APMC,2219,40.00,500.0
 2026-11-27,Potato,Uttar Pradesh,Kasganj,Kasganj APMC,1139,32.25,600.0
 2026-11-27,Potato,Uttar Pradesh,Mainpuri,Ghiraur APMC,1757,7837.00,300.66
+2026-11-27,Potato,Uttar Pradesh,Mathura,Kosikalan APMC,1142,11.00,810.0
 2026-11-27,Potato,Uttar Pradesh,Mathura,Mathura APMC,653,17.50,600.0
 2026-11-27,Potato,Uttar Pradesh,Muzaffarnagar,Muzzafarnagar APMC,682,12.00,700.0
 2026-11-27,Potato,Uttar Pradesh,Prayagraj,Prayagraj APMC,298,2.50,700.0
@@ -118,6 +120,7 @@ date,commodity,state,district,market,mkt_id,arrival_t,modal_price
 2026-11-27,Tomato,Uttar Pradesh,Ghazipur,Jangipura APMC,2801,15.00,1200.0
 2026-11-27,Tomato,Uttar Pradesh,Hardoi,Hardoi APMC,308,39.30,1500.0
 2026-11-27,Tomato,Uttar Pradesh,Kanpur,Kanpur(Grain) APMC,311,5.00,2100.0
+2026-11-27,Tomato,Uttar Pradesh,Mathura,Kosikalan APMC,1142,5.00,1360.0
 2026-11-27,Tomato,Uttar Pradesh,Mathura,Mathura APMC,653,0.30,1000.0
 2026-11-27,Tomato,Uttar Pradesh,Shahjahanpur,Jalalabad APMC,1789,27.50,1600.0
 2026-11-27,Tomato,Uttar Pradesh,Shamli,Kairana APMC,2190,3.00,1800.0

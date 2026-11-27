@@ -6,7 +6,8 @@ enum Shared {
     static var defaults: UserDefaults { UserDefaults(suiteName: group) ?? .standard }
 
     static var server: String {
-        get { defaults.string(forKey: "server") ?? "http://localhost:8000" }
+        // Default comes from the BhavServer Info.plist key (set it to the deployed URL in project.yml).
+        get { defaults.string(forKey: "server") ?? (Bundle.main.object(forInfoDictionaryKey: "BhavServer") as? String) ?? "http://localhost:8000" }
         set { defaults.set(newValue, forKey: "server") }
     }
     static var district: String {

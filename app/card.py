@@ -22,9 +22,12 @@ GRAD = {"Potato": ("#E39A5B", "#9A5320"), "Wheat": ("#F4C24A", "#B97A08"), "Padd
 INK = {"Mustard": (43, 33, 0)}
 
 FONT_DIRS = [Path("/usr/share/fonts"), Path("C:/Windows/Fonts"), Path("/System/Library/Fonts")]
+# Devanagari and Latin come from separate Noto fonts on Linux; Windows' Nirmala covers both.
 FONT_NAMES = {
     "bold": ["NotoSansDevanagari-Bold.ttf", "NotoSansDevanagari-ExtraBold.ttf", "Nirmala.ttc", "NirmalaB.ttf"],
     "regular": ["NotoSansDevanagari-Regular.ttf", "Nirmala.ttc", "NirmalaUI.ttf"],
+    "latin-bold": ["NotoSans-Bold.ttf", "Nirmala.ttc", "segoeuib.ttf", "DejaVuSans-Bold.ttf"],
+    "latin-regular": ["NotoSans-Regular.ttf", "Nirmala.ttc", "segoeui.ttf", "DejaVuSans.ttf"],
 }
 RAQM = features.check("raqm")
 
@@ -48,9 +51,50 @@ def _font(kind: str, size: int) -> ImageFont.FreeTypeFont:
     path = _font_path(kind)
     if not path:
         return ImageFont.load_default(size)
-    index = 1 if kind == "bold" and path.lower().endswith(".ttc") else 0   # Nirmala.ttc: 0 regular, 1 bold
+    index = 1 if kind.endswith("bold") and path.lower().endswith(".ttc") else 0   # Nirmala.ttc: 0 regular, 1 bold
     layout = ImageFont.Layout.RAQM if RAQM else ImageFont.Layout.BASIC
     return ImageFont.truetype(path, size, index=index, layout_engine=layout)
+
+
+LATIN_ONLY = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz·•()&")
+
+
+def _runs(text: str) -> list[tuple[str, bool]]:
+    """Split text into (run, is_devanagari). Latin letters and · need the Latin font; Devanagari needs
+    the Devanagari font; digits, ₹, spaces and punctuation exist in both and join the run they sit in."""
+    out: list[tuple[str, bool]] = []
+    for ch in text:
+        if "ऀ" <= ch <= "ॿ" or ch in "‌‍":
+            deva = True
+        elif ch in LATIN_ONLY:
+            deva = False
+        else:
+            deva = out[-1][1] if out else True
+        if out and out[-1][1] == deva:
+            out[-1] = (out[-1][0] + ch, deva)
+        else:
+            out.append((ch, deva))
+    return out
+
+
+def _text(d: ImageDraw.ImageDraw, xy: tuple[float, float], text: str, weight: str, size: int, fill, anchor: str = "la") -> None:
+    """Draw mixed Hindi/Latin text, each run in a font that has its glyphs. anchor: l/r/m + a/m."""
+    runs = [(t, _font(weight if deva else f"latin-{weight}", size)) for t, deva in _runs(text)]
+    width = sum(f.getlength(t) for t, f in runs)
+    x, y = xy
+    if anchor[0] == "r":
+        x -= width
+    elif anchor[0] == "m":
+        x -= width / 2
+    v = "s" if anchor[1] == "a" else "m"
+    base = _font(weight, size)
+    asc = base.getmetrics()[0]
+    for t, f in runs:
+        if v == "s":
+            d.text((x, y + asc), t, font=f, fill=fill, anchor="ls")
+        else:
+            d.text((x, y), t, font=f, fill=fill, anchor="lm")
+        x += f.getlength(t)
 
 
 def _hex(c: str) -> tuple[int, int, int]:
@@ -109,14 +153,14 @@ def render(compare: dict, district_hi: str, footer: str = "") -> bytes:
     d = ImageDraw.Draw(img, "RGBA")          # RGBA mode blends translucent fills over the gradient
     pad = 84
 
-    d.text((pad, 74), "भाव", font=_font("bold", 76), fill=ink)
+    _text(d, (pad, 74), "भाव", "bold", 76, ink)
     date = _hi_date(compare.get("data_end", ""))
-    d.text((W - pad, 96), date, font=_font("regular", 34), fill=soft, anchor="ra")
+    _text(d, (W - pad, 96), date, "regular", 34, soft, "ra")
 
     title = f"{CROPS[crop]['hi']} · {district_hi} के पास"
-    d.text((pad, 214), title, font=_font("bold", 64), fill=ink)
+    _text(d, (pad, 214), title, "bold", 64, ink)
     sub = f"{int(compare['qty'])} क्विंटल पर, भाड़ा-आढ़त-शुल्क काटकर हाथ में"
-    d.text((pad, 304), sub, font=_font("regular", 34), fill=soft)
+    _text(d, (pad, 304), sub, "regular", 34, soft)
 
     rows = [r for r in compare["rows"] if not r.get("stale")][:3]
     y = 384
@@ -125,19 +169,19 @@ def render(compare: dict, district_hi: str, footer: str = "") -> bytes:
         d.rounded_rectangle(box, radius=38, fill=(255, 255, 255, 60 if i == 0 else 34))
         cx, cy = pad + 34, y + 75
         d.ellipse((cx - 34, cy - 34, cx + 34, cy + 34), fill=(255, 255, 255, 110 if i == 0 else 60))
-        d.text((cx, cy), str(i + 1), font=_font("bold", 40), fill=ink, anchor="mm")
+        _text(d, (cx, cy), str(i + 1), "bold", 40, ink, "mm")
         name = r["market"].replace(" APMC", "").replace("(Grain)", "").strip()
-        d.text((pad + 96, y + 26), name, font=_font("bold", 44), fill=ink)
-        d.text((pad + 96, y + 86), f"{r['km']:g} km · मंडी भाव {_inr(r['price'])}", font=_font("regular", 30), fill=soft)
-        d.text((W - pad, y + 36), _inr(r["net_per_qtl"]), font=_font("bold", 56), fill=ink, anchor="ra")
-        d.text((W - pad, y + 104), "हाथ में / क्विंटल", font=_font("regular", 26), fill=soft, anchor="ra")
+        _text(d, (pad + 96, y + 26), name, "bold", 44, ink)
+        _text(d, (pad + 96, y + 86), f"{r['km']:g} km · मंडी भाव {_inr(r['price'])}", "regular", 30, soft)
+        _text(d, (W - pad, y + 36), _inr(r["net_per_qtl"]), "bold", 56, ink, "ra")
+        _text(d, (W - pad, y + 104), "हाथ में / क्विंटल", "regular", 26, soft, "ra")
         y += 170
     if not rows:
-        d.text((pad, 470), "आज आसपास कोई ताज़ा भाव नहीं आया।", font=_font("bold", 44), fill=ink)
+        _text(d, (pad, 470), "आज आसपास कोई ताज़ा भाव नहीं आया।", "bold", 44, ink)
 
-    d.text((pad, H - 132), "Agmarknet के सरकारी भाव से", font=_font("regular", 30), fill=soft)
+    _text(d, (pad, H - 132), "Agmarknet के सरकारी भाव से", "regular", 30, soft)
     if footer:
-        d.text((pad, H - 86), footer, font=_font("bold", 32), fill=ink)
+        _text(d, (pad, H - 86), footer, "bold", 32, ink)
 
     out = io.BytesIO()
     img.save(out, "PNG", optimize=True)

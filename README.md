@@ -11,7 +11,7 @@ bhav/
   design/         Single-source design system: tokens, icons, strings, logo generator
   collectors/     Agmarknet 2.0 public-API collector (daily, resumable)
   ml/             build_dataset.py -> train.py -> opportunity.py
-  tests/          22 pytest tests (money maths, slip audit, parsing, channels, API)
+  tests/          28 pytest tests (money maths, slip audit, parsing, channels, API, webhooks, cards)
   submission/     one-pager PDF, screenshots, demo video, architecture, make_zip.py
   data/           raw extracts + processed parquet (rebuildable)
   models/         pulse.joblib, metrics.json, tide.json, season.json, opportunity.json
@@ -31,7 +31,29 @@ Farmers can use Bhav without the app. Both channels share one brain (`app/channe
 | Phone call | `POST /ivr/voice`, `POST /ivr/answer` | Twilio Voice: listens in Hindi (`hi-IN` speech), answers aloud |
 | Simulator | `POST /api/chat`, web app → **व्हाट्सऐप** tab | Test both flows without any account; the phone button speaks the answer |
 
-To go live, expose the server (e.g. `ngrok http 8000`) and paste the HTTPS URLs into a Twilio WhatsApp sandbox and a Twilio phone number.
+| Missed-call line | `POST /missed`, `POST /missed/answer` | Rejects the call (free for the farmer) and calls back within seconds with today's price for the saved crop; capped per number per day |
+
+Every WhatsApp price answer carries a 1080×1080 **Bhav Card** image (`GET /card/{district}/{crop}.png`) made to be forwarded to village groups. Sending **हटाओ** or **delete** removes a farmer's profile. With `TWILIO_AUTH_TOKEN` set, every webhook must carry a valid Twilio signature.
+
+## Deploy (production)
+
+`Dockerfile` + `render.yaml` deploy the server as one Docker service (Render → New → Blueprint → this repo). The image includes libraqm so Hindi on price cards is shaped correctly; `.github/workflows/server.yml` runs the tests, builds the image, starts it and uploads sample cards on every push.
+
+| Setting | Purpose |
+|---|---|
+| `PUBLIC_URL` | HTTPS address Twilio reaches the server at (used for card links and signature checks) |
+| `ANTHROPIC_API_KEY` | Claude for free-text questions and slip photos (rules work without it) |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_NUMBER` | WhatsApp, IVR, missed-call call-backs, signature checks |
+| `BHAV_STATE_DIR` | Persistent folder for farmer profiles and leads (`/var/bhav` on the Render disk) |
+| `BHAV_CONTACT_EMAIL` | Contact shown on `/privacy`, `/terms` and `/business` |
+| `BHAV_ADMIN_TOKEN` | Bearer token for `GET /api/leads` |
+| `BHAV_REFRESH_HOURS`, `BHAV_RATE_PER_MIN`, `BHAV_CALLBACKS_PER_DAY` | Data refresh interval (3), API rate limit per client (120/min), call-backs per number per day (5) |
+
+Health: `GET /healthz`. Point the apps at the deployed URL: `BhavServer` in `ios/project.yml`, `extra.apiUrl` in `mobile/app.json`.
+
+## Business
+
+Farmers never pay, and no mandi or trader can pay for a better rank. `/business` is the sales page for FPOs (proposed ₹2,499/month), government Atlas licences and service partners; its form and the iPhone app's storage-loan and truck-booking buttons send consented requests to `POST /api/leads`.
 
 **Submission pack:** `python submission/make_zip.py` builds `submission/Bhav_submission.zip` (under 20 MB).
 
