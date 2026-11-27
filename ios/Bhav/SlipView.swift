@@ -174,7 +174,7 @@ final class SlipReading {
     var seen: [Double] = []
     var values: [Field: Double] = [:]
     var active: Field = .bags
-    private static let number = try! Regex("[0-9]+(?:\.[0-9]+)?")
+    private static let number = try! Regex(#"[0-9]+(?:\.[0-9]+)?"#)
 
     func see(_ text: String) {
         let cleaned = text.replacingOccurrences(of: ",", with: "")
