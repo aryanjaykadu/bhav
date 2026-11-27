@@ -1,0 +1,43 @@
+name: Server tests + Docker image
+
+on:
+  push:
+    paths-ignore: ["ios/**", "mobile/**", "submission/**", "docs/**", "*.md"]
+  workflow_dispatch:
+
+jobs:
+  test-and-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Tests
+        run: |
+          pip install -r requirements.txt pytest
+          python -m pytest -q
+      - name: Build image
+        run: docker build -t bhav .
+      - name: Run image and check it
+        run: |
+          docker run -d --name bhav -p 8000:8000 -e BHAV_AS_OF=data -e BHAV_REFRESH_HOURS=0 bhav
+          for i in $(seq 1 60); do curl -sf localhost:8000/healthz && break; sleep 2; done
+          echo
+          curl -sf localhost:8000/healthz | python3 -m json.tool
+          curl -sf -o card-potato.png "localhost:8000/card/Kannuj/Potato.png?qty=50"
+          curl -sf -o card-paddy.png "localhost:8000/card/Hardoi/Paddy.png?qty=80"
+          curl -sf localhost:8000/privacy | grep -q "Privacy"
+          curl -s -X POST localhost:8000/missed -d "From=%2B919999000001" | grep -q Reject
+          file card-*.png
+      - name: Logs
+        if: always()
+        run: docker logs bhav 2>&1 | tail -50
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: price-cards
+          path: card-*.png
+          if-no-files-found: ignore

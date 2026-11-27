@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+**/__pycache__
+**/*.pyc
+.pytest_cache
+mobile
+ios
+submission
+docs
+tests
+data/raw
+data/channel_users.json
+*.log

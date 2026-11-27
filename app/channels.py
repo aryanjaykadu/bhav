@@ -11,6 +11,7 @@ just send "आज का भाव?" the next morning.
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
 from pathlib import Path
@@ -21,7 +22,8 @@ from .crops import CROPS
 from .geo import info
 from .store import Store
 
-USERS = Path(__file__).resolve().parent.parent / "data" / "channel_users.json"
+# Farmer profiles live outside the image in production (BHAV_STATE_DIR = a persistent disk).
+USERS = Path(os.environ.get("BHAV_STATE_DIR") or Path(__file__).resolve().parent.parent / "data") / "channel_users.json"
 _lock = threading.Lock()
 
 HELP = {
@@ -38,6 +40,7 @@ HELP = {
 }
 GREETINGS = {"hi", "hello", "namaste", "नमस्ते", "help", "मदद", "start", "menu", "हेलो"}
 REPEAT = {"bhav", "भाव", "aaj", "आज", "आज का भाव", "today", "price", "rate", "दाम"}
+FORGET = {"delete", "stop", "forget", "हटाओ", "मिटाओ", "भूल जाओ", "बंद"}
 
 
 def _load() -> dict:
@@ -59,8 +62,9 @@ def _strip(text: str) -> str:
     return re.sub(r"\s+", " ", text.replace("‍", "")).strip()
 
 
-def handle_text(store: Store, phone: str, text: str, voice: bool = False) -> str:
-    """One farmer message in -> one reply out. Pure function of (profile, text, data)."""
+def handle_text(store: Store, phone: str, text: str, voice: bool = False, meta: dict | None = None) -> str:
+    """One farmer message in -> one reply out. Pure function of (profile, text, data).
+    When the reply is a price answer, meta["card"] gets (crop, district, qty) for the share card."""
     text = _strip(text or "")
     with _lock:
         users = _load()
@@ -68,6 +72,13 @@ def handle_text(store: Store, phone: str, text: str, voice: bool = False) -> str
     lang = prof.get("lang", "hi")
     low = text.lower()
 
+    if low in FORGET:
+        with _lock:
+            users = _load()
+            users.pop(phone, None)
+            _save(users)
+        return ("आपकी जानकारी हटा दी गई। फिर से शुरू करने के लिए कभी भी *नमस्ते* लिखें।" if lang != "en"
+                else "Your details are deleted. Send *hello* any time to start again.")
     if low in {"english", "eng", "angrezi"}:
         prof["lang"] = "en"
         reply = HELP["en"]
@@ -95,6 +106,8 @@ def handle_text(store: Store, phone: str, text: str, voice: bool = False) -> str
                     else {"verdict": "abstain", "options": []})
             msp = engine.msp_info(store, crop)
             reply, _ = advisor.explain({"compare": cmp_, "hold": hold, "msp": msp}, lang)
+            if meta is not None and cmp_["best"]:
+                meta["card"] = (crop, home, qty)
             if not voice and cmp_["best"]:
                 top = [r for r in cmp_["rows"] if not r["stale"]][:3]
                 head = "आसपास की 3 सबसे अच्छी मंडियाँ (हाथ में):" if lang != "en" else "Top 3 nearby markets (in hand):"
@@ -109,8 +122,9 @@ def handle_text(store: Store, phone: str, text: str, voice: bool = False) -> str
 
 
 # ---------------------------------------------------------------- TwiML
-def twiml_message(text: str) -> str:
-    return f'<?xml version="1.0" encoding="UTF-8"?><Response><Message>{escape(text)}</Message></Response>'
+def twiml_message(text: str, media: str | None = None) -> str:
+    body = f"<Body>{escape(text)}</Body>" + (f"<Media>{escape(media)}</Media>" if media else "")
+    return f'<?xml version="1.0" encoding="UTF-8"?><Response><Message>{body}</Message></Response>'
 
 
 def _say(text: str, lang: str) -> str:
@@ -139,3 +153,24 @@ def profile(phone: str) -> dict:
     if p.get("district"):
         p["district_hi"] = info(p["district"])["hi"]
     return p
+
+
+# ---------------------------------------------------------------- missed-call line
+def twiml_reject() -> str:
+    """Reject the incoming call as busy: the farmer is not charged; Bhav calls back."""
+    return '<?xml version="1.0" encoding="UTF-8"?><Response><Reject reason="busy"/></Response>'
+
+
+def twiml_call_back(store: Store, phone: str, base: str) -> str:
+    """What the farmer hears when Bhav calls back: today's answer for their saved crop, or a question."""
+    prof = _load().get(phone, {})
+    if not (prof.get("crop") and prof.get("qty")):
+        return twiml_voice_welcome(base)
+    reply = handle_text(store, phone, "भाव", voice=True)
+    lang = prof.get("lang", "hi")
+    return ('<?xml version="1.0" encoding="UTF-8"?><Response>'
+            + _say("नमस्ते, भाव से बोल रहे हैं।" if lang != "en" else "Hello, this is Bhav.", lang)
+            + _say(reply, lang)
+            + f'<Gather input="speech" language="hi-IN" speechTimeout="auto" action="{base}/ivr/answer" method="POST">'
+            + _say("कोई और फ़सल या सवाल हो तो बोलिए।" if lang != "en" else "Ask about another crop, or hang up.", lang)
+            + '</Gather></Response>')

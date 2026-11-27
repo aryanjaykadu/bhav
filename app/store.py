@@ -115,8 +115,19 @@ class Store:
         self.live_status = {"state": "done", "added_days": len(added), "days": added,
                             "data_end": str(self.data_end.date())}
 
-    def start_live(self) -> None:
-        threading.Thread(target=self.refresh_live, daemon=True).start()
+    def start_live(self, every_hours: float = 0) -> None:
+        """Pull missing days now; with every_hours > 0, keep re-pulling today in the background."""
+        def loop() -> None:
+            import time
+            while True:
+                try:
+                    self.refresh_live()
+                except Exception as e:  # never let the refresher die
+                    log.warning("live refresh failed: %s", e)
+                if every_hours <= 0:
+                    return
+                time.sleep(every_hours * 3600)
+        threading.Thread(target=loop, daemon=True, name="bhav-live").start()
 
     # ------------------------------------------------------------------ queries
     def markets(self, commodity: str) -> pd.DataFrame:

@@ -1,0 +1,33 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# New → Blueprint → pick this repo. Fill the secret values in the dashboard when asked.
+services:
+  - type: web
+    name: bhav
+    runtime: docker
+    plan: standard            # 2 GB RAM: pandas + the model use ~350 MB; leaves room for card rendering
+    region: singapore         # closest Render region to India
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: bhav-state
+      mountPath: /var/bhav    # farmer profiles for WhatsApp/phone survive deploys
+      sizeGB: 1
+    envVars:
+      - key: PUBLIC_URL
+        sync: false           # e.g. https://bhav.onrender.com or your own domain
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_NUMBER
+        sync: false
+      - key: BHAV_CONTACT_EMAIL
+        sync: false
+      - key: BHAV_CARD_FOOTER
+        value: "WhatsApp पर पूछें: भाव"
+      - key: BHAV_RATE_PER_MIN
+        value: "120"
+      - key: BHAV_CALLBACKS_PER_DAY
+        value: "5"

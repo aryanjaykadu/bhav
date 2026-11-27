@@ -7,6 +7,9 @@ import pytest
 
 os.environ["BHAV_DISABLE_LLM"] = "1"          # deterministic: rules + templates
 os.environ["BHAV_AS_OF"] = "data"             # freshness relative to the newest report, not the wall clock
+import tempfile  # noqa: E402
+os.environ["BHAV_STATE_DIR"] = tempfile.mkdtemp(prefix="bhav-test-")   # never touch real farmer profiles
+os.environ.pop("TWILIO_AUTH_TOKEN", None)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app import advisor, channels, engine, parchi  # noqa: E402
@@ -139,3 +142,51 @@ def test_ivr_flow(client):
 @pytest.mark.parametrize("path", ["/api/meta", "/api/atlas", "/api/model", "/api/pulse?commodity=Potato&district=Agra", "/api/parchi/sample"])
 def test_api_endpoints(client, path):
     assert client.get(path).status_code == 200
+
+
+# ---------------------------------------------------------------- production surface
+def test_price_card_is_a_png(client):
+    r = client.get("/card/Kannuj/Potato.png?qty=50")
+    assert r.status_code == 200 and r.headers["content-type"] == "image/png"
+    assert r.content[1:4] == b"PNG" and len(r.content) > 20_000
+    assert client.get("/card/Nowhere/Potato.png").status_code == 400
+
+
+def test_whatsapp_price_answer_carries_the_card(client):
+    r = client.post("/whatsapp", data={"From": "whatsapp:+910000000001", "Body": "कन्नौज में 50 क्विंटल आलू"})
+    assert "<Media>" in r.text and "/card/Kannuj/Potato.png" in r.text
+    help_ = client.post("/whatsapp", data={"From": "whatsapp:+910000000002", "Body": "hello"})
+    assert "<Media>" not in help_.text
+
+
+def test_forget_deletes_the_profile(client):
+    phone = "whatsapp:+910000000003"
+    client.post("/whatsapp", data={"From": phone, "Body": "हरदोई 80 बोरी धान"})
+    assert channels.profile(phone).get("crop") == "Paddy"
+    client.post("/whatsapp", data={"From": phone, "Body": "हटाओ"})
+    assert channels.profile(phone) == {}
+
+
+def test_missed_call_is_rejected_and_called_back(client):
+    r = client.post("/missed", data={"From": "+910000000004"})
+    assert "<Reject" in r.text
+    client.post("/whatsapp", data={"From": "+910000000004", "Body": "50 क्विंटल आलू कन्नौज"})
+    back = client.post("/missed/answer", data={"To": "+910000000004"})
+    assert "<Say" in back.text and "₹" in back.text
+
+
+def test_twilio_signature_is_enforced_when_configured(client, monkeypatch):
+    from app import telephony
+    monkeypatch.setenv("TWILIO_AUTH_TOKEN", "secret")
+    assert client.post("/whatsapp", data={"From": "x", "Body": "hello"}).status_code == 403
+    url, params = "http://testserver/whatsapp", {"From": "x", "Body": "hello"}
+    import base64, hashlib, hmac
+    sig = base64.b64encode(hmac.new(b"secret", (url + "Bodyhello" + "Fromx").encode(), hashlib.sha1).digest()).decode()
+    assert telephony.signature_ok(url, params, sig)
+    assert client.post("/whatsapp", data=params, headers={"X-Twilio-Signature": sig}).status_code == 200
+
+
+def test_health_and_legal_pages(client):
+    h = client.get("/healthz").json()
+    assert h["ok"] and h["data_end"]
+    assert "Privacy" in client.get("/privacy").text and "{{CONTACT}}" not in client.get("/terms").text

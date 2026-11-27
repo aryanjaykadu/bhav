@@ -45,7 +45,7 @@ struct PlannerView: View {
 
     private func outcome(_ share: Double, best: MandiRow, opt: HoldOption) -> Outcome {
         let q = store.qty, now = q * share / 100, later = q - now
-        let today = now * best.net_per_qtl
+        let today = best.net * share / 100           // exact server total, not rounded ₹/q × q
         return Outcome(share: share,
                        low: today + later * (best.net_per_qtl + opt.gain_low),
                        mid: today + later * (best.net_per_qtl + opt.gain_per_qtl),
@@ -125,6 +125,10 @@ struct PlannerView: View {
                              "The wider the band, the more risk you carry. Selling everything today carries none."))
                     .font(.footnote).foregroundStyle(.secondary)
             }
+        }
+
+        if hold.verdict == "hold" || hold.verdict == "split" {
+            StorageOffer(qty: store.qty - sellQ, value: (store.qty - sellQ) * best.net_per_qtl)
         }
 
         Surface {
@@ -249,6 +253,86 @@ struct SeasonCard: View {
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }
+        }
+    }
+}
+
+
+/// Holding is the advice → offer a registered warehouse and a loan against the stored crop
+/// (warehouse receipt), so the farmer isn't forced to sell for cash. A partner fee, if any, is disclosed.
+struct StorageOffer: View {
+    @Environment(AppStore.self) private var store
+    let qty: Double
+    let value: Double
+    @State private var asking = false
+
+    var body: some View {
+        Surface {
+            VStack(alignment: .leading, spacing: 10) {
+                Label(store.t("रखिए, और पैसा भी लीजिए", "Store it, and get cash now"), systemImage: "building.columns.fill")
+                    .font(.headline)
+                Text(store.t("सरकारी पंजीकृत (WDRA) गोदाम में \(Int(qty.rounded())) क्विंटल रखें और रसीद पर कर्ज़ लें — बेचने की जल्दी नहीं।",
+                             "Keep \(Int(qty.rounded())) q in a WDRA-registered warehouse and borrow against the receipt — no rush to sell."))
+                    .font(.subheadline).foregroundStyle(.secondary)
+                Text(store.t("फ़सल की कीमत ≈ \(Bhav.rupees(value))", "Crop value ≈ \(Bhav.rupees(value))"))
+                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                Button(store.t("मुझे कॉल करें", "Call me about this"), systemImage: "phone.arrow.down.left") { asking = true }
+                    .buttonStyle(.glassProminent)
+                    .tint(store.crop.deep)
+                Text(store.t("Bhav को साझेदार से शुल्क मिल सकता है; रैंकिंग पर इसका कोई असर नहीं।",
+                             "Bhav may earn a fee from the partner; it never changes the ranking."))
+                    .font(.caption2).foregroundStyle(.tertiary)
+            }
+        }
+        .sheet(isPresented: $asking) {
+            LeadSheet(kind: "storage", note: "Planner: hold \(Int(qty.rounded())) q")
+                .presentationDetents([.medium])
+        }
+    }
+}
+
+/// Phone number + consent → POST /api/leads. Used for storage/loan and truck bookings.
+struct LeadSheet: View {
+    @Environment(AppStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    let kind: String
+    let note: String
+    @AppStorage("leadPhone") private var phone = ""
+    @State private var consent = false
+    @State private var state: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField(store.t("मोबाइल नंबर", "Mobile number"), text: $phone).keyboardType(.phonePad)
+                    Toggle(store.t("मैं इस नंबर पर कॉल के लिए सहमत हूं", "I agree to be called on this number"), isOn: $consent)
+                } footer: {
+                    Text(store.t("सिर्फ़ इसी काम के लिए साझेदार को दिया जाएगा।", "Shared only with the partner for this request."))
+                }
+                if let state { Section { Text(state) } }
+            }
+            .navigationTitle(store.t("कॉल का अनुरोध", "Request a call"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(role: .close) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(store.t("भेजें", "Send")) { Task { await send() } }
+                        .disabled(!consent || phone.filter(\.isNumber).count < 10)
+                }
+            }
+        }
+    }
+
+    private func send() async {
+        do {
+            try await store.api.lead(kind: kind, phone: phone, district: store.district, crop: store.crop.rawValue,
+                                     qty: store.qty, note: note)
+            state = store.t("भेज दिया — साझेदार आपसे संपर्क करेगा।", "Sent — a partner will contact you.")
+            try? await Task.sleep(for: .seconds(1.2))
+            dismiss()
+        } catch {
+            state = error.localizedDescription
         }
     }
 }

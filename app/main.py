@@ -6,21 +6,23 @@ Run from bhav/:  python -m uvicorn app.main:app --port 8000 --host 0.0.0.0
 from __future__ import annotations
 
 import logging
-from collections import Counter, deque
+import os
+import time
+from collections import Counter, defaultdict, deque
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import Response
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import advisor, channels, engine, parchi, pulse
+from . import advisor, card, channels, engine, parchi, pulse, telephony
 from .crops import CROPS
 from .geo import DISTRICTS, info
 from .store import STALE_DAYS, Store, nan_to_none
@@ -34,12 +36,39 @@ QUERY_COUNTS: Counter = Counter()
 
 @asynccontextmanager
 async def lifespan(_app):
-    store.start_live()
+    store.start_live(every_hours=float(os.environ.get("BHAV_REFRESH_HOURS", "3")))
     yield
 
 
 app = FastAPI(title="Bhav", version="2.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+RATE = int(os.environ.get("BHAV_RATE_PER_MIN", "120"))
+_hits: dict[str, deque] = defaultdict(deque)
+
+
+@app.middleware("http")
+async def rate_limit(request: Request, call_next):
+    """Per-client limit on the JSON API, so one script can't drain the server or the Claude budget."""
+    if request.url.path.startswith("/api/") and RATE > 0:
+        ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "?")).split(",")[0].strip()
+        now = time.monotonic()
+        q = _hits[ip]
+        while q and now - q[0] > 60:
+            q.popleft()
+        if len(q) >= RATE:
+            return JSONResponse({"detail": "Too many requests, try again in a minute."}, status_code=429)
+        q.append(now)
+    return await call_next(request)
+
+
+async def twilio_form(request: Request) -> dict[str, str]:
+    """Read a Twilio webhook form and reject it unless it carries a valid Twilio signature."""
+    form = {k: str(v) for k, v in (await request.form()).items()}
+    url = telephony.public_url(str(request.base_url)) + request.url.path + (f"?{request.url.query}" if request.url.query else "")
+    if not telephony.signature_ok(url, form, request.headers.get("X-Twilio-Signature")):
+        raise HTTPException(403, "Bad Twilio signature")
+    return form
 
 
 class CostsIn(BaseModel):
@@ -262,26 +291,144 @@ def chat(body: ChatIn):
     return {"reply": reply, "profile": channels.profile(body.phone)}
 
 
+def _xml(body: str) -> Response:
+    return Response(body, media_type="application/xml")
+
+
 @app.post("/whatsapp")
 async def whatsapp(request: Request):
-    """Twilio WhatsApp webhook: form fields From, Body -> TwiML reply."""
-    form = await request.form()
-    reply = channels.handle_text(store, str(form.get("From", "unknown")), str(form.get("Body", "")))
-    return Response(channels.twiml_message(reply), media_type="application/xml")
+    """Twilio WhatsApp webhook: form fields From, Body -> TwiML reply, with a forwardable price card."""
+    form = await twilio_form(request)
+    meta: dict = {}
+    reply = channels.handle_text(store, form.get("From", "unknown"), form.get("Body", ""), meta=meta)
+    media = None
+    if "card" in meta:
+        crop, district, qty = meta["card"]
+        media = f"{telephony.public_url(str(request.base_url))}/card/{district}/{crop}.png?qty={int(qty)}"
+    return _xml(channels.twiml_message(reply, media))
 
 
 @app.post("/ivr/voice")
 async def ivr_voice(request: Request):
     """Twilio Voice webhook for an incoming call: greet and listen (Hindi speech)."""
-    return Response(channels.twiml_voice_welcome(str(request.base_url).rstrip("/")), media_type="application/xml")
+    await twilio_form(request)
+    return _xml(channels.twiml_voice_welcome(telephony.public_url(str(request.base_url))))
 
 
 @app.post("/ivr/answer")
 async def ivr_answer(request: Request):
-    form = await request.form()
-    xml = channels.twiml_voice_answer(store, str(form.get("From", "caller")), str(form.get("SpeechResult", "")),
-                                      str(request.base_url).rstrip("/"))
-    return Response(xml, media_type="application/xml")
+    form = await twilio_form(request)
+    return _xml(channels.twiml_voice_answer(store, form.get("From", "caller"), form.get("SpeechResult", ""),
+                                            telephony.public_url(str(request.base_url))))
+
+
+@app.post("/missed")
+async def missed_call(request: Request, tasks: BackgroundTasks):
+    """Missed-call line: reject (free for the farmer), then call back with today's price."""
+    form = await twilio_form(request)
+    phone = form.get("From", "")
+    base = telephony.public_url(str(request.base_url))
+    if phone and telephony.allow_callback(phone):
+        tasks.add_task(telephony.call_back, phone, f"{base}/missed/answer")
+    return _xml(channels.twiml_reject())
+
+
+@app.post("/missed/answer")
+async def missed_answer(request: Request):
+    """TwiML for Bhav's call-back; Twilio sends the farmer's number as To."""
+    form = await twilio_form(request)
+    return _xml(channels.twiml_call_back(store, form.get("To", ""), telephony.public_url(str(request.base_url))))
+
+
+@app.get("/card/{district}/{crop}.png")
+def price_card(district: str, crop: str, qty: float = 50):
+    """Bhav Card image (1080×1080 PNG) for WhatsApp; cached until the data changes."""
+    _check(crop, district)
+    qty = min(max(qty, 1), 2000)
+    png = _card_png(district, crop, int(qty), str(store.data_end.date()), store.live_status.get("state", ""))
+    return Response(png, media_type="image/png", headers={"Cache-Control": "public, max-age=1800"})
+
+
+_card_cache: dict[tuple, bytes] = {}
+
+
+def _card_png(district: str, crop: str, qty: int, data_end: str, _state: str) -> bytes:
+    key = (district, crop, qty, data_end)
+    if key not in _card_cache:
+        if len(_card_cache) > 256:
+            _card_cache.clear()
+        cmp_ = engine.compare(store, crop, qty, district)
+        footer = os.environ.get("BHAV_CARD_FOOTER", "WhatsApp पर पूछें: भाव")
+        _card_cache[key] = card.render(_clean(cmp_), info(district)["hi"], footer)
+    return _card_cache[key]
+
+
+class LeadIn(BaseModel):
+    kind: str = Field(pattern="^(storage|truck|fpo|government|partner)$")
+    name: str = Field("", max_length=120)
+    phone: str = Field(min_length=6, max_length=20)
+    organisation: str = Field("", max_length=160)
+    district: str = Field("", max_length=40)
+    commodity: str = Field("", max_length=20)
+    qty: float | None = Field(None, ge=0, le=100000)
+    note: str = Field("", max_length=600)
+    consent: bool = Field(description="Farmer/buyer agreed to be called about this request")
+
+
+LEADS = Path(os.environ.get("BHAV_STATE_DIR") or STATIC.parent / "data") / "leads.jsonl"
+
+
+@app.post("/api/leads")
+def create_lead(body: LeadIn):
+    """Requests that partners act on: storage + warehouse loan, a pooled truck, an FPO or government licence."""
+    if not body.consent:
+        raise HTTPException(400, "Consent is needed before anyone can call you.")
+    import json
+    LEADS.parent.mkdir(parents=True, exist_ok=True)
+    with LEADS.open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"t": datetime.now().isoformat(timespec="seconds"), **body.model_dump()}, ensure_ascii=False) + chr(10))
+    return {"ok": True}
+
+
+@app.get("/api/leads")
+def list_leads(request: Request):
+    """Admin export (JSON lines → list). Needs BHAV_ADMIN_TOKEN as a Bearer token."""
+    import json
+    token = os.environ.get("BHAV_ADMIN_TOKEN")
+    if not token or request.headers.get("authorization") != f"Bearer {token}":
+        raise HTTPException(401, "Admin token required")
+    if not LEADS.exists():
+        return []
+    return [json.loads(line) for line in LEADS.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+@app.get("/business")
+def business():
+    return _legal("business.html")
+
+
+@app.get("/healthz")
+def healthz():
+    return {"ok": True, "data_end": str(store.data_end.date()), "live": store.live_status,
+            "llm": advisor.llm_available(), "telephony": telephony.configured()}
+
+
+def _legal(name: str) -> Response:
+    email = os.environ.get("BHAV_CONTACT_EMAIL", "")
+    contact = (f'Write to <a href="mailto:{email}">{email}</a>.' if email
+               else "Contact details will be published here before public launch.")
+    html = (STATIC / name).read_text(encoding="utf-8").replace("{{CONTACT}}", contact)
+    return Response(html, media_type="text/html")
+
+
+@app.get("/privacy")
+def privacy():
+    return _legal("privacy.html")
+
+
+@app.get("/terms")
+def terms():
+    return _legal("terms.html")
 
 
 @app.get("/api/model")

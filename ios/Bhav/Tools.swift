@@ -11,6 +11,7 @@ struct SaathView: View {
     var target: MandiRow? = nil
     @State private var neighbours: [Double] = [30]
     @State private var result: Saath?
+    @State private var booking = false
 
     private var row: MandiRow? { target ?? store.compare?.best }
 
@@ -65,6 +66,7 @@ struct SaathView: View {
                         }
                     }
                     Section {
+                        Button(store.t("यह गाड़ी बुक करें", "Book this vehicle"), systemImage: "truck.box.badge.clock") { booking = true }
                         ShareLink(item: invite(row), preview: SharePreview("Bhav · साथ")) {
                             Label(store.t("WhatsApp पर पड़ोसियों को बुलाएं", "Invite neighbours on WhatsApp"), systemImage: "paperplane.fill")
                         }
@@ -75,6 +77,10 @@ struct SaathView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(role: .close) { dismiss() } } }
             .task(id: neighbours) { await load() }
+            .sheet(isPresented: $booking) {
+                LeadSheet(kind: "truck", note: "Saath: \(row?.market ?? "") · \(Int(store.qty + neighbours.reduce(0, +))) q · \(neighbours.count + 1) farmers")
+                    .presentationDetents([.medium])
+            }
             .sensoryFeedback(.increase, trigger: neighbours.count)
         }
     }
@@ -165,8 +171,52 @@ struct LedgerView: View {
             }
             .navigationTitle(store.t("कमाई", "Kamai"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(role: .close) { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button(role: .close) { dismiss() } }
+                if !sales.isEmpty, let image = wrapped {
+                    ToolbarItem(placement: .topBarLeading) {
+                        ShareLink(item: image, preview: SharePreview(store.t("मेरी कमाई", "My season"), image: image)) {
+                            Image(systemName: "square.and.arrow.up")
+                        }
+                    }
+                }
+            }
         }
+    }
+}
+
+extension LedgerView {
+    /// "Kisan Wrapped": the season in one shareable card.
+    @MainActor var wrapped: Image? {
+        let extra = sales.reduce(0) { $0 + $1.extra }
+        let total = sales.reduce(0) { $0 + $1.total }
+        let qty = sales.reduce(0) { $0 + $1.qty }
+        let best = sales.max { $0.extra < $1.extra }
+        let card = VStack(alignment: .leading, spacing: 18) {
+            Text("भाव · मेरा मौसम").font(.system(size: 22, weight: .black, design: .rounded)).opacity(0.85)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("सही मंडी चुनकर ज़्यादा कमाए").font(.headline)
+                Text(Bhav.rupees(extra)).font(.system(size: 64, weight: .heavy, design: .rounded).monospacedDigit())
+                    .minimumScaleFactor(0.5).lineLimit(1)
+            }
+            HStack(spacing: 22) {
+                VStack(alignment: .leading) { Text("\(Int(qty))").font(.title.bold()); Text("क्विंटल बेचा").font(.caption) }
+                VStack(alignment: .leading) { Text("\(sales.count)").font(.title.bold()); Text("सौदे").font(.caption) }
+                VStack(alignment: .leading) { Text(Bhav.rupees(total)).font(.title.bold()).minimumScaleFactor(0.6); Text("कुल बिक्री").font(.caption) }
+            }
+            if let best { Text("सबसे अच्छा सौदा: \(best.market)").font(.subheadline.weight(.semibold)) }
+            Text("Agmarknet के सरकारी भाव से · Bhav ऐप").font(.caption).opacity(0.75)
+        }
+        .foregroundStyle(.white)
+        .padding(28)
+        .frame(width: 380, alignment: .leading)
+        .background(MeshGradient(width: 3, height: 3,
+                                 points: [[0, 0], [0.5, 0], [1, 0], [0, 0.5], [0.4, 0.6], [1, 0.5], [0, 1], [0.5, 1], [1, 1]],
+                                 colors: Crop.Paddy.mesh))
+        .clipShape(.rect(cornerRadius: 32, style: .continuous))
+        let r = ImageRenderer(content: card)
+        r.scale = 3
+        return r.uiImage.map { Image(uiImage: $0) }
     }
 }
 

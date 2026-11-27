@@ -137,6 +137,18 @@ struct API {
         return try await post("/api/saath", Body(commodity: crop, market_district: marketDistrict, home: home, my_qty: mine, neighbours: neighbours))
     }
 
+    func lead(kind: String, phone: String, district: String, crop: String, qty: Double, note: String) async throws {
+        struct Body: Encodable {
+            let kind, phone, district, commodity, note: String
+            let qty: Double
+            let consent: Bool
+        }
+        struct OK: Decodable { let ok: Bool }
+        if demo { try? await Task.sleep(for: .milliseconds(400)); return }
+        let _: OK = try await post("/api/leads", Body(kind: kind, phone: phone, district: district, commodity: crop,
+                                                       note: note, qty: qty, consent: true))
+    }
+
     func atlas() async throws -> Atlas {
         if demo { return try await fixture("atlas") }
         return try await get("/api/atlas")
