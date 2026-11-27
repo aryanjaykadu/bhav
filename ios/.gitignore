@@ -1,0 +1,5 @@
+Bhav.xcodeproj/
+build/
+DerivedData/
+*.xcuserstate
+build.log

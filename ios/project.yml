@@ -1,0 +1,83 @@
+# XcodeGen spec — on a Mac:  brew install xcodegen && cd ios && xcodegen && open Bhav.xcodeproj
+name: Bhav
+options:
+  bundleIdPrefix: in.bhav
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Bhav:
+    type: application
+    platform: iOS
+    sources:
+      - Bhav
+      - Shared
+      - path: Resources
+    entitlements:
+      path: Bhav/Bhav.entitlements
+      properties:
+        com.apple.security.application-groups: [group.in.bhav.app]
+    info:
+      path: Bhav/Info.plist
+      properties:
+        CFBundleDisplayName: Bhav
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSCameraUsageDescription: Bhav photographs your mandi slip (parchi) to check the weight, cuts and rate.
+        NSPhotoLibraryUsageDescription: Bhav reads a slip photo you pick to check the weight, cuts and rate.
+        NSMicrophoneUsageDescription: Bhav listens when you ask a question by voice.
+        NSSpeechRecognitionUsageDescription: Bhav turns your spoken Hindi question into text on your phone.
+        NSLocalNetworkUsageDescription: Bhav connects to the Bhav server on your local network.
+        NSSupportsLiveActivities: true
+        BGTaskSchedulerPermittedIdentifiers: [in.bhav.app.price-check]
+        UIBackgroundModes: [fetch]
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: in.bhav.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Bhav
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - target: BhavWidget
+  BhavWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - BhavWidget
+      - path: Shared
+        excludes: []
+    entitlements:
+      path: BhavWidget/BhavWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.in.bhav.app]
+    info:
+      path: BhavWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Bhav
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: in.bhav.app.widget
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  Bhav:
+    build:
+      targets:
+        Bhav: all
+        BhavWidget: all

@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 os.environ["BHAV_DISABLE_LLM"] = "1"          # deterministic: rules + templates
+os.environ["BHAV_AS_OF"] = "data"             # freshness relative to the newest report, not the wall clock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app import advisor, channels, engine, parchi  # noqa: E402

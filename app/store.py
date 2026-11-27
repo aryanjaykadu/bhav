@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import sys
 import threading
 from datetime import date, timedelta
@@ -59,7 +60,9 @@ class Store:
         recent = p[p.date > end - pd.Timedelta(days=FEATURE_WINDOW)]
         feat = build_features(recent, self.season, self.msp)
         latest = feat.sort_values("date").groupby(["commodity", "market"]).tail(1).copy()
-        latest["age_days"] = (pd.Timestamp(date.today()) - latest.date).dt.days
+        # BHAV_AS_OF=data judges freshness against the newest report instead of the wall clock (tests, demos).
+        today = end if os.environ.get("BHAV_AS_OF") == "data" else pd.Timestamp(date.today())
+        latest["age_days"] = (today - latest.date).dt.days
         latest = pulse.attach(latest)
         with self.lock:
             self.feat = feat
@@ -90,8 +93,13 @@ class Store:
                 log.warning("live fetch %s failed: %s", day, e)
                 self.live_status["error"] = str(e)[:200]
                 break
-        if added:
-            new = pd.concat([pd.read_csv(OUT / f"{d}.csv") for d in added], ignore_index=True)
+        # Merge every collected day the panel doesn't have yet - including days fetched by an earlier run.
+        panel_end = self.panel.date.max().date()
+        pending = sorted({f.stem for f in OUT.glob("*.csv") if f.stem > panel_end.isoformat()} | set(added))
+        frames = [pd.read_csv(OUT / f"{d}.csv") for d in pending if (OUT / f"{d}.csv").stat().st_size > 0]
+        frames = [f for f in frames if len(f)]
+        if frames:
+            new = pd.concat(frames, ignore_index=True)
             if len(new):
                 new = new.rename(columns={"modal_price": "price"})
                 new["date"] = pd.to_datetime(new.date)

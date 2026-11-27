@@ -1,0 +1,77 @@
+name: iOS build + screenshots
+
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick the newest Xcode 26
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Generate project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen
+
+      - name: Build for the iOS Simulator
+        run: |
+          cd ios
+          set -o pipefail
+          xcodebuild -project Bhav.xcodeproj -scheme Bhav -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Show compiler errors
+        if: failure()
+        run: grep -E "error:" -A3 ios/build.log | head -200
+
+      - name: Run in the simulator and take screenshots
+        run: |
+          cd ios
+          DEV=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          phones=[x for r,l in d.items() if "iOS" in r for x in l if x["name"].startswith("iPhone")]
+          pro=[x for x in phones if "Pro" in x["name"] and "Max" not in x["name"]]
+          print((pro or phones)[-1]["udid"])')
+          echo "Simulator: $DEV"
+          xcrun simctl boot "$DEV"
+          xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl status_bar "$DEV" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl install "$DEV" build/Build/Products/Debug-iphonesimulator/Bhav.app
+          mkdir -p shots
+          shot() {
+            xcrun simctl launch --terminate-running-process "$DEV" in.bhav.app -demo YES -onboarded "$2" -startTab "$1"
+            sleep 9
+            xcrun simctl io "$DEV" screenshot "shots/$3.png"
+          }
+          shot today NO 0-onboarding
+          shot today YES 1-today
+          shot markets YES 2-markets
+          shot plan YES 3-planner
+          shot slip YES 4-slip
+          shot ask YES 5-ask
+          xcrun simctl ui "$DEV" appearance dark
+          shot today YES 6-today-dark
+          shot plan YES 7-planner-dark
+          ls -la shots
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bhav-ios
+          path: |
+            ios/shots/
+            ios/build.log
+          if-no-files-found: ignore

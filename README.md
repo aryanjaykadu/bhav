@@ -72,6 +72,28 @@ New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name
 
 Then build from a short folder (e.g. a copy at `C:\b`): `npx expo prebuild -p android` followed by `cd android; .\gradlew assembleRelease`, with `JAVA_HOME` set to Android Studio's `jbr`. Alternatively, `npx eas-cli build -p android --profile preview` builds it in Expo's cloud (free Expo account).
 
+## 2b · iPhone app (SwiftUI, iOS 26 Liquid Glass)
+
+`ios/` is a native iPhone app on the same backend. Liquid Glass sits only on the navigation layer (tab bar that shrinks on scroll, toolbars, floating controls); content uses plain grouped surfaces. The Today hero is a slowly moving MeshGradient in the crop's colours, rupee figures roll as they change, and mandi rows zoom open into their detail.
+
+- **Sell Planner** — a slider splits the harvest between selling today and holding 7/14/28 days; a fan chart shows the calibrated money range for every split.
+- **Live slip scanner** — VisionKit reads numbers off the parchi; the phone checks bags vs weight and rate × weight vs paid on the spot, then the server runs the full audit.
+- **Mandi-day Live Activity** — "Going here" puts the mandi's rate, money in hand and crowding on the Lock Screen and Dynamic Island.
+- **Drag-to-set price alerts** — drag a line on the price chart; a background refresh sends a notification when a nearby mandi reaches it.
+- **Bhav Card** — a shareable image of today's top 3 mandis for the village WhatsApp group.
+- **Kamai** — log sales (SwiftData) and see how much more you earned than at your home mandi this season.
+- **Saath** — add neighbours with steppers and watch your freight per quintal fall.
+- Also: Apple Maps road distance, Hindi speech on the phone, answers read aloud, Siri shortcut, Home and Lock Screen widgets, Atlas map, and a **sample-data mode** (real responses captured 27 Nov 2026) for demos without a server.
+
+Needs a Mac with Xcode 26:
+
+```bash
+brew install xcodegen
+cd bhav/ios && xcodegen && open Bhav.xcodeproj
+```
+
+Pick your team under Signing, run on an iPhone or simulator, then set the server address in Settings. `.github/workflows/ios.yml` compiles it on GitHub's macOS runners on every push that touches `ios/`, runs it in an iPhone simulator with sample data, and uploads screenshots of every screen (light and dark) as the `bhav-ios` artifact.
+
 ## Design system (one source, both apps)
 
 ```
