@@ -30,6 +30,10 @@ python ml/train_sound.py build/mimii-features.json
 
 Actual motor part photographs and paired vibration measurements remain needed to establish fault and part-recognition performance.
 
+## Device verification
+
+The revised signed ARM APK launched in airplane mode on Android API 37, with cold activity launch time 2,352 ms. The emulator increased its requested 2 GB RAM allocation to 4 GB; measured system memory was 4,005,308 KiB. Dashboard proportional set size was 203,682 KiB (about 199 MiB), and after choosing a real damaged-potato test image through the Android photo picker it was 211,106 KiB (about 206 MiB). The Hindi dashboard, collective, procurement, twin and passport screens rendered. The model produced a damage-pattern suggestion for the selected image. Physical 2 GB device, actual field-camera and battery tests remain outstanding.
+
 ## Marketplace
 
 The SQLite-backed API serializes updates, persists mutually accepted price and quantity agreements, and restricts records to their two participants. Contact exchange is optional and owner-controlled. Cancellation removes stored contacts. Agreements expire after 90 days; contacts expire after seven days. The server cleans expired records on the next board request. The server supports Docker with persistent storage configured in render.yaml. A public HTTPS host, verified accounts, moderation and real payments require deployment and provider configuration. The GitHub Pages and installed offline editions retain example listings and private drafts.

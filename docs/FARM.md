@@ -31,4 +31,4 @@ python scripts/jury_demo.py
 python scripts/verify_farm.py
 ```
 
-The browser test disables networking for the standalone file. It exercises a synthetic contrast fixture, saved plan reload, reset and motor simulation. The Android preview also launched on a 2 GB emulator in airplane mode with the Hindi dashboard and four planning tabs. Physical camera, machinery, battery and low-end device benchmarks still need field trials.
+The browser test disables networking for the standalone file. It exercises a synthetic contrast fixture, saved plan reload, reset and motor simulation. The Android preview launched in airplane mode with the Hindi dashboard and four planning tabs. The latest emulator increased the requested 2 GB memory to 4 GB. See the [device measurements](PRODUCTION.md#device-verification). Physical camera, machinery, battery and low-end device benchmarks still need field trials.
