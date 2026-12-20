@@ -23,7 +23,8 @@ const photoKey="bhav.machine.views.v1";
 export default function Motor(){
   const {s,c,dark}=useApp();
   const l=(en:string,hi:string)=>s.lang==="hi"?hi:en;
-  const [id,select]=useState("pump"), [busy,setBusy]=useState(false);
+  const [profile,switchProfile]=useState("1");
+  const [kind,select]=useState("pump"), [busy,setBusy]=useState(false);
   const [saved,setSaved]=useState<Record<string,Print>>({});
   const [result,setResult]=useState(""), [current,setCurrent]=useState<Print>();
   const [demo,setDemo]=useState(false);
@@ -34,6 +35,7 @@ export default function Motor(){
   const [choosing,setChoosing]=useState(false);
   const [scanning,setScanning]=useState(false);
   const [ready,setReady]=useState(false);
+  const id=kind+(profile==="1"?"":"."+profile);
   const slot=part==="general"?id:id+"."+part;
   const partName=(k:string)=>names[k][s.lang==="hi"?1:0];
   const base=saved[slot], ref=demo?example(false):base;
@@ -142,9 +144,10 @@ export default function Motor(){
         <Button label={l("‹ Home","‹ होम")} variant="outlined" onPress={()=>router.canGoBack()?router.back():router.replace("/")} />
       </Host></View>
       <Txt v="largeTitle">{l("Motor check","मोटर जाँच")}</Txt>
-      <Txt v="footnote" color={c.label2}>{l("Offline · One machine per category. Clear saved views and readings before switching machines.","ऑफ़लाइन · हर श्रेणी में एक मशीन। मशीन बदलने से पहले पैटर्न और नमूने हटाएँ।")}</Txt>
+      <Txt v="footnote" color={c.label2}>{l("Offline · Use the same profile for each machine. Each has separate sound, motion and photo references.","हर मशीन की अलग प्रोफ़ाइल रखें। आवाज़, कंपन और फ़ोटो अलग सेव होंगे।")}</Txt>
       <View pointerEvents={busy||scanning?"none":"auto"}>
-        <Chips items={[[ "pump",l("Pump","पंप")],["tractor",l("Tractor","ट्रैक्टर")],["other",l("Other","अन्य")]]} value={id} onChange={v=>{select(v);setPart("general");reset();}}/>
+        <Chips items={[[ "pump",l("Pump","पंप")],["tractor",l("Tractor","ट्रैक्टर")],["other",l("Other","अन्य")]]} value={kind} onChange={v=>{select(v);setPart("general");reset();}}/>
+        <Chips items={["1","2","3"].map(k=>[k,l("Unit ","मशीन ")+k] as [string,string])} value={profile} onChange={v=>{switchProfile(v);setPart("general");reset();}}/>
       </View>
       <View style={{backgroundColor:dark?c.surface:"#EAE6FF",borderRadius:22,padding:16,gap:10}} pointerEvents={busy||scanning||!ready?"none":"auto"}>
         <Txt v="footnote" color={c.accent} weight={700}>{l("01   IDENTIFY PART","01   पुर्ज़ा पहचानें")}</Txt>

@@ -14,7 +14,7 @@ function discardCache(uri:string){
   } catch { /* OS-managed cache may already have expired. */ }
 }
 
-export async function scanPart(camera:boolean,templates:Record<string,number[]>){
+export async function scanPart(camera:boolean,templates:Record<string,number[]>,produce=false){
   const options:Picker.ImagePickerOptions={mediaTypes:["images"],exif:false};
   if(camera&&!(await Picker.requestCameraPermissionsAsync()).granted)throw Error("permission");
   const picked=await (camera?Picker.launchCameraAsync(options):Picker.launchImageLibraryAsync(options));
@@ -35,7 +35,7 @@ export async function scanPart(camera:boolean,templates:Record<string,number[]>)
         const jpeg=await thumb.saveAsync({format:SaveFormat.JPEG,compress:.94,base64:true});
         try{
           const rgba=decode(toByteArray(jpeg.base64!),{useTArray:true,maxResolutionInMP:1,maxMemoryUsageInMB:12});
-          return {prediction:identify(rgba.data,templates),preview:"data:image/jpeg;base64,"+jpeg.base64};
+          return {pixels:produce?rgba.data:undefined,prediction:produce?null:identify(rgba.data,templates),preview:"data:image/jpeg;base64,"+jpeg.base64};
         }finally{discardCache(jpeg.uri);}
       }finally{thumb.release();}
     }finally{crop.release();source.release();}
