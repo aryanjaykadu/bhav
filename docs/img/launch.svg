@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="46" viewBox="0 0 176 46" role="img">
+<title>Launch demo</title>
+<rect x="1" y="1" width="174" height="44" rx="14" fill="#144e43" stroke="#719689" stroke-opacity=".22"/>
+<path d="M8 5L19 12L8 19Z" transform="translate(14 11)" stroke="#ffffff" fill="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="101" y="29" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffffff">Launch demo</text>
+</svg>

@@ -1,72 +1,70 @@
-"""Build the hackathon attachment: submission/Bhav_submission.zip (must stay under 20 MB).
-
-Run from bhav/:  python submission/make_zip.py
-"""
-import io
-import zipfile
+"""Build a compact evaluation kit from the Git checkout, with a self-contained demo."""
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import zipfile
 
-from PIL import Image
+ROOT = Path(__file__).resolve().parents[1]
+LIMIT = 20_000_000
+OUT = ROOT / "build/Bhav-Evaluation.zip"
+DIRECTORIES = (
+    "app/", "static/", "ml/", "collectors/", "design/", "tests/", "scripts/",
+    "models/", "data/processed/", "mobile/src/", "mobile/assets/", "docs/", "ios/",
+    ".github/workflows/",
+)
+FILES = {
+    "README.md", "CONCEPT.md", "FORM_ANSWERS.md", "requirements.txt", "pytest.ini",
+    "mobile/app.json", "mobile/package.json", "mobile/package-lock.json", "mobile/LICENSE",
+    "mobile/metro.config.js", "mobile/tsconfig.json", "mobile/eslint.config.js",
+    "Dockerfile", ".dockerignore", "render.yaml", "submission/JURY.md",
+    "submission/README.md", "submission/make_zip.py",
+}
+EARLIER = ("Bhav_onepager.pdf", "Bhav_android_demo_720.mp4", "architecture.png")
+GUIDE = """BHAV  /  भाव
+What will I take home?
 
-ROOT = Path(__file__).resolve().parent.parent
-SUB = ROOT / "submission"
-OUT = SUB / "Bhav_submission.zip"
-LIMIT = 20 * 1024 * 1024
+1. Extract this folder and open Bhav-Offline.html in a browser. No sign-in or install.
+2. Select Try ₹760. A ₹6,390 advantage becomes a ₹400 shortfall.
+3. Set the loss limit to ₹1,250. See why 10 whole quintals fit all nine past examples.
+4. Open Farmer circle and enter ₹9,900/q for potatoes in Kannauj. Check the unit warning.
 
-SOURCE_DIRS = ["app", "static", "ml", "collectors", "design", "tests", "scripts", "models", "data/processed",
-               "mobile/src", "mobile/assets"]
-SOURCE_FILES = ["README.md", "CONCEPT.md", "FORM_ANSWERS.md", "requirements.txt", "pytest.ini",
-                "mobile/App.tsx", "mobile/index.ts", "mobile/app.json", "mobile/package.json", "mobile/tsconfig.json"]
-SKIP = {"__pycache__", ".pytest_cache", "node_modules", "android", ".expo"}
+The offline demo uses a 20 December 2026 snapshot. Examples are estimates.
+Marketplace drafts stay on this device. For two-person testing see source/docs/CIRCLE.md.
+The motor demo uses simulated signals. No machinery is needed.
 
-README = """Bhav · भाव — hackathon submission
-====================================
-
-Open first:
-  Bhav_onepager.pdf          two-page overview: the idea, the evidence, how it is built
-  Bhav_android_demo.mp4      100-second screen recording of the Android app on live data
-  architecture.png           system diagram
-  screenshots/               web app (desktop, light + dark) and Android app
-  FORM_ANSWERS.md            the five form answers
-
-Source (runs locally):
-  source/README.md           how to run the backend, web app and Android app
-  source/app                 FastAPI backend: money engine, Pulse model, slip audit, Atlas, WhatsApp + IVR webhooks
-  source/static              web app;  source/mobile  Expo (React Native) Android app
-  source/ml, collectors      data pipeline and model training;  source/tests  22 automated tests
-
-Data: Agmarknet (DMI), UPAG (DA&FW), data.gov.in — Government Open Data License – India.
+Source and evidence     source/README.md
+Evaluation guide        source/submission/README.md
+Earlier materials       earlier/  (previous interface and data snapshot)
+Full Git history        https://github.com/aryanjaykadu/bhav
 """
 
 
-def add_tree(z, rel):
-    base = ROOT / rel
-    for p in sorted(base.rglob("*")):
-        if p.is_file() and not (SKIP & set(p.parts)) and p.suffix not in {".pyc", ".log"}:
-            z.write(p, "source/" + p.relative_to(ROOT).as_posix())
+def main():
+    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+    paths = sorted(x for x in tracked if x in FILES or x.startswith(DIRECTORIES))
+    missing = FILES.difference(paths)
+    if missing:
+        raise RuntimeError(f"Missing project files: {sorted(missing)}")
+    subprocess.run([sys.executable, "scripts/jury_demo.py"], cwd=ROOT, check=True)
+    with tempfile.TemporaryDirectory(dir=OUT.parent) as temp:
+        draft = Path(temp) / OUT.name
+        with zipfile.ZipFile(draft, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            z.writestr("START-HERE.txt", GUIDE)
+            z.write(OUT.parent / "Bhav-Offline.html", "Bhav-Offline.html")
+            for f in paths:
+                p = ROOT / f
+                if p.is_symlink() or p.name.startswith(".env") or p.suffix in {".pem", ".key", ".sqlite"}:
+                    raise ValueError(f"Unexpected file: {f}")
+                z.write(p, "source/" + f)
+            for name in EARLIER:
+                z.write(ROOT / "submission" / name, "earlier/" + name)
+        with zipfile.ZipFile(draft) as z:
+            if z.testzip() is not None or draft.stat().st_size >= LIMIT:
+                raise ValueError("Archive failed integrity or 20 MB size check")
+        draft.replace(OUT)
+    print(f"{OUT.name} · {OUT.stat().st_size:,} bytes · {len(paths)} project files")
 
 
-with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-    z.writestr("README.txt", README)
-    z.write(SUB / "Bhav_onepager.pdf", "Bhav_onepager.pdf")
-    z.write(SUB / "Bhav_android_demo_720.mp4", "Bhav_android_demo.mp4")
-    z.write(SUB / "architecture.png", "architecture.png")
-    z.write(ROOT / "FORM_ANSWERS.md", "FORM_ANSWERS.md")
-    for png in sorted((SUB / "screenshots").glob("*.png")):
-        im = Image.open(png).convert("RGB")
-        if im.width > 1600:
-            im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
-        buf = io.BytesIO()
-        im.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
-        z.writestr(f"screenshots/{png.stem}.jpg", buf.getvalue())
-    for d in SOURCE_DIRS:
-        add_tree(z, d)
-    for f in SOURCE_FILES:
-        z.write(ROOT / f, "source/" + f)
-
-size = OUT.stat().st_size
-print(f"{OUT.name}: {size / 1024 / 1024:.2f} MB ({'OK' if size < LIMIT else 'TOO BIG'})")
-with zipfile.ZipFile(OUT) as z:
-    names = z.namelist()
-    print(len(names), "files;", sum(n.startswith("source/") for n in names), "source files")
-    assert not any(n.endswith(".env") or "channel_users" in n for n in names), "secret or personal file in zip"
+if __name__ == "__main__":
+    main()
