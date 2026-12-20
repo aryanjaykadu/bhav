@@ -51,6 +51,11 @@ To rebuild the icon set, install Playwright for Python and its Chromium browser 
 
 ## Planning a split trade
 
+<p align="center">
+  <img src="img/trade-en.png" width="44%" alt="Example split sale for two bids in English">
+  <img src="img/trade-hi.png" width="44%" alt="दो खरीदारों के लिए बिक्री की उदाहरण योजना">
+</p>
+
 Open **New listing** and enter quantity and price. For a seller the price is a minimum, for a buyer it is a maximum. The planner uses the last loaded board, independent of display filters. Refresh before negotiating. In the browser demo and offline app, the counterparties are examples. Server mode uses the connected board.
 
 For the same crop and district, Bhav excludes your own and reserved lots, then takes the best available price first until the requested quantity or price limit is reached. A partially filled last lot is allowed. At ₹800/q, a 50 q Kannauj potato sale matches 25 q at ₹820 and 15 q at ₹805, leaving 10 q. At ₹810 only 25 q qualifies, with the next bid ₹5/q short.

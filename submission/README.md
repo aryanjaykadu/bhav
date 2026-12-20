@@ -40,7 +40,7 @@ Three numbers in this example answer different questions. **₹900** is the dest
 
 ### Offline and connected modes
 
-Download the HTML file and open it locally for an English presentation without Wi-Fi. The [Android preview](https://github.com/aryanjaykadu/bhav/releases/download/circle-20261220/Bhav-Circle.apk) also works in airplane mode. The [iOS package](https://github.com/aryanjaykadu/bhav/releases/download/circle-20261220/Bhav-Circle-iOS.zip) is for Apple Silicon **iOS Simulator**. Physical iPhones need a signed build.
+Download the HTML file and open it locally for an English presentation without Wi-Fi. The [Android preview](https://github.com/aryanjaykadu/bhav/releases/download/evaluation-v2/Bhav-Market.apk) also works in airplane mode. The [iOS package](https://github.com/aryanjaykadu/bhav/releases/download/evaluation-v2/Bhav-Market-iOS.zip) is for Apple Silicon **iOS Simulator**. Physical iPhones need a signed build.
 
 The browser demo uses precomputed comparisons for 25, 50, 100 and 200 quintals. The native app calculates estimates from its bundled data. Shared marketplace activity, slip photo processing and live data updates need the corresponding server configuration. A shortlist indicates interest only. No money changes hands.
 
