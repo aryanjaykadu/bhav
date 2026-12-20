@@ -79,24 +79,13 @@ ANTHROPIC_API_KEY=...      # Claude: free-text Hindi parsing, spoken-style answe
 BHAV_DISABLE_LLM=1         # force offline rules (bad venue Wi-Fi)
 ```
 
-## 2 · Android app
+## 2 · Field app for Android and iOS
 
-**Option A: Expo Go (tested on a Pixel 10 emulator, Android).** Install *Expo Go* from the Play Store, then:
+[Download the Android preview and offline laptop demo](https://github.com/aryanjaykadu/bhav/releases/tag/field-demo-20261220). The APK is a development-signed hackathon preview for ARM Android devices. The laptop demo runs as one local HTML file. Both use the 20 December 2026 snapshot.
 
-```powershell
-cd bhav/mobile
-npx expo start
-```
+Keep the server setting blank for offline use. Enter a trusted HTTPS backend in Settings for fresh market data and slip photos. The field app requires a native build because Expo Go lacks its audio module.
 
-Scan the QR code. The phone must be on the same Wi-Fi as the PC running the backend. Inside the app, tap ⚙ and set the server to `http://<your-PC-IP>:8000` (default `http://192.172.1.143:8000`, set in `mobile/app.json → extra.apiUrl`). Windows may ask to allow Python through the firewall on private networks. Allow it.
-
-**Option B: a standalone APK.** On Windows, React Native's native C++ build creates paths over 260 characters, so it needs Windows long paths enabled first (admin PowerShell, then reboot):
-
-```powershell
-New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
-```
-
-Then build from a short folder (e.g. a copy at `C:\b`): `npx expo prebuild -p android` followed by `cd android; .\gradlew assembleRelease`, with `JAVA_HOME` set to Android Studio's `jbr`. Alternatively, `npx eas-cli build -p android --profile preview` builds it in Expo's cloud (free Expo account).
+From a fresh checkout, see [native build steps](docs/FIELD.md). For iPhone Simulator use the **Bhav mobile simulator** GitHub Actions workflow. The **Refresh and test Bhav simulator** workflow reuses a matching native build and launches the latest screens on the simulator. A physical iPhone needs a signed build.
 
 ## 2b · iPhone app (SwiftUI, iOS 26 Liquid Glass)
 
