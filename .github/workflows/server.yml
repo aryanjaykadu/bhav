@@ -15,6 +15,10 @@ jobs:
         with:
           python-version: "3.14"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/field.test.mjs
       - name: Tests
         run: |
           pip install -r requirements.txt pytest

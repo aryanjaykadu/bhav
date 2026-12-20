@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { downside, riskText } from "../../../static/js/risk";
 import { offer } from "../../../static/js/field";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useState } from "react";
@@ -24,6 +25,7 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
   const [bid,setBid]=useState<number|null>(null);
   const [q, setQ] = useState("");
   const [best, setBest] = useState<any>(null);
+  const [risk,setRisk]=useState<ReturnType<typeof downside>>(null);
   const [hist, setHist] = useState<number[]>([]);
   const [hold, setHold] = useState<any>(null);
   const [err, setErr] = useState(false);
@@ -41,6 +43,7 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
       api("/api/compare", { commodity: s.crop, qty: s.qty, home: s.district, costs: { commission_pct: s.commission, mandi_fee_pct: s.fee, labour_per_qtl: s.labour } }),
       api(`/api/pulse?commodity=${s.crop}&district=${encodeURIComponent(s.district!)}`).catch(() => null),
     ]).then(([cmp, p]: any[]) => {
+      setRisk(downside(cmp.commodity,p?.history,cmp.data_end));
       setBest(cmp);
       setHist((p?.history ?? []).slice(-30).map((h: any) => h.price));
       if (cmp.best) api(`/api/hold?commodity=${s.crop}&market=${encodeURIComponent(cmp.best.market)}&qty=${s.qty}`).then(setHold).catch(() => setHold(null));
@@ -134,7 +137,8 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
       {quote && <View style={{marginTop:14,padding:18,gap:9,borderRadius:22,backgroundColor:c.surface}}>
         <Txt weight={700}>{hi?"बराबरी का भाव":"Break-even bid"} · {inr(quote.floor)} {t("common.per_q")}</Txt>
         <Txt v="subhead">{mkt(b.market)} · {hi?"खरीदार का भाव बदलें":"Try the buyer’s offer"}</Txt>
-        <Stepper label={inr(price)} onDec={()=>setBid(Math.max(0,price-10))} onInc={()=>setBid(price+10)}/>
+        <View style={{alignSelf:"flex-start"}}><Stepper label={inr(price)} onDec={()=>setBid(Math.max(0,price-10))} onInc={()=>setBid(price+10)}/></View>
+        <Txt v="subhead">{hi?"इस भाव पर हाथ में":"Net at this bid"} · {inr(best.baseline.net+quote.gain)}</Txt>
         <Txt color={quote.gain<0?c.negative:c.positive} weight={700}>{inr(quote.gain)} {hi?"अंतर":"vs"} {mkt(best.baseline.market)}</Txt>
       </View>}
       <Tap onPress={()=>router.push("/motor")} style={{marginTop:16}}>
@@ -162,6 +166,10 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
 
       {ready && b ? (
         <Animated.View entering={enter(3)}>
+          <View style={{backgroundColor:c.accentTint,borderRadius:20,padding:18,marginBottom:16,gap:7}}>
+            <Txt weight={700}>{hi?"ज़िले के भाव का जोखिम":"District price risk"}</Txt>
+            <Txt v="subhead">{riskText(risk,hi)}</Txt>
+          </View>
           <Section foot={t("markets.updated", { date: f.date(best.data_end) })}>
             <Row tile={<Tile icon="clock" color="orange" />} title={t("verdict." + v)}
               sub={hold?.best ? t("verdict.range", { lo: inr(hold.best.low), hi: inr(hold.best.high), days: hold.best.days }) : t(`verdict.${v}_body`)} onPress={() => onGo("prices")} />

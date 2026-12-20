@@ -1,3 +1,6 @@
+import { downside, riskText } from "./risk.js";
+import { motor } from "./motor.js";
+import { offer } from "./field.js";
 import { S, save, applyPrefs, costs, answerLang } from "./store.js";
 import { t, esc, inr, fmtDate, market, icon, tile, section, row, seg, placeThumbs, sw, stepper, openSheet, closeSheet, toast, priceChart, median, countUp, TILE } from "./ui.js";
 import { ICONS } from "./icons.js";
@@ -56,9 +59,11 @@ addEventListener("scroll", () => {
 }, { passive: true });
 addEventListener("resize", () => { placeThumbs(); refract(); });
 
-const VIEWS = { whatsapp: vWhatsapp, home: vHome, markets: vMarkets, prices: vPrices, slip: vSlip, atlas: vAtlas, settings: vSettings, about: vAbout, design: vDesign };
+let leaveMotor;
+const VIEWS = { motor: () => { leaveMotor=motor($("#view"), S.lang==="hi"); }, whatsapp: vWhatsapp, home: vHome, markets: vMarkets, prices: vPrices, slip: vSlip, atlas: vAtlas, settings: vSettings, about: vAbout, design: vDesign };
 let H = {};   // per-view control handlers: H[id](value)
 function route() {
+  leaveMotor?.(); leaveMotor=null;
   const v = (location.hash || "#home").slice(1);
   const view = VIEWS[v] ? v : "home";
   if ($("#sheet").classList.contains("show")) closeSheet();
@@ -129,7 +134,14 @@ function vHome() {
         <button type="button" class="icon-btn" id="mic" aria-label="mic">${icon("mic", 22)}</button>
         <button class="icon-btn filled" aria-label="ask">${icon("send", 20, 2.2)}</button></form>
       <div id="best" style="--i:1">${S.crop && S.district ? `<div class="skeleton" style="height:210px;border-radius:22px"></div>` : setupCard()}</div>
+      <div id="bid"></div>
+      <a class="motor-link" href="#motor">
+        <svg viewBox="0 0 60 48" width="54" height="48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M4 21v6m9-15v24m9-31v38m9-27v16m9-23v30m9-24v18m8-12v6"/></svg>
+        <div><strong>${S.lang==="hi"?"मोटर जाँच":"Motor check"}</strong><small>${S.lang==="hi"?"चार सेकंड में आवाज़ मिलाएँ":"Compare sounds in four seconds"}</small></div>
+        <span>›</span>
+      </a>
       <nav class="quick" style="--i:2">${QUICK.map(([k, ic, href]) => `<a href="${href}"><i style="background:${TOKENS.action[k]};color:${TOKENS.action[k]}"><span style="color:#fff;display:grid">${icon(ic, 26, 1.9)}</span></i>${t("home.quick_" + k)}</a>`).join("")}</nav>
+      <div id="risk"></div>
       <div id="best-rows" style="--i:3"></div>
       <div style="--i:4">${section(t("home.try"), EXAMPLES[S.lang].map(q => row({ title: esc(q), action: "ex", data: q, tile: tile("leaf", "green") })))}</div>
     </div>`;
@@ -163,27 +175,49 @@ async function loadBest() {
     const [c, p] = await Promise.all([
       api("/api/compare", { commodity: S.crop, qty: S.qty, home: S.district, costs: costs() }),
       api(`/api/pulse?commodity=${S.crop}&district=${encodeURIComponent(S.district)}`).catch(() => null)]);
+    if (!$("#best")) return;
     const b = c.best;
     if (!b) { $("#best").innerHTML = `<div class="card empty">${t("verdict.abstain_body")}</div>`; return; }
     const hist = (p?.history || []).slice(-30);
     $("#best").innerHTML = `
       <a class="pass" href="#markets">${FURROWS}
-        <div class="pass-top">${icon("pin", 17, 2)}<span>${t("home.pass")}</span><span class="pill">${cdot(S.crop).replace('class="cdot"', 'class="cdot" style="background:#fff;display:inline-block;margin-right:6px;vertical-align:1px"')}${t("home.for_qty", { qty: S.qty, crop: cname(S.crop) })}</span></div>
+        <div class="pass-top">${icon("pin", 17, 2)}<span>${c.data_end}</span><span class="pill">${cdot(S.crop).replace('class="cdot"', 'class="cdot" style="background:#fff;display:inline-block;margin-right:6px;vertical-align:1px"')}${t("home.for_qty", { qty: S.qty, crop: cname(S.crop) })}</span></div>
         <div class="pass-amt" id="bestAmt">₹0</div>
         <div class="pass-where">${esc(market(b.market))} <span>· ${dname(b.district)} · ${b.km} km</span></div>
         ${c.gain_vs_home > 0 ? `<div class="pass-gain">${icon("arrowUp", 15, 2.4)}${t("home.more_than", { amount: inr(c.gain_vs_home), market: esc(market(c.baseline.market)) })}</div>` : `<div class="pass-gain">${icon("check", 15, 2.2)}${t("home.home_is_best")}</div>`}
         ${sparkSvg(hist)}
       </a>`;
+    const quote=offer(c,b.price);
+    if(quote&&$("#bid")){
+      const hi=S.lang==="hi", bid=$("#bid");
+      bid.innerHTML=`<div class="bid"><div><strong>${hi?"बराबरी का भाव":"Break-even bid"} · ${inr(quote.floor)}/q</strong>
+        <small>${esc(market(b.market))} · ${c.qty} q · ${c.data_end}</small></div>
+        <label>${hi?"खरीदार का भाव":"Buyer’s bid"} <input type="number" min="0" max="999999" value="${b.price}"></label>
+        <output aria-live="polite"></output></div>`;
+      const input=$("input",bid),out=$("output",bid);
+      input.oninput=()=>{
+        const gain=offer(c,input.valueAsNumber).gain;
+        out.textContent=input.value&&input.validity.valid?inr(c.baseline.net+gain)+" "+(hi?"हाथ में":"net")+" · "+inr(gain)+" "+(hi?"अंतर":"vs")+" "+market(c.baseline.market):"—";
+        out.style.color=gain<0?"var(--negative)":"var(--positive)";
+      };
+      input.oninput();
+    }
+    const risk=downside(c.commodity,p?.history,c.data_end);
+    if($("#risk")){
+      $("#risk").innerHTML=`<details class="risk"><summary>${S.lang==="hi"?"ज़िले के भाव का जोखिम":"District price risk"} · ${risk?risk.percent+"%":"—"} ${S.lang==="hi"?"पुराने मामले":"historical rate"}</summary><p></p></details>`;
+      $("#risk p").textContent=riskText(risk,S.lang==="hi");
+    }
     countUp($("#bestAmt"), b.net, inr, 900);
     const hold = await api(`/api/hold?commodity=${S.crop}&market=${encodeURIComponent(b.market)}&qty=${S.qty}`).catch(() => null);
     const v = hold?.verdict || "abstain";
+    if (!$("#best-rows")) return;
     $("#best-rows").innerHTML = section("", [
       row({ tile: tile("clock", "orange"), title: t("verdict." + v), sub: hold?.best ? t("verdict.range", { lo: inr(hold.best.low), hi: inr(hold.best.high), days: hold.best.days }) : t("verdict." + v + "_body"), href: "#prices" }),
       row({ tile: tile("rupee", "green"), title: `${inr(b.price)}${t("common.per_q")}`, sub: `${t("markets.reported")} ${fmtDate(b.price_date)}`, value: cname(S.crop), action: "editcrop" }),
       ...(b.surge ? [row({ tile: tile("warning", "red"), title: t("markets.surge", { x: b.arrival_x }), chev: false })] : []),
     ], t("markets.updated", { date: fmtDate(c.data_end) }));
     H.editcrop = () => pickCrop(vHome);
-  } catch { $("#best").innerHTML = offline(); }
+  } catch { if ($("#best")) $("#best").innerHTML = offline(); }
 }
 
 /* ---- ask ---- */
@@ -535,7 +569,7 @@ function vDesign() {
     ["qty", qp.get("q") ? +qp.get("q") : null], ["theme", qp.get("theme")], ["motion", qp.has("still") ? true : null]].filter(([, v]) => v != null && v !== "")));
   renderShell();
   try { META = await api("/api/meta"); }
-  catch { $("#view").innerHTML = offline(); return; }
+  catch { if(location.hash==="#motor") route(); else $("#view").innerHTML = offline(); return; }
   if (!S.district && META) { /* first run: home shows the setup card */ }
   renderShell();
   route();

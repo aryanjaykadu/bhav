@@ -112,9 +112,9 @@ def main_export() -> None:
             if s2 != s:
                 f.write_text(s2, encoding="utf-8")
     idx = OUT / "index.html"
-    banner = (f'<div style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:9999;'
+    banner = (f'<div style="margin:0 auto 120px;'
               f'font:12px/1.3 system-ui,sans-serif;background:rgba(0,0,0,.72);color:#fff;padding:6px 12px;border-radius:99px;'
-              f'pointer-events:none;white-space:nowrap">Live demo · Agmarknet data to {store.data_end.date():%d %b %Y} · '
+              f'pointer-events:none;max-width:92vw;width:max-content;text-align:center">Live demo · Agmarknet data to {store.data_end.date():%d %b %Y} · '
               f'slip photos and WhatsApp/phone run on the server</div>')
     idx.write_text(idx.read_text(encoding="utf-8").replace("</body>", banner + "</body>"), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")

@@ -22,12 +22,19 @@ function spectrum(re, im) {
       }
     }
   }
+  let peak=0;
   const power=edges.slice(1).map((end,i)=>{
     let sum=0;
-    for(let k=edges[i];k<end;k++) sum+=re[k]**2+im[k]**2;
+    for(let k=edges[i];k<end;k++){
+      const bin=re[k]**2+im[k]**2;
+      peak=Math.max(peak,bin);
+      sum+=bin;
+    }
     return sum;
   });
   const total=power.reduce((a,b)=>a+b,0);
+  // Broadband noise can fill the widest bands without a stable motor tone.
+  if(!(peak>total*.04))return null;
   return power.map(v=>Math.sqrt(v/total));
 }
 
@@ -52,7 +59,10 @@ export function fingerprint(samples, rate) {
       for(let j=a;j<b;j++) x+=samples[j];
       x/=b-a; energy+=x*x; re[i]=x*hann[i];
     }
-    if(energy/N>1e-6) frames.push(spectrum(re,im));
+    if(energy/N>1e-6){
+      const frame=spectrum(re,im);
+      if(frame)frames.push(frame);
+    }
   }
   if(frames.length<.75*Math.floor(length/step/N)) return null;
   const center=frames[0].map((_,i)=>median(frames.map(f=>f[i])));
@@ -73,7 +83,7 @@ export function compareSound(base,now){
 export function example(changed){
   const samples=Float32Array.from({length:24000},(_,i)=>{
     const t=i*2*Math.PI/RATE;
-    return .18*Math.sin(100*t)+.09*Math.sin(200*t)+(changed?.21:.015)*Math.sin(730*t);
+    return .18*Math.sin(100*t)+.09*Math.sin(200*t)+(changed ? .21 : .015)*Math.sin(730*t);
   });
   return fingerprint(samples,RATE);
 }
