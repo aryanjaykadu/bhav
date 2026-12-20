@@ -1,0 +1,34 @@
+name: Bhav mobile simulator
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx expo prebuild --platform ios --no-install
+      - run: cd ios && pod install
+      - name: Build self-contained simulator app
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/Bhav.xcworkspace -scheme Bhav -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/derived" ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" \
+            CODE_SIGNING_ALLOWED=NO build | tee "$RUNNER_TEMP/ios.log" | tail -60
+          ditto -c -k --keepParent "$RUNNER_TEMP/derived/Build/Products/Release-iphonesimulator/Bhav.app" Bhav-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bhav-iOS-simulator
+          path: mobile/Bhav-simulator.zip
+          if-no-files-found: error
+

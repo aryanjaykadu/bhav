@@ -29,7 +29,7 @@ function roadKm(ex, a, b) {
   const h = Math.sin(dl / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin(dg / 2) ** 2;
   return Math.round(6371 * 2 * Math.asin(Math.sqrt(h)) * ex.road_factor * 10) / 10;
 }
-function bestTransport(ex, qty, km) {
+export function bestTransport(ex, qty, km) {
   let best = null;
   for (const [key, v] of Object.entries(ex.vehicles)) {
     const trips = Math.max(1, Math.ceil(qty / v.cap));
@@ -38,8 +38,8 @@ function bestTransport(ex, qty, km) {
   }
   return best;
 }
-async function saath(b) {
-  const ex = await extra();
+export async function saath(b, preset) {
+  const ex = preset || await extra();
   const km = roadKm(ex, b.home, b.market_district);
   const alone = bestTransport(ex, b.my_qty, km);
   const total = b.my_qty + b.neighbours.reduce((a, x) => a + x, 0);
@@ -56,8 +56,8 @@ async function saath(b) {
 
 /* ---------- free-text parsing: the rule parser from app/advisor.py ---------- */
 const DIGITS = { "०": 0, "१": 1, "२": 2, "३": 3, "४": 4, "५": 5, "६": 6, "७": 7, "८": 8, "९": 9 };
-async function parse(text, defaultHome) {
-  const ex = await extra();
+export async function parse(text, defaultHome, preset) {
+  const ex = preset || await extra();
   const raw = text.replace(/[०-९]/g, d => DIGITS[d]);
   const t = raw.toLowerCase();
   let crop = null;

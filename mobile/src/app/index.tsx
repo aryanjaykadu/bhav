@@ -1,23 +1,22 @@
-import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold, useFonts } from "@expo-google-fonts/inter";
 import { BlurTargetView } from "expo-blur";
 import { StatusBar } from "expo-status-bar";
 import React, { ComponentRef, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
-import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
-import { AppProvider, useApp } from "./src/core";
-import { Glass, Icon, Txt } from "./src/kit";
-import Home from "./src/screens/Home";
-import Markets from "./src/screens/Markets";
-import Prices from "./src/screens/Prices";
-import Settings from "./src/screens/Settings";
-import Slip from "./src/screens/Slip";
-import { AnswerSheet, MarketSheet } from "./src/sheets";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useApp } from "../core";
+import { Glass, Icon, Txt } from "../kit";
+import Home from "../screens/Home";
+import Markets from "../screens/Markets";
+import Prices from "../screens/Prices";
+import Settings from "../screens/Settings";
+import Slip from "../screens/Slip";
+import { AnswerSheet, MarketSheet } from "../sheets";
 import * as Haptics from "expo-haptics";
 
 const TABS = [["home", "home"], ["markets", "markets"], ["prices", "prices"], ["slip", "slip"], ["settings", "settings"]] as const;
 type Tab = (typeof TABS)[number][0];
 
-function Shell() {
+export default function Shell() {
   const { c, t, dark, ready } = useApp();
   const insets = useSafeAreaInsets();
   const target = useRef<ComponentRef<typeof View>>(null);
@@ -59,17 +58,9 @@ function Shell() {
         </Glass>
       </View>
 
-      <AnswerSheet question={question} onClose={() => setQuestion(null)} onOpenMarket={openMarket} />
+      <AnswerSheet key={question} question={question} onClose={() => setQuestion(null)} onOpenMarket={openMarket} />
       {market ? <MarketSheet row={market.row} cmp={market.cmp} onClose={() => setMarket(null)} /> : null}
     </View>
   );
 }
 
-export default function App() {
-  const [ok] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold });
-  return (
-    <SafeAreaProvider>
-      <AppProvider>{ok ? <Shell /> : <View style={{ flex: 1 }} />}</AppProvider>
-    </SafeAreaProvider>
-  );
-}

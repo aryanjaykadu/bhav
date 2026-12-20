@@ -12,17 +12,21 @@ export default function Markets({ onOpenMarket }: { onOpenMarket: (row: any, cmp
   const [err, setErr] = useState(false);
   const [pick, setPick] = useState(false);
   const crop = s.crop ?? "Potato", home = s.district ?? "Kannuj";
-  const load = () => {
+  const load = React.useCallback(() => {
     setErr(false); setCmp(null);
     api("/api/compare", { commodity: crop, qty: s.qty, home, costs: { commission_pct: s.commission, mandi_fee_pct: s.fee, labour_per_qtl: s.labour } }).then(setCmp).catch(() => setErr(true));
-  };
-  useEffect(load, [crop, home, s.qty, s.commission, s.fee, s.labour, s.server]);
+  }, [crop, home, s.qty, s.commission, s.fee, s.labour, api]);
+  useEffect(() => {
+    const timer = setTimeout(load, 0);
+    return () => clearTimeout(timer);
+  }, [load]);
   const step = (d: number) => set({ qty: Math.max(1, s.qty + d * (s.qty >= 50 ? 10 : 5)) });
   const fresh = cmp?.rows?.filter((x: any) => !x.stale) ?? [];
   const ct = cropTheme(crop);
 
   return (
     <Screen title={t("markets.title")} sub={<View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}><Icon name="pin" size={14} color={c.label2} /><Txt v="subhead" color={c.label2}>{f.district(home)}</Txt></View>}>
+      {!s.server&&<Txt v="footnote" style={{marginBottom:10}}>{s.lang==="hi"?"सेव किए भाव":"Saved prices"} · {meta?.data_end}</Txt>}
       <Chips items={(meta?.crops ?? []).map((x: any) => [x.name, f.crop(x.name)])} value={crop} onChange={k => set({ crop: k })}
         colors={Object.fromEntries(Object.entries((TOKENS as any).crop).map(([k, v]: any) => [k, v.color]))} />
       <Section>

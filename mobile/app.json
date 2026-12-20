@@ -5,9 +5,10 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "in.bhav.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -41,12 +42,25 @@
         {
           "cameraPermission": "Bhav uses the camera to read your mandi sale slip (parchi)."
         }
+      ],
+      "expo-router",
+      [
+        "react-native-audio-api",
+        {
+          "iosMicrophonePermission": "Compare motor sounds on this phone. Audio is not saved or sent.",
+          "iosBackgroundMode": false,
+          "androidForegroundService": false,
+          "androidPermissions": [
+            "android.permission.RECORD_AUDIO"
+          ],
+          "enableFFmpeg": false
+        }
       ]
     ],
     "scheme": "bhav",
     "backgroundColor": "#04130f",
     "extra": {
-      "apiUrl": "http://192.172.1.143:8000"
+      "apiUrl": ""
     }
   }
 }

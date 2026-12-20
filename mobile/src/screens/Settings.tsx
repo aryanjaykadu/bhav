@@ -98,8 +98,11 @@ function Atlas({ onBack }: { onBack: () => void }) {
   const { width } = useWindowDimensions();
   const [a, setA] = useState<any>(null);
   const [err, setErr] = useState(false);
-  const load = () => { setErr(false); api("/api/atlas").then(setA).catch(() => setErr(true)); };
-  useEffect(load, []);
+  const load = React.useCallback(() => { setErr(false); api("/api/atlas").then(setA).catch(() => setErr(true)); }, [api]);
+  useEffect(() => {
+    const timer = setTimeout(load, 0);
+    return () => clearTimeout(timer);
+  }, [load]);
   const W = width - 32 - 24, H = W * 0.7;
   const X = (lon: number) => 6 + ((lon - 77.1) / (84.3 - 77.1)) * (W - 12), Y = (lat: number) => H - 6 - ((lat - 24.55) / (30.1 - 24.55)) * (H - 12);
   const col = (sc: number) => (sc >= 40 ? c.negative : sc >= 15 ? c.warning : c.positive);
@@ -139,10 +142,10 @@ function Atlas({ onBack }: { onBack: () => void }) {
 }
 
 function About({ onBack }: { onBack: () => void }) {
-  const { t, c, api } = useApp();
+  const { t, api } = useApp();
   const f = useFmt();
   const [m, setM] = useState<any>(null);
-  useEffect(() => { api("/api/model").then(setM).catch(() => setM(false)); }, []);
+  useEffect(() => { api("/api/model").then(setM).catch(() => setM(false)); }, [api]);
   return (
     <Screen title={t("about.title")} sub={<BackBar onBack={onBack} />}>
       <Card style={{ marginBottom: 28, gap: 12 }}>{["p1", "p2", "p3", "p4"].map(k => <Txt key={k} v="callout">{t("about." + k)}</Txt>)}</Card>

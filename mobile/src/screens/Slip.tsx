@@ -20,6 +20,7 @@ export default function Slip() {
     finally { setBusy(false); }
   };
   const pick = async (camera: boolean) => {
+    if(!s.server){setMsg(s.lang==="hi"?"फोटो के लिए सेटिंग में सर्वर जोड़ें।":"Connect a server in Settings to read photos.");return;}
     const perm = camera ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) return;
     const opts: ImagePicker.ImagePickerOptions = { mediaTypes: ["images"], base64: true, quality: 0.6 };

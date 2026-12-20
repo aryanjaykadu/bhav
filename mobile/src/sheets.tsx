@@ -8,11 +8,11 @@ import { Badge, Btn, Icon, Loading, Offline, Row, Section, Sheet, Stepper, Tile,
 export function DistrictSheet({ visible, onClose, onPick }: { visible: boolean; onClose: () => void; onPick: (k: string) => void }) {
   const { meta, s, t, c } = useApp();
   const [q, setQ] = useState("");
-  useEffect(() => { if (visible) setQ(""); }, [visible]);
+  const close = () => { setQ(""); onClose(); };
   const list = useMemo(() => [...(meta?.districts ?? [])].sort((a: any, b: any) => (s.lang === "hi" ? a.hi.localeCompare(b.hi) : a.name.localeCompare(b.name)))
     .filter((d: any) => !q || (d.name + d.hi).toLowerCase().includes(q.toLowerCase())), [meta, s.lang, q]);
   return (
-    <Sheet visible={visible} title={t("settings.district")} onClose={onClose}>
+    <Sheet visible={visible} title={t("settings.district")} onClose={close}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, height: 44, borderRadius: 12, backgroundColor: c.fill, paddingHorizontal: 12, marginBottom: 16 }}>
         <Icon name="pin" size={18} color={c.label2} />
         <TextInput value={q} onChangeText={setQ} placeholder={t("common.search")} placeholderTextColor={c.label2} style={{ flex: 1, color: c.label, fontSize: 17 }} />
@@ -20,7 +20,7 @@ export function DistrictSheet({ visible, onClose, onPick }: { visible: boolean; 
       <Section>
         {list.map((d: any) => (
           <Row key={d.key} title={s.lang === "hi" ? d.hi : d.name} sub={s.lang === "hi" ? d.name : d.hi} chevron={false}
-            right={d.key === s.district ? <Icon name="checkSmall" size={20} color={c.accent} sw={2.2} /> : undefined} onPress={() => { onPick(d.key); onClose(); }} />
+            right={d.key === s.district ? <Icon name="checkSmall" size={20} color={c.accent} sw={2.2} /> : undefined} onPress={() => { onPick(d.key); close(); }} />
         ))}
       </Section>
     </Sheet>
@@ -50,18 +50,18 @@ export function AnswerSheet({ question, onClose, onOpenMarket }: { question: str
   const [err, setErr] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const lang = s.answerLang ?? s.lang;
-  useEffect(() => {
-    if (!question) return;
-    setR(null); setErr(false);
-    api("/api/ask", { text: question, home: s.district ?? "Kannuj", lang, costs: { commission_pct: s.commission, mandi_fee_pct: s.fee, labour_per_qtl: s.labour } })
-      .then((res: any) => { setR(res); if (!s.district && res.parsed?.home) set({ district: res.parsed.home }); if (s.speak && res.reply) say(res.reply); })
-      .catch(() => setErr(true));
-    return () => { Speech.stop(); };
-  }, [question]);
-  const say = (text: string) => {
+  const say = React.useCallback((text: string) => {
     Speech.stop(); setSpeaking(true);
     Speech.speak(text.replace(/\*/g, ""), { language: lang === "en" ? "en-IN" : "hi-IN", rate: 0.95, onDone: () => setSpeaking(false), onStopped: () => setSpeaking(false) });
-  };
+  }, [lang]);
+  useEffect(() => {
+    if (!question) return;
+    let active = true;
+    api("/api/ask", { text: question, home: s.district ?? "Kannuj", lang, costs: { commission_pct: s.commission, mandi_fee_pct: s.fee, labour_per_qtl: s.labour } })
+      .then((res: any) => { if (!active) return; setR(res); if (!s.district && res.parsed?.home) set({ district: res.parsed.home }); if (s.speak && res.reply) say(res.reply); })
+      .catch(() => { if(active)setErr(true); });
+    return () => { active=false; Speech.stop(); };
+  }, [question, api, lang, s.commission, s.district, s.fee, s.labour, s.speak, say, set]);
   const cmp = r?.compare, h = r?.hold, m = r?.msp, best = cmp?.best;
   const v = VERDICT_KEYS.includes(h?.verdict) ? h.verdict : "abstain";
   return (
@@ -109,7 +109,7 @@ export function MarketSheet({ row, cmp, onClose }: { row: any; cmp: any; onClose
   useEffect(() => {
     if (!row) return;
     api("/api/saath", { commodity: cmp.commodity, market_district: row.district, home: cmp.home, my_qty: cmp.qty, neighbours: nb }).then(setSaath).catch(() => setSaath(null));
-  }, [row, nb]);
+  }, [row, nb, api, cmp.commodity, cmp.home, cmp.qty]);
   if (!row) return null;
   return (
     <Sheet visible={!!row} title={mkt(row.market)} onClose={onClose}>

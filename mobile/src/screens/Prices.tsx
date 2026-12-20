@@ -15,8 +15,11 @@ export default function Prices() {
   const [err, setErr] = useState(false);
   const [period, setPeriod] = useState<"30" | "90" | "180">("90");
   const crop = s.crop ?? "Potato", home = s.district ?? "Kannuj";
-  const load = () => { setErr(false); setP(null); api(`/api/pulse?commodity=${crop}&district=${encodeURIComponent(home)}`).then(setP).catch(() => setErr(true)); };
-  useEffect(load, [crop, home, s.server]);
+  const load = React.useCallback(() => { setErr(false); setP(null); api(`/api/pulse?commodity=${crop}&district=${encodeURIComponent(home)}`).then(setP).catch(() => setErr(true)); }, [crop, home, api]);
+  useEffect(() => {
+    const timer = setTimeout(load, 0);
+    return () => clearTimeout(timer);
+  }, [load]);
 
   let body = null;
   if (err) body = <Offline onRetry={load} />;
@@ -38,7 +41,7 @@ export default function Prices() {
     body = (
       <>
         <Card style={{ marginBottom: 28 }}>
-          <Txt v="subhead" color={c.label2}>{t("prices.today")} · {t("prices.markets_n", { n: p.markets.length })}</Txt>
+          <Txt v="subhead" color={c.label2}>{s.server?t("prices.today"):meta?.data_end} · {t("prices.markets_n", { n: p.markets.length })}</Txt>
           <View style={{ flexDirection: "row", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
             <Txt v="display">{inr(now)}</Txt>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
@@ -47,13 +50,13 @@ export default function Prices() {
             </View>
             <Txt v="subhead" color={c.label2}>{t("prices.change_week")}</Txt>
           </View>
-          <View style={{ marginVertical: 12 }}><Seg options={[["30", "1M"], ["90", "3M"], ["180", "6M"]]} value={period} onChange={setPeriod} /></View>
+          {s.server?<View style={{ marginVertical: 12 }}><Seg options={[["30", "1M"], ["90", "3M"], ["180", "6M"]]} value={period} onChange={setPeriod} /></View>:null}
           <Chart hist={hist} fan={fan} msp={p.msp.has_msp ? p.msp.price : null} days={+period} W={width - 32 - 36} color={cropTheme(crop).color} tint={cropTheme(crop).tint} />
         </Card>
         <Section title={t("prices.next")} foot={t("prices.honest")}>
           <Row tile={<Tile icon="prices" color="green" />} title={f28 ? t("prices.likely", { lo: inr(f28.lo), hi: inr(f28.hi) }) : t("verdict.abstain_body")}
             sub={fan.map(x => `${x.h}d ${inr(x.mid)}`).join(" · ")} />
-          <Row tile={<Tile icon="building" color="indigo" />} title={p.msp.has_msp ? t("answer.msp") : t("answer.no_msp")} value={p.msp.has_msp ? inr(p.msp.price) : undefined} />
+          {s.server?<Row tile={<Tile icon="building" color="indigo" />} title={p.msp.has_msp ? t("answer.msp") : t("answer.no_msp")} value={p.msp.has_msp ? inr(p.msp.price) : undefined} />:null}
         </Section>
         {idx.length ? (
           <>

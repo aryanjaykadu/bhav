@@ -1,3 +1,5 @@
+import { router } from "expo-router";
+import { offer } from "../../../static/js/field";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useState } from "react";
 import { ScrollView, View } from "react-native";
@@ -5,7 +7,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Line } from "react-native-svg";
 import { ACTION, cropTheme, inr, mkt, skyNow, useApp, useFmt } from "../core";
-import { Btn, Icon, Loading, Offline, Row, SearchField, Section, Tap, Tile, Txt } from "../kit";
+import { Stepper, Icon, Loading, Offline, Row, SearchField, Section, Tap, Tile, Txt } from "../kit";
 import { CountUpInr, Sky, Sparkline } from "../life";
 import { CropSheet, DistrictSheet } from "../sheets";
 
@@ -19,6 +21,7 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
   const { s, set, t, c, api, meta, dark } = useApp();
   const f = useFmt();
   const insets = useSafeAreaInsets();
+  const [bid,setBid]=useState<number|null>(null);
   const [q, setQ] = useState("");
   const [best, setBest] = useState<any>(null);
   const [hist, setHist] = useState<number[]>([]);
@@ -31,9 +34,9 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
   const sky = skyNow(dark);
   const enter = (i: number) => (s.motion ? undefined : FadeInDown.delay(60 * i).duration(420));
 
-  const load = () => {
+  const load = React.useCallback(() => {
     if (!ready) return;
-    setErr(false); setBest(null); setHold(null);
+    setErr(false); setBid(null); setBest(null); setHold(null);
     Promise.all([
       api("/api/compare", { commodity: s.crop, qty: s.qty, home: s.district, costs: { commission_pct: s.commission, mandi_fee_pct: s.fee, labour_per_qtl: s.labour } }),
       api(`/api/pulse?commodity=${s.crop}&district=${encodeURIComponent(s.district!)}`).catch(() => null),
@@ -42,8 +45,11 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
       setHist((p?.history ?? []).slice(-30).map((h: any) => h.price));
       if (cmp.best) api(`/api/hold?commodity=${s.crop}&market=${encodeURIComponent(cmp.best.market)}&qty=${s.qty}`).then(setHold).catch(() => setHold(null));
     }).catch(() => setErr(true));
-  };
-  useEffect(load, [s.crop, s.district, s.qty, s.commission, s.fee, s.labour, s.server, meta]);
+  }, [s.crop, s.district, s.qty, s.commission, s.fee, s.labour, api, ready]);
+  useEffect(() => {
+    const timer = setTimeout(load, 0);
+    return () => clearTimeout(timer);
+  }, [load]);
 
   const h = new Date().getHours();
   const greet = t(h < 12 ? "home.morning" : h < 17 ? "home.afternoon" : "home.evening");
@@ -51,6 +57,9 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
   const title = name ? t("home.hello_name", { greet, name }) : greet;
   const today = new Date().toLocaleDateString(s.lang === "hi" ? "hi-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" });
   const b = best?.best;
+  const price=bid??b?.price;
+  const quote=b&&offer(best,price);
+  const hi=s.lang==="hi";
   const v = hold?.verdict ?? "abstain";
   const submit = () => { if (q.trim()) onAsk(q.trim()); };
 
@@ -78,11 +87,12 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
             <Icon name="send" size={20} color={c.onAccent} sw={2.2} /></Tap>} />
       </Animated.View>
 
+      {!s.server&&<Txt v="footnote" color={c.label} style={{marginBottom:10}}>{hi?"सेव किए भाव":"Saved prices"} · {meta?.data_end} · {hi?"पहले पुष्टि करें":"Confirm before travel"}</Txt>}
       {/* the pass */}
       <Animated.View entering={enter(1)} onLayout={e => setCardW(e.nativeEvent.layout.width)}>
         {!ready ? (
           <LinearGradient colors={ct.grad} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 22, padding: 20 }}>
-            <Txt v="subhead" weight={600} color={ct.ink}>{t("home.pass")}</Txt>
+            <Txt v="subhead" weight={600} color={ct.ink}>{s.server?t("home.pass"):meta?.data_end}</Txt>
             <Txt v="title1" color={ct.ink} style={{ marginTop: 8 }}>{t("home.setup_title")}</Txt>
             <Txt v="subhead" color={ct.ink} style={{ opacity: 0.9, marginTop: 6, marginBottom: 16 }}>{t("home.setup_body")}</Txt>
             <Tap onPress={() => setPick("district")} style={{ alignSelf: "flex-start", backgroundColor: "#fff", borderRadius: 14, paddingHorizontal: 22, height: 48, justifyContent: "center" }}>
@@ -100,7 +110,7 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
               <View style={{ position: "absolute", right: -50, top: -60, width: 200, height: 200, borderRadius: 100, backgroundColor: "rgba(255,255,255,0.16)" }} />
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                 <Icon name="pin" size={16} color={ct.ink} sw={2} />
-                <Txt v="subhead" weight={600} color={ct.ink} style={{ flex: 1, opacity: 0.92 }}>{t("home.pass")}</Txt>
+                <Txt v="subhead" weight={600} color={ct.ink} style={{ flex: 1, opacity: 0.92 }}>{s.server?t("home.pass"):meta?.data_end}</Txt>
                 <View style={{ backgroundColor: "rgba(255,255,255,0.22)", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}>
                   <Txt v="footnote" weight={600} color={ct.ink}>{t("home.for_qty", { qty: s.qty, crop: f.crop(s.crop) })}</Txt>
                 </View>
@@ -118,9 +128,23 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
               </View>
             </LinearGradient>
           </Tap>
-        ) : <Loading h={120} />}
+        ) : <Txt>{hi?"इस फसल का भाव उपलब्ध नहीं।":"No saved price for this crop."}</Txt>}
       </Animated.View>
 
+      {quote && <View style={{marginTop:14,padding:18,gap:9,borderRadius:22,backgroundColor:c.surface}}>
+        <Txt weight={700}>{hi?"बराबरी का भाव":"Break-even bid"} · {inr(quote.floor)} {t("common.per_q")}</Txt>
+        <Txt v="subhead">{mkt(b.market)} · {hi?"खरीदार का भाव बदलें":"Try the buyer’s offer"}</Txt>
+        <Stepper label={inr(price)} onDec={()=>setBid(Math.max(0,price-10))} onInc={()=>setBid(price+10)}/>
+        <Txt color={quote.gain<0?c.negative:c.positive} weight={700}>{inr(quote.gain)} {hi?"अंतर":"vs"} {mkt(best.baseline.market)}</Txt>
+      </View>}
+      <Tap onPress={()=>router.push("/motor")} style={{marginTop:16}}>
+        <LinearGradient colors={["#073B35","#126453"]} style={{borderRadius:22,padding:19,flexDirection:"row",gap:14,alignItems:"center"}}>
+          <View style={{flexDirection:"row",alignItems:"center",gap:3}}>{[12,27,44,22,34,14].map(h=><View key={h} style={{width:4,height:h,borderRadius:4,backgroundColor:"#C6FA97"}}/>)}</View>
+          <View style={{flex:1}}><Txt color="white" v="title3">{hi?"मोटर जाँच":"Motor check"}</Txt>
+            <Txt color="#BCF3D7" v="subhead">{hi?"आवाज़ मिलाएँ · ऑफ़लाइन":"Compare sounds · Offline"}</Txt></View>
+          <Txt color="#C6FA97" v="title1">›</Txt>
+        </LinearGradient>
+      </Tap>
       {/* quick actions */}
       <Animated.View entering={enter(2)} style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 20, marginBottom: 26 }}>
         {QUICK.map(([k, ic, go]) => (

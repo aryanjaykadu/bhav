@@ -13,7 +13,7 @@ const APath = Animated.createAnimatedComponent(Path);
 export function CountUpInr({ value, style, ms = 900 }: { value: number; style: StyleProp<TextStyle>; ms?: number }) {
   const { s } = useApp();
   const v = useSharedValue(s.motion ? value : 0);
-  useEffect(() => { v.value = s.motion ? value : withTiming(value, { duration: ms, easing: Easing.out(Easing.cubic) }); }, [value]);
+  useEffect(() => { v.value = s.motion ? value : withTiming(value, { duration: ms, easing: Easing.out(Easing.cubic) }); }, [value, ms, s.motion, v]);
   const props = useAnimatedProps(() => {
     const n = Math.round(v.value);
     let str = String(Math.abs(n));
@@ -40,7 +40,7 @@ export function Sparkline({ values, width, height, color }: { values: number[]; 
   let len = 0;
   for (let i = 1; i < P.length; i++) len += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
   const off = useSharedValue(s.motion ? 0 : len);
-  useEffect(() => { if (!s.motion) { off.value = len; off.value = withDelay(250, withTiming(0, { duration: 1100, easing: Easing.out(Easing.cubic) })); } }, [d]);
+  useEffect(() => { if (!s.motion) { off.value = len; off.value = withDelay(250, withTiming(0, { duration: 1100, easing: Easing.out(Easing.cubic) })); } }, [d, len, off, s.motion]);
   const ap = useAnimatedProps(() => ({ strokeDashoffset: off.value }));
   if (!pts.length) return null;
   const last = P[P.length - 1];

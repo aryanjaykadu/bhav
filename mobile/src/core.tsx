@@ -1,5 +1,6 @@
 /* App state: settings (persisted), theme, i18n, API. */
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { offline } from "./offline";
 import Constants from "expo-constants";
 import React, { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useColorScheme } from "react-native";
@@ -40,13 +41,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const scheme = useColorScheme();
 
   useEffect(() => {
-    AsyncStorage.getItem(KEY).then(v => { if (v) setS({ ...DEFAULTS, ...JSON.parse(v) }); }).catch(() => {}).finally(() => setReady(true));
+    AsyncStorage.getItem(KEY).then(v => { if (v) { const saved = JSON.parse(v); if (saved.server === "http://192.172.1.143:8000") delete saved.server; setS({ ...DEFAULTS, ...saved }); } }).catch(() => {}).finally(() => setReady(true));
   }, []);
   const set = useCallback((p: Partial<Settings>) => {
     setS(prev => { const n = { ...prev, ...p }; AsyncStorage.setItem(KEY, JSON.stringify(n)).catch(() => {}); return n; });
   }, []);
 
   const api = useCallback(async <T,>(path: string, body?: unknown): Promise<T> => {
+    if (!s.server) return offline(path, body) as Promise<T>;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 40000);
     try {
@@ -59,10 +61,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [s.server]);
 
   const reloadMeta = useCallback(() => {
-    setMetaError(false);
-    api("/api/meta").then(setMeta).catch(() => setMetaError(true));
+    api("/api/meta").then(data=>{setMeta(data);setMetaError(false);}).catch(() => setMetaError(true));
   }, [api]);
-  useEffect(() => { if (ready) reloadMeta(); }, [ready, s.server]);
+  useEffect(() => { if (ready) reloadMeta(); }, [ready, reloadMeta]);
 
   const dark = s.theme === "dark" || (s.theme === "system" && scheme === "dark");
   const value = useMemo<Ctx>(() => ({
@@ -72,7 +73,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return String(str).replace(/\{(\w+)\}/g, (_: string, key: string) => String(v[key] ?? ""));
     },
     meta, reloadMeta, metaError, api,
-  }), [s, ready, dark, meta, metaError, api]);
+  }), [s, ready, dark, meta, metaError, api, reloadMeta, set]);
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }
 

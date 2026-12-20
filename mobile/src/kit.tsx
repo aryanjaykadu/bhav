@@ -61,7 +61,7 @@ export function Tap({ onPress, children, style, haptic = true, disabled }: { onP
   const a = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
     <Pressable disabled={disabled || !onPress} onPress={() => { if (haptic) Haptics.selectionAsync(); onPress?.(); }}
-      onPressIn={() => { s.value = withTiming(0.97, { duration: 90 }); }} onPressOut={() => { s.value = withSpring(1, { damping: 18, stiffness: 300 }); }}>
+      onPressIn={() => { s.set(withTiming(0.97, { duration: 90 })); }} onPressOut={() => { s.set(withSpring(1, { damping: 18, stiffness: 300 })); }}>
       <Animated.View style={[style, a]}>{children}</Animated.View>
     </Pressable>
   );
@@ -129,7 +129,7 @@ export function Seg<T extends string>({ options, value, onChange, full }: { opti
   const { c, dark } = useApp();
   const [lay, setLay] = useState<Record<string, { x: number; w: number }>>({});
   const x = useSharedValue(0), w = useSharedValue(0);
-  useEffect(() => { const l = lay[value]; if (l) { x.value = withTiming(l.x, { duration: 240 }); w.value = withTiming(l.w, { duration: 240 }); } }, [value, lay]);
+  useEffect(() => { const l = lay[value]; if (l) { x.value = withTiming(l.x, { duration: 240 }); w.value = withTiming(l.w, { duration: 240 }); } }, [value, lay, w, x]);
   const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }], width: w.value }));
   return (
     <View style={{ flexDirection: "row", backgroundColor: c.fill, borderRadius: 9, padding: 2, alignSelf: full ? "stretch" : "flex-start" }}>
