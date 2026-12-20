@@ -9,9 +9,9 @@ def read(name):
 pack = json.loads(read("mobile/src/pack.json"))
 assert pack["meta"]["data_end"] == "2026-12-20", "Recheck the pitch numbers before using a new snapshot."
 history = [dict(date=d,price=p) for d,p in pack["history"]["Kannuj_Potato"]]
-modules = [read("static/js/"+name+".js") for name in ["field","risk-model","risk","motor"]]
+modules = [read("static/js/"+name+".js") for name in ["field","risk-model","risk","part-model","parts","condition","motor"]]
 js = "\n".join(line for m in modules for line in m.splitlines() if not line.startswith("import "))
-js = js.replace("export default ","const model = ").replace("export function ","function ")
+js = js.replace("export const ","const ").replace("export default ","const model = ").replace("export function ","function ")
 css = read("static/css/app.css").split("/* Field tools */")[1]
 page = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

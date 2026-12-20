@@ -145,7 +145,7 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
         <LinearGradient colors={["#073B35","#126453"]} style={{borderRadius:22,padding:19,flexDirection:"row",gap:14,alignItems:"center"}}>
           <View style={{flexDirection:"row",alignItems:"center",gap:3}}>{[12,27,44,22,34,14].map(h=><View key={h} style={{width:4,height:h,borderRadius:4,backgroundColor:"#C6FA97"}}/>)}</View>
           <View style={{flex:1}}><Txt color="white" v="title3">{hi?"मोटर जाँच":"Motor check"}</Txt>
-            <Txt color="#BCF3D7" v="subhead">{hi?"आवाज़ मिलाएँ · ऑफ़लाइन":"Compare sounds · Offline"}</Txt></View>
+            <Txt color="#BCF3D7" v="subhead">{hi?"फ़ोटो, आवाज़ और कंपन":"Photo, sound & vibration"}</Txt></View>
           <Txt color="#C6FA97" v="title1">›</Txt>
         </LinearGradient>
       </Tap>

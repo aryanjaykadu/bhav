@@ -137,7 +137,7 @@ function vHome() {
       <div id="bid"></div>
       <a class="motor-link" href="#motor">
         <svg viewBox="0 0 60 48" width="54" height="48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M4 21v6m9-15v24m9-31v38m9-27v16m9-23v30m9-24v18m8-12v6"/></svg>
-        <div><strong>${S.lang==="hi"?"मोटर जाँच":"Motor check"}</strong><small>${S.lang==="hi"?"चार सेकंड में आवाज़ मिलाएँ":"Compare sounds in four seconds"}</small></div>
+        <div><strong>${S.lang==="hi"?"मोटर जाँच":"Motor check"}</strong><small>${S.lang==="hi"?"फ़ोटो, आवाज़ और कंपन":"Photo, sound and vibration"}</small></div>
         <span>›</span>
       </a>
       <nav class="quick" style="--i:2">${QUICK.map(([k, ic, href]) => `<a href="${href}"><i style="background:${TOKENS.action[k]};color:${TOKENS.action[k]}"><span style="color:#fff;display:grid">${icon(ic, 26, 1.9)}</span></i>${t("home.quick_" + k)}</a>`).join("")}</nav>
