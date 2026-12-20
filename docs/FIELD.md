@@ -9,7 +9,8 @@ Run from the repository root with Node 24 and the project Python requirements.
 ```sh
 python ml/field_risk.py
 python ml/verify_field.py
-node --test tests/field.test.mjs tests/motor.test.mjs
+python ml/verify_replay.py
+node --test tests/field.test.mjs tests/motor.test.mjs tests/replay.test.mjs
 python -m pytest -q
 cd mobile
 npm ci
@@ -31,6 +32,8 @@ With Server blank, the app uses a dated pack. To connect the full backend, enter
 - **Offline access** includes simple typed questions, truck pooling, a sample slip, market estimates and price history. Detailed storage recommendations, live updates, photo processing and remote channels need the server. Device voices depend on installed language support.
 
 ## Evaluation
+
+The [nine-week comparison and loss-limit calculator](REPLAY.md) have a separate historical evaluation.
 
 The event is a decline of at least 5% in the rounded daily district median on exactly day seven. We exclude pairs without that date. The training labels end before 6 October 2026. The later test period ends with targets on 20 November 2026. There are 53,051 training examples and 6,623 test examples. Brier score is mean squared probability error, where lower is better. The model achieved 0.11242 versus 0.12911 for the training frequency per crop. ROC AUC was 0.7812. These are correlated district-day observations from one historical period. They cannot establish field outcomes or generalisation to new seasons. The model file includes the metrics. Predictions run directly in JavaScript. The original Pulse price model stays on the backend.
 

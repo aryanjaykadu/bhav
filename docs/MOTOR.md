@@ -2,6 +2,8 @@
 
 Motor check is an offline prototype in English and Hindi. It can compare a pump, tractor or other motor with its own earlier run. It cannot locate the source of a vibration, certify safety or establish which part failed.
 
+<img src="img/bhav-result.png" width="285" alt="A simulated change shown in Hindi on the Android motor screen">
+
 ## First use
 
 1. Open Motor check and choose a machine. Each category supports one machine. Clear its saved views and references for each part before changing machines.

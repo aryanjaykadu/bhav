@@ -16,7 +16,9 @@ Now you’re the buyer. Change the offer to ₹760.”
 
 “Now she’d come home with ₹400 less. The number she needs on that call is ₹769. That’s the lowest whole-rupee bid that beats her local option.
 
-What if she waits? We trained a tiny model on district price histories. In this group of similar cases, the price fell at least 5% a week later about 23% of the time. When reports are sparse, Bhav says so.
+But she can also sell part of the crop. Say she can absorb a ₹1,000 loss. How much could she have kept back?
+
+Bhav finds nine similar weeks on this phone. Eight quintals would have stayed within ₹1,000 in all nine. Change the limit to ₹1,250 and it becomes ten. Tap to see the actual districts and prices. Future losses could be higher, and storage costs extra.
 
 And there’s another sound she knows well. Her pump. Bhav remembers its usual sound and flags a change for a second check. Here’s a simulated change. The phone keeps the pattern and discards the recording.
 
@@ -26,13 +28,15 @@ Before she spends money on a truck, she can call back and say, **सात स�
 
 ## Rehearse the handoff
 
-1. For a laptop without Wi-Fi, download the [single-file demo](https://github.com/aryanjaykadu/bhav/releases/download/field-demo-20261220/Bhav-Offline.html) and open it in a desktop browser. For the full app, start with the prepared web link. Use the default 2% commission, 1% fee and ₹8 labour per quintal. For the native demo select Kannauj, Potato and 50 quintals. Leave Server blank to use the saved data. Test airplane mode on the installed app. GitHub Pages needs a connection to load.
+1. For a laptop without Wi-Fi, download the [single-file demo](https://github.com/aryanjaykadu/bhav/releases/download/harvest-20261220/Bhav-Offline.html) and open it in a desktop browser. For the full app, start with the prepared web link. Use the default 2% commission, 1% fee and ₹8 labour per quintal. For the native demo select Kannauj, Potato and 50 quintals. Leave Server blank to use the saved data. Test airplane mode on the installed app. GitHub Pages needs a connection to load.
 2. Ask for a bid, then use ₹760 to show the reversal. A ₹10 change moves estimated net proceeds by ₹485. This compares two markets, with all other costs fixed. Confirm grade, rates and freight before travel.
-3. Open District price risk. The example uses Kannauj potato reports through 19 December 2026. The model groups records across crops and districts. Its group had 783 declines in 3,480 training examples. A later snapshot may produce different results.
+3. Open What if I wait a week? Set the loss limit to ₹1,250. Show the ten-quintal result and expand the nine historical weeks. [Review the calculation](../docs/REPLAY.md). Then open District price risk. The example uses Kannauj potato reports through 19 December 2026. The model groups records across crops and districts. Its group had 783 declines in 3,480 training examples. A later snapshot may produce different results.
 4. Open Motor check in airplane mode in the Android app. Select Photo and choose synthetic-housing.jpg from the demo pack. Confirm Finned motor case, scan the same image again to show Saved view and tap Try simulated change. Explain that the sample is synthetic, the phone learned a view and the mechanic makes the diagnosis. [Evidence and limitations](../docs/MOTOR.md). Use the labelled simulation in a noisy hall. On the web, steady gives 0 and changed gives 51. These are distances, never probabilities. For a live test use a steady, safely enclosed fan at a fixed distance. Never put a phone on machinery. If the app rejects the signal, explain the refusal. Avoid recording people.
 5. If asked about access, show Hindi mode or a spoken response. A basic phone still needs the separately configured phone service. The microphone feature needs a compatible smartphone.
 
 ## Questions to expect
+
+**What if history is wrong?** Among 6,623 later district reports, Bhav found nine matches for 5,435. The actual outcome fell below the worst example 462 times. This is a way to test the consequences of a choice. The farmer decides. We need field trials to measure whether this changes actual take-home pay.
 
 **Did anyone earn ₹6,390?** That is a scenario based on a dated Agmarknet snapshot. The case is illustrative. Nobody has reported that saving. The calculation at ₹760 is ₹38,000 gross less ₹1,140 commission and fees, ₹400 labour and ₹5,688 freight.
 

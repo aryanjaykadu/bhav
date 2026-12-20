@@ -1,11 +1,80 @@
-# Bhav · भाव
+![Bhav · भाव — What will I take home?](docs/img/bhav.svg)
 
-[Try the jury demo](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home) · [Motor check](https://aryanjaykadu.github.io/bhav-live/?lang=en#motor) · [Pitch and rehearsal](submission/JURY.md) · [Offline build and evaluation](docs/FIELD.md)
+<p align="center">
+  <a href="https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home"><b>Try in English</b></a>　·　
+  <a href="https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=hi&q=50#home"><b>हिंदी में देखें</b></a>　·　
+  <a href="https://github.com/aryanjaykadu/bhav/releases/tag/harvest-20261220"><b>Download the apps</b></a>　·　
+  <a href="submission/JURY.md">Demo script</a>
+</p>
 
-The Expo app starts with a dated offline snapshot. It estimates a break-even bid, checks district price risk on the phone and compares sound and floor vibration with a motor’s usual run. [Teach Bhav your machine](docs/MOTOR.md) with a confirmed part photo. First-time suggestions are experimental. Confirm rates before travel. A sound change requires follow-up and cannot diagnose a fault.
+<p align="center">
+  <a href="https://github.com/aryanjaykadu/bhav/actions/workflows/server.yml"><img alt="Server and model checks" src="https://github.com/aryanjaykadu/bhav/actions/workflows/server.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/aryanjaykadu/bhav/actions/workflows/field-preview.yml"><img alt="iOS Simulator" src="https://github.com/aryanjaykadu/bhav/actions/workflows/field-preview.yml/badge.svg?branch=main"></a>
+</p>
 
-**Sahi bhav. Sahi samay.** Mandi intelligence for Uttar Pradesh farmers, built on a year of real Agmarknet data.
-The concept and evidence are in [CONCEPT.md](CONCEPT.md); how it was built, step by step, is in [docs/GUIDEBOOK.md](docs/GUIDEBOOK.md); the business model and launch checklist are in [docs/COMMERCIAL_PLAN.md](docs/COMMERCIAL_PLAN.md); hackathon form text is in [FORM_ANSWERS.md](FORM_ANSWERS.md).
+## Would you drive 118 km for a better price?
+
+A potato farmer in Kannauj has 50 quintals ready to sell. A buyer in Jalalabad offers ₹900 per quintal. Before she books a truck, she needs to know how much of that offer will reach her pocket.
+
+**Bhav compares what she keeps after transport, labour and fees.** Change the buyer’s offer in the [working example](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home) and watch the trip go from profitable to costly.
+
+| Buyer’s offer | Estimated take-home | Difference from selling locally |
+|---|---:|---:|
+| ₹900/q | ₹37,562 | +₹6,390 |
+| **₹769/q** | **₹31,209** | **+₹37** |
+| ₹760/q | ₹30,772 | −₹400 |
+
+The local estimate is ₹31,172. This example uses the **20 December 2026** snapshot. These are estimated outcomes. Confirm the actual bid, crop grade and truck rate before travelling.
+
+<p align="center">
+  <img src="docs/img/ios-start.png" width="30%" alt="Bhav first run on iOS Simulator, in Hindi">
+  <img src="docs/img/android-deal.png" width="30%" alt="Android market comparison in airplane mode">
+  <img src="docs/img/android-replay.png" width="30%" alt="Historical replay with a ₹1,000 loss limit">
+</p>
+
+## What if she waits a week?
+
+1. **Choose a share to hold back.** At 50%, Bhav replays nine similar historical weeks against 25 quintals. The middle change in gross sales is −₹838.
+2. **Test a loss limit.** At ₹1,000, eight whole quintals would have stayed within that limit in all nine examples. Raise it to ₹1,250 and the figure becomes ten.
+3. **Inspect the evidence.** Expand the card to see each district, date, starting price and price seven days later.
+
+The phone searches 4,310 archived cases without calling a server. In a later test period, 462 of 5,435 matched outcomes were worse than all nine examples. Future losses can exceed the limit. [See the method, coverage and limitations](docs/REPLAY.md).
+
+## Try it in airplane mode
+
+| Tool | What to try | How it works |
+|---|---|---|
+| [Market comparison](docs/FIELD.md) | Change the buyer’s bid | Recalculate the break-even price and net proceeds |
+| [Price replay](docs/REPLAY.md) | Change the quantity held and the loss limit | Find historical neighbours and replay actual percentage changes |
+| [Motor check](docs/MOTOR.md) | Confirm a part photo and try a simulated change | Match a saved view, then compare audio and floor vibration with a reference |
+
+Motor check is experimental. First-time shape suggestions use synthetic training data. Confirm the part yourself. A comparison cannot identify a failed component or certify safety.
+
+[Download the field preview](https://github.com/aryanjaykadu/bhav/releases/tag/harvest-20261220). The Android APK uses a development signature. The iOS package needs Apple Silicon and iOS Simulator. The HTML demo runs from a local file. The connected server adds updated data, slip reading and configured phone channels.
+
+## Run locally
+
+```sh
+python -m pip install -r requirements.txt pytest
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open [localhost](http://127.0.0.1:8000). For the native project, see [build instructions](docs/FIELD.md).
+
+```sh
+python -m pytest -q
+node --test tests/*.test.mjs
+python ml/verify_replay.py
+```
+
+## Explore the project
+
+[Concept](CONCEPT.md) · [Engineering guide](docs/GUIDEBOOK.md) · [Field evaluation](docs/FIELD.md) · [Pilot economics](docs/COMMERCIAL_PLAN.md) · [Demo script](submission/JURY.md)
+
+The field app uses React Native and Expo. The browser and mobile clients share signal processing, price comparison and historical retrieval code. Agmarknet supplies the underlying market reports. Development included AI-assisted implementation, testing and documentation.
+
+<details>
+<summary><b>Repository map, integrations, deployment and training</b></summary>
 
 ```
 bhav/
@@ -81,7 +150,7 @@ BHAV_DISABLE_LLM=1         # force offline rules (bad venue Wi-Fi)
 
 ## 2 · Field app for Android and iOS
 
-[Download the Android preview and offline laptop demo](https://github.com/aryanjaykadu/bhav/releases/tag/field-demo-20261220). The APK is a development-signed hackathon preview for ARM Android devices. The laptop demo runs as one local HTML file. Both use the 20 December 2026 snapshot.
+[Download the Android preview and offline laptop demo](https://github.com/aryanjaykadu/bhav/releases/tag/harvest-20261220). The APK is a development-signed hackathon preview for ARM Android devices. The laptop demo runs as one local HTML file. Both use the 20 December 2026 snapshot.
 
 Keep the server setting blank for offline use. Enter a trusted HTTPS backend in Settings for fresh market data and slip photos. The field app requires a native build because Expo Go lacks its audio module.
 
@@ -142,3 +211,5 @@ Agmarknet 2.0 public API (Directorate of Marketing & Inspection), data.gov.in AG
 - Mandi reports older than 4 days are excluded from advice and from distress alerts.
 - Mandis far from the state's typical price for a crop are treated as a different variety, not a real option.
 - Pulse publishes its held-out error, and shrinks its median to "price stays" when it can't beat it.
+
+</details>
