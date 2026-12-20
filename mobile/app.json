@@ -41,9 +41,10 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Bhav uses the camera to read your mandi sale slip (parchi)."
+          "cameraPermission": "Photograph a motor part for offline identification or scan a sale slip."
         }
       ],
+      ["expo-sensors", {"motionPermission":"Measure vibration during a motor check. Processing stays on this device."}],
       "expo-router",
       [
         "react-native-audio-api",
