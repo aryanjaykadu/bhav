@@ -169,9 +169,9 @@ export function Btn({ title, icon, kind = "filled", onPress, small, loading }: {
   const bg = { filled: c.accent, tinted: c.accentTint, gray: c.fill, plain: "transparent" }[kind];
   const fg = { filled: c.onAccent, tinted: c.accent, gray: c.label, plain: c.accent }[kind];
   return (
-    <Tap onPress={onPress} style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, height: small ? 34 : 50, paddingHorizontal: small ? 14 : 22,
+    <Tap onPress={onPress} style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, minHeight: small ? 44 : 50, paddingVertical: 6, paddingHorizontal: small ? 14 : 22,
       borderRadius: small ? 999 : 14, backgroundColor: bg, alignSelf: small ? "flex-start" : undefined }}>
-      {loading ? <ActivityIndicator color={fg} /> : <>{icon ? <Icon name={icon} size={small ? 17 : 20} color={fg} /> : null}<Txt v={small ? "subhead" : "headline"} weight={600} color={fg} lines={1} style={{ flexShrink: 0 }}>{title}</Txt></>}
+      {loading ? <ActivityIndicator color={fg} /> : <>{icon ? <Icon name={icon} size={small ? 17 : 20} color={fg} /> : null}<Txt v={small ? "subhead" : "headline"} weight={600} color={fg} style={{ flexShrink: 1, textAlign: "center", paddingHorizontal: 2 }}>{title}</Txt></>}
     </Tap>
   );
 }
