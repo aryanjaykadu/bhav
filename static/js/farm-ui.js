@@ -1,4 +1,4 @@
-import {farmDefaults,farmView,farmMath,surfaceGrade} from "./farm.js";
+import {farmDefaults,farmView,farmMath,surfaceGrade,potatoScreen} from "./farm.js";
 import {esc} from "./ui.js";
 
 export function farmScreen(root,meta,s,api){
@@ -101,7 +101,7 @@ export function farmScreen(root,meta,s,api){
         ctx.drawImage(image,(w-size)/2,(h-size)/2,size,size,0,0,64,64);
         const result=surfaceGrade(ctx.getImageData(0,0,64,64).data);
         if(!result)throw Error();
-        scan={...result,date:new Date().toISOString().slice(0,10)};
+        scan={...result,potato:crop==="Potato"?potatoScreen(ctx.getImageData(0,0,64,64).data):null,date:new Date().toISOString().slice(0,10)};
         preview=canvas.toDataURL("image/jpeg",.9);say("");
       }catch{
         if(token!==seq)return;

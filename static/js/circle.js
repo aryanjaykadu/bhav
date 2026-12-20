@@ -16,6 +16,10 @@ export function circleText(hi){
     share:t("Share","साझा करें"),copy:t("Copy text","कॉपी करें"),copied:t("Copied","कॉपी हुआ"),
     refresh:t("Refresh","ताज़ा करें"),error:t("Could not update. Refresh to check availability and connection.","अपडेट नहीं हुआ। कनेक्शन जाँचें और रीफ़्रेश करें।"),
     invalid:t("Use whole quintals (1–10,000) and rupees (1–99,999).","पूरे क्विंटल (1–10,000) और रुपये (1–99,999) भरें।"),
+    phone:t("Phone for this agreement","इस समझौते के लिए फ़ोन"),sendPhone:t("Share phone with partner","साथी से फ़ोन साझा करें"),removePhone:t("Remove my phone","मेरा फ़ोन हटाएँ"),partnerPhone:t("Partner phone","साथी का फ़ोन"),phoneNote:t("Only your agreement partner can see the number you share. They may copy it.","केवल समझौते का साथी आपका साझा नंबर देख सकेगा। वह उसे कॉपी कर सकता है।"),
+    agree:t("Accept selected price","चुना भाव स्वीकारें"),agreed:t("Agreement recorded","समझौता दर्ज हुआ"),
+    cancelled:t("Agreement cancelled","समझौता रद्द"),cancelDeal:t("Cancel agreement","समझौता रद्द करें"),
+    agreementNote:t("Both sides confirmed quantity and price. Arrange delivery and payment separately.","दोनों पक्षों ने मात्रा और भाव स्वीकार किए। उठान और भुगतान अलग तय करें।"),
     selected:t("Shortlisted","चुना गया"),select:t("Shortlist","चुनें"),paused:t("Replies paused","जवाब बंद"),
     waiting:t("Waiting for replies","जवाब का इंतज़ार"),near:t("My district","मेरा ज़िला"),unit:t("q","क्विंटल"),
     hint:t("Private price replies. Shortlisting signals interest only.","भाव का जवाब निजी है। चुनना केवल रुचि दिखाता है।"),
@@ -44,7 +48,7 @@ export function localBoard(drafts,action){
 
 export function visibleLots(items,filter,district,crop){
   return items.filter(r=>(!district||r.district===district)&&(!crop||r.crop===crop)&&
-    (filter==="mine"?r.mine||r.offered:filter==="all"||r.side===filter));
+    (filter==="mine"?r.mine||r.offered||r.deal:filter==="all"||r.side===filter));
 }
 
 export function listingText(row,words,crop,district){

@@ -42,12 +42,14 @@ export function circle(root,meta,s,api){
     const rows=visibleLots(items,filter,$("#area").value,$("#product").value);
     list.innerHTML=rows.map(r=>{
       const icon=meta.crops.find(c=>c.name===r.crop)?.emoji||"🌱";
-      const actions=r.mine?`
+      const actions=r.deal?`<b>${r.deal==="agreed"?w.agreed:w.cancelled} · #${Number(r.deal_id)}</b>
+        <p>${w.agreementNote}</p>${r.deal==="agreed"&&r.contact_open?`<p>${w.phoneNote}</p>${r.contact?`<p>${w.partnerPhone}: <a href="tel:${esc(r.contact)}">${esc(r.contact)}</a></p>`:""}<input aria-label="${w.phone}" data-phone type="tel" maxlength="16" value="${esc(r.own_contact||"")}"><button data-op="contact">${w.sendPhone}</button>${r.own_contact?`<button data-op="remove_contact">${w.removePhone}</button>`:""}`:""}${r.deal==="agreed"?`<button data-op="cancel_deal">${w.cancelDeal}</button>`:""}`:r.mine?`
         ${online&&!r.replies.length?`<p>${w.waiting}</p>`:""}
         ${(r.replies||[]).map(b=>`<button data-op="select" data-reply="${+b.id}">${inr(b.price)} · ${b.chosen?w.selected:w.select}</button>`).join("")}
         <div class="lot-actions"><button data-op="share">${navigator.share?w.share:w.copy}</button><button data-op="close">${online?w.close:w.remove}</button></div>`:
         r.example?"":`
         ${r.reserved?`<b>${r.matched?w.selected:w.paused}</b>`:""}
+        ${r.matched?`<button data-op="confirm">${w.agree} · ${inr(r.offered)}</button>`:""}
         ${r.offered?`<button data-op="withdraw">${w.offered} · ${inr(r.offered)} · ${w.withdraw}</button>`:""}
         ${r.reserved?"":`<div class="lot-actions"><input aria-label="${w.price}" type="number" min="1" max="99999" value="${Number(r.offered||r.price)}"><button data-op="reply">${r.offered?w.edit:w.reply}</button></div>`}`;
       return `<article data-lot="${Number(r.id)}" class="${r.side==="sell"?"selling":"buying"}">
@@ -136,11 +138,16 @@ export function circle(root,meta,s,api){
         if(navigator.share)await navigator.share({text});
         else{await navigator.clipboard.writeText(text);status.textContent=w.copied;}
       }catch(err){if(err.name!=="AbortError")status.textContent=text;}
-    }else if(op==="reply"){
+    }else if(op==="contact"){
+      const contact=card.querySelector("[data-phone]").value.trim();
+      if(!/^\+?\d{10,15}$/.test(contact)){status.textContent=w.phone;return;}
+      if(confirm(w.phoneNote))run({op,id,contact});
+    }else if(op==="remove_contact"){run({op:"contact",id});}
+    else if(op==="reply"){
       const price=card.querySelector("input").value;
       if(!validLot(1,price)){status.textContent=w.invalid;return;}
       run({op,id,price:+price});
-    }else if(op!=="close"||confirm(w.confirm))run({op,id,reply:Number(button.dataset.reply||0)});
+    }else if(!["close","cancel_deal","confirm"].includes(op)||confirm(op==="confirm"?w.agreementNote:op==="cancel_deal"?w.cancelDeal:w.confirm))run({op,id,reply:Number(button.dataset.reply||0)});
   };
   run({op:"list"});
 }

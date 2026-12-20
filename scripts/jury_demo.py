@@ -9,8 +9,9 @@ def read(name):
 pack = json.loads(read("mobile/src/pack.json"))
 assert pack["meta"]["data_end"] == "2026-12-20", "Recheck the pitch numbers before using a new snapshot."
 history = [dict(date=d,price=p) for d,p in pack["history"]["Kannuj_Potato"]]
-modules = [read("static/js/"+name+".js") for name in ["field","farm","farm-ui","circle","pastel","circle-ui","landscape","replay-data","replay","replay-ui","risk-model","risk","part-model","parts","condition","motor"]]
+modules = [read("static/js/"+name+".js") for name in ["field","produce-model","farm","farm-ui","circle","pastel","circle-ui","landscape","replay-data","replay","replay-ui","risk-model","risk","part-model","parts","condition","motor"]]
 js = "\n".join(line for m in modules for line in m.splitlines() if not line.startswith("import "))
+js = js.replace("export default "+read("static/js/produce-model.js").split("export default ",1)[1].strip(),"const produceModel = "+read("static/js/produce-model.js").split("export default ",1)[1].strip(),1)
 js = js.replace("export const ","const ").replace("export default ","const model = ").replace("export function ","function ")
 css = read("static/css/app.css").split("/* Field tools */")[1]
 page = """<!doctype html><html lang="en"><head><meta charset="utf-8">

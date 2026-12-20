@@ -19,7 +19,7 @@ The app uses the selected district and crop, with Kannauj potatoes as a fallback
 
 ## Where the limits are
 
-Offline scenarios use manually entered terms. The [shared marketplace](CIRCLE.md) needs a server for other people to see posts. The planner assumes equal grade and excludes unentered charges. It cannot reserve stock or verify payment. Camera screening is experimental. Shadows and backgrounds influence the result. It has no labelled accuracy result for produce grade, defects or food safety.
+Offline scenarios use manually entered terms. The [shared marketplace](CIRCLE.md) needs a server for other people to see posts. The planner assumes equal grade and excludes unentered charges. It cannot reserve stock or verify payment. Camera screening includes a real-data potato research model. See [the training and validation report](PRODUCTION.md). Shadows and backgrounds influence the result. Phone-camera grading and food safety require independent validation.
 
 ## Reproduce the checks
 

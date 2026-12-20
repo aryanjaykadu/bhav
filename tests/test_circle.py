@@ -57,3 +57,36 @@ def test_expiry_and_validation(client, monkeypatch):
     post("post", **lot)
     monkeypatch.setattr(circle.time, "time", lambda: now + circle.TTL + 1)
     assert post() == []
+
+def test_bilateral_agreement_survives_expiry_and_is_private(client, monkeypatch):
+    seller, buyer, stranger = (person(client) for _ in range(3))
+    listing = seller("post", **lot)[0]["id"]
+    buyer("reply", id=listing, price=820)
+    reply = seller()[0]["replies"][0]["id"]
+    stranger("confirm", 409, id=listing)
+    seller("select", id=listing, reply=reply)
+    stranger("confirm", 409, id=listing)
+    agreement = buyer("confirm", id=listing)[0]
+    assert agreement["deal"] == "agreed" and agreement["price"] == 820
+    assert seller()[0]["deal_id"] == agreement["deal_id"]
+    assert stranger() == []
+    buyer("contact", id=listing, contact="9999999999")
+    assert seller()[0]["contact"] == "9999999999"
+    assert stranger() == []
+    stranger("contact", 403, id=listing, contact="8888888888")
+    seller("contact", id=listing, contact="8888888888")
+    assert buyer()[0]["contact"] == "8888888888"
+    buyer("contact", id=listing)
+    assert seller()[0]["contact"] is None
+    buyer("confirm", id=listing)
+    buyer("withdraw", 409, id=listing)
+    seller("close", 409, id=listing)
+    now = circle.time.time()
+    monkeypatch.setattr(circle.time, "time", lambda: now + circle.TTL + 1)
+    assert seller()[0]["deal"] == "agreed"
+    stranger("cancel_deal", 403, id=listing)
+    buyer("cancel_deal", id=listing)
+    assert seller()[0]["deal"] == "cancelled"
+    assert buyer()[0]["contact"] is None
+    monkeypatch.setattr(circle.time, "time", lambda: now + circle.DEAL_TTL + 1)
+    assert seller() == []

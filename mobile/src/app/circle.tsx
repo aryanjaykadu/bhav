@@ -14,12 +14,14 @@ import {CropSheet,DistrictSheet} from "../sheets";
 
 type Lot={id:number;crop:string;district:string;price:number;qty:number;side:"buy"|"sell";
   mine:boolean;example?:boolean;offered?:number;matched?:boolean;reserved?:boolean;
+  deal?: "agreed"|"cancelled";deal_id?:number;contact?:string;own_contact?:string;contact_open?:boolean;
   replies?:{price:number;id:number;chosen:boolean}[]};
-type Command={op:string;id?:number;reply?:number;price?:number;qty?:number;side?:string;district?:string;crop?:string};
+type Command={op:string;id?:number;reply?:number;price?:number;qty?:number;side?:string;district?:string;crop?:string;contact?:string};
 const drafts="bhav.circle.drafts.v1";
 
 export default function Circle(){
   const {s,c,api,meta}=useApp(),f=useFmt(),w=circleText(s.lang==="hi");
+  const [phone,setPhone]=useState<Record<number,string>>({});
   const [items,setItems]=useState<Lot[]>([]),[loading,busy]=useState(true);
   const [error,setError]=useState(""),[filter,choose]=useState("all");
   const [crop,setCrop]=useState(s.crop||"Potato"),[district,setDistrict]=useState(s.district||"Kannuj");
@@ -125,7 +127,13 @@ export default function Circle(){
           <Txt v="title3" weight={700}>{f.crop(row.crop)} · {row.qty} {w.unit}</Txt></View>
         </View>
         <Txt weight={600}>{f.district(row.district)}  ·  {inr(row.price)}/{w.unit}</Txt>
-        {row.mine?<View style={{gap:10}}>
+        {row.deal?<View style={{gap:10}}><Txt weight={700}>{row.deal==="agreed"?w.agreed:w.cancelled} · #{row.deal_id}</Txt><Txt>{w.agreementNote}</Txt>{row.deal==="agreed"&&<>{row.contact_open&&<>
+          <Txt v="footnote">{w.phoneNote}</Txt>
+          {!!row.contact&&<Tap onPress={()=>Share.share({message:row.contact!}).catch(()=>setError(w.error))}><Txt>{w.partnerPhone} · {row.contact}</Txt></Tap>}
+          <TextInput accessibilityLabel={w.phone} keyboardType="phone-pad" maxLength={16} value={phone[row.id]??row.own_contact??""} onChangeText={text=>setPhone(prev=>({...prev,[row.id]:text}))} style={{padding:12,color:c.label,backgroundColor:c.bg,borderRadius:12}}/>
+          <Btn title={w.sendPhone} onPress={()=>{const contact=(phone[row.id]??row.own_contact??"").trim();if(!/^\+?\d{10,15}$/.test(contact)){setError(w.phone);return;}Alert.alert(w.sendPhone,w.phoneNote,[{text:w.cancel},{text:w.sendPhone,onPress:()=>run({op:"contact",id:row.id,contact})}]);}}/>
+          {!!row.own_contact&&<Btn title={w.removePhone} kind="gray" onPress={()=>{setPhone(prev=>({...prev,[row.id]:""}));run({op:"contact",id:row.id});}}/>}
+          </>}<Btn title={w.cancelDeal} kind="gray" onPress={()=>Alert.alert(w.cancelDeal,undefined,[{text:w.cancel},{text:w.confirm,onPress:()=>run({op:"cancel_deal",id:row.id})}])}/></>}</View>:row.mine?<View style={{gap:10}}>
           {s.server&&!row.replies?.length&&<Txt v="footnote">{w.waiting}</Txt>}
           {row.replies?.map(r=><Btn key={r.id} kind={r.chosen?"filled":"tinted"} title={inr(r.price)+" · "+(r.chosen?w.selected:w.select)}
             onPress={()=>run({op:"select",id:row.id,reply:r.id})}/>)}
@@ -135,6 +143,7 @@ export default function Circle(){
           </View>
         </View>:!row.example&&<>
           {row.reserved&&<Txt>{row.matched?w.selected:w.paused}</Txt>}
+          {row.matched&&<Btn title={w.agree+" · "+inr(row.offered!)} onPress={()=>Alert.alert(w.agree,w.agreementNote,[{text:w.cancel},{text:w.agree,onPress:()=>run({op:"confirm",id:row.id})}])}/>}
           {!!row.offered&&<Tap onPress={()=>run({op:"withdraw",id:row.id})}><Txt color={c.accent}>{w.offered} · {inr(row.offered)} · {w.withdraw}</Txt></Tap>}
           {!row.reserved&&(reply===row.id?<View style={{gap:10}}>
             {numberField(w.price,bid,setBid)}

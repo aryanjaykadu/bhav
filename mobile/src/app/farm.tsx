@@ -4,12 +4,12 @@ import {useState,useEffect} from "react";
 import {Image,ScrollView,Share,TextInput,View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import {LinearGradient} from "expo-linear-gradient";
-import {farmDefaults,farmView,surfaceGrade,farmMath} from "../../../static/js/farm";
+import {farmDefaults,farmView,surfaceGrade,farmMath,potatoScreen} from "../../../static/js/farm";
 import {scanPart} from "../partCamera";
 import {useApp,useFmt} from "../core";
 import {Btn,Txt} from "../kit";
 
-type Scan={dark:number;band:number;date:string};
+type Scan={dark:number;band:number;date:string;potato?:{label:string;score:number}|null};
 export default function Farm(){
   const {s,c,meta,api}=useApp(),f=useFmt(),hi=s.lang==="hi";
   const t=(a:string,b:string)=>hi?b:a;
@@ -38,7 +38,7 @@ export default function Farm(){
       const image=await scanPart(useCamera,{},true);
       if(image===undefined)return;
       const result=image?.pixels?surfaceGrade(image.pixels):null;
-      grade(result?{...result,date:new Date().toISOString().slice(0,10)}:null);photo(result?image!.preview:"");
+      grade(result?{...result,potato:crop==="Potato"?potatoScreen(image!.pixels):null,date:new Date().toISOString().slice(0,10)}:null);photo(result?image!.preview:"");
       say(result?"":t("Retake in even light.","समान रोशनी में फिर लें।"));
     }catch{say(failure);}finally{lock(false);}
   };

@@ -11,7 +11,7 @@ A farmer can list a crop for sale or describe a load they want to buy. Each list
 | Browse | Clearly labelled examples and your drafts | Shared board, newest listings first after your own activity |
 | Create | Save on this device | Explicitly publish for seven days |
 | Respond | Share your own draft as text | Send or change a private price reply for the listed quantity |
-| Manage | Remove a draft | Shortlist, withdraw or close |
+| Manage | Remove a draft | Shortlist, withdraw, accept, cancel, or close |
 
 The native app uses local mode while Server is blank. Drafts stay local when connecting. GitHub Pages needs an initial internet connection. Use the installed app or downloaded HTML for airplane mode. Browser storage settings may prevent local saving.
 
@@ -22,7 +22,7 @@ The native app uses local mode while Server is blank. Drafts stay local when con
 3. In the first window post 22 quintals of potatoes in Kannauj for ₹765/q. In the second, refresh the board and reply at ₹710/q.
 4. Refresh the first window and shortlist the reply. Refresh the second to see the status. Withdraw the reply to reopen the listing or close the post as its owner.
 
-Shortlisting is an expression of interest. Parties arrange any inspection, delivery and payment independently. The prototype has no identity verification, chat, contact exchange, fulfilment or payment processing. Do not rely on the board to verify a buyer or seller.
+Shortlisting is an expression of interest. The selected respondent can accept the exact posted quantity and selected price, creating a persistent agreement visible only to both participants. Either may cancel it. Both can optionally share or remove their phone number within seven days of agreement. Agreement records expire after 90 days. Numbers are visible only to the counterpart, who may copy them. Cancellation clears the stored numbers. Parties arrange inspection, delivery and payment independently. The board uses private device keys, and identity, payment and delivery verification require external services.
 
 ## What triggers warnings?
 

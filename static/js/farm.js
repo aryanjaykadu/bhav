@@ -1,3 +1,4 @@
+import produceModel from "./produce-model.js";
 import {downside,riskText} from "./risk.js";
 
 // Figures are per scenario, never binding offers. Prices are whole rupees / quintal.
@@ -51,6 +52,32 @@ export function surfaceGrade(data){
   return {dark,band:dark>=15?2:dark>=5?1:0};
 }
 
+// Compact MLP exported from the real conveyor potato dataset.
+export function potatoScreen(data){
+  if(data?.length!==16384)return null;
+  const means=[], deviations=[];
+  for(let ty=0;ty<8;ty++)for(let tx=0;tx<8;tx++)for(let channel=0;channel<3;channel++){
+    let sum=0,squares=0;
+    for(let y=ty*8;y<ty*8+8;y++)for(let x=tx*8;x<tx*8+8;x++){
+      const value=data[(y*64+x)*4+channel]/255;
+      sum+=value;squares+=value*value;
+    }
+    const mean=sum/64;
+    means.push(mean);deviations.push(Math.sqrt(Math.max(0,squares/64-mean*mean)));
+  }
+  let values=means.concat(deviations);
+  for(let layer=0;layer<produceModel.weights.length;layer++){
+    const weights=produceModel.weights[layer];
+    values=produceModel.biases[layer].map((bias,j)=>{
+      const total=values.reduce((value,x,i)=>value+x*weights[i][j],bias);
+      return layer===0?Math.max(total,0):total;
+    });
+  }
+  const best=Math.max(...values),index=values.indexOf(best);
+  const score=1/values.reduce((sum,x)=>sum+Math.exp(x-best),0);
+  return score>=.85?{label:produceModel.classes[index],score:Math.round(score*100)}:null;
+}
+
 export function farmView(d,hi,place,crop,history,date,scan){
   const t=(a,b)=>hi?b:a, rs=x=>"₹"+x.toLocaleString("en-IN"),q=t(" q"," क्विंटल");
   const tabs=[t("Today","आज"),t("Group","समूह"),t("Buyer","खरीद"),t("Twin","खेत"),t("Passport","पहचान")];
@@ -79,7 +106,10 @@ export function farmView(d,hi,place,crop,history,date,scan){
     t("Minimum for every member to break even ","हर सदस्य का घाटा रोकने का भाव ")+rs(floor)+"/q"];
   const passport=[t("Lot passport","खेप का विवरण"),place+" · A · "+n.a+q+" · "+rs(n.pa)+"/q",
     scan?(scan.date?scan.date+" · ":"")+[t("Few dark areas","कम गहरे धब्बे"),t("Mixed surface","मिश्रित सतह"),t("Inspect sample","नमूना जाँचें")][scan.band]+" · "+scan.dark+t("% dark pixels","% गहरे पिक्सेल"):t("No image assessment","फ़ोटो जाँच नहीं हुई"),
-    t("Self-reported. Lighting and shadows affect this visual screen. Grade and safety unverified.","स्वघोषित। रोशनी और छाया से परिणाम बदलता है। गुणवत्ता और सुरक्षा अप्रमाणित।")];
+    ...(scan&&crop==="Potato"?[scan.potato?t("Research model suggestion: ","शोध मॉडल का संकेत: ")+
+      ({"Damaged":t("visible damage pattern","नुकसान का संकेत"),"Good":t("apparently intact surface · inspect in person","सतह ठीक दिखती है · स्वयं जाँचें"),"Plant":t("plant-like object","पौधे जैसा"),"Stone":t("stone-like object","पत्थर जैसा")}[scan.potato.label])+
+      " · "+scan.potato.score+t("% model score","% मॉडल स्कोर"):t("Potato model uncertain. Retake or inspect in person.","आलू मॉडल अनिश्चित है। फिर फ़ोटो लें या खुद जाँचें।")]:[]),
+    t("Self-reported. The model was tested on conveyor photos. Phone accuracy, grade and safety are unverified.","स्वघोषित। मॉडल की जाँच कन्वेयर फ़ोटो पर हुई। फ़ोन की सटीकता, गुणवत्ता और सुरक्षा अप्रमाणित।")];
   const message=t("Can you confirm "+qty+" q of "+place+" at "+rs(counter)+"/q? Please confirm grade, pickup and payment terms.",
     place+" की "+qty+q+" के लिए "+rs(counter)+" प्रति क्विंटल मंज़ूर है? गुणवत्ता, उठान और भुगतान की शर्तें बताएँ।");
   return {...base,message:gap>0?undefined:message,passport:passport.join("\n"),cards:[
