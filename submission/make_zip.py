@@ -25,6 +25,8 @@ GUIDE = """BHAV  /  भाव
 What will I take home?
 
 1. Extract this folder and open Bhav-Offline.html in a browser. No sign-in or install.
+   In Farm Autopilot, choose Group and lower the bid to ₹810. Check the ₹815 counteroffer.
+   Return Home.
 2. Select Try ₹760. A ₹6,390 advantage becomes a ₹400 shortfall.
 3. Set the loss limit to ₹1,250. See why 10 whole quintals fit all nine past examples.
 4. In Farmer circle, start a new listing for 50 q of Kannauj potatoes at ₹800/q.

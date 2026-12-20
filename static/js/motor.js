@@ -23,6 +23,9 @@ export function motor(root,hi){
     <header><a href="#home">‹ ${l("Home","होम")}</a><span>BHAV / 02</span></header>
     <h1>${l("Motor check","मोटर जाँच")}</h1>
     <div class="types">${[l("Pump","पंप"),l("Tractor","ट्रैक्टर"),l("Other","अन्य")].map(x=>`<button>${x}</button>`).join("")}</div>
+    <label>${l("Machine profile","मशीन प्रोफ़ाइल")}
+      <select id="unitProfile">${[1,2,3].map(i=>`<option value="${i}">${l("Unit ","मशीन ")}${i}</option>`).join("")}</select>
+    </label>
     <div class="part-box">
       <label for="part">${l("01   Identify part","01   पुर्ज़ा पहचानें")}</label>
       <p>${l("Machine off. Centre one visible part. Leave guards in place.","मशीन बंद हो तो एक बाहरी पुर्ज़ा बीच में रखें। सुरक्षा कवर न हटाएँ।")}</p>
@@ -47,7 +50,7 @@ export function motor(root,hi){
     <button id="listen"></button>
     <div class="samples"><button id="normal">${l("Demo · steady","डेमो · सामान्य")}</button><button id="change">${l("Demo · changed","डेमो · बदलाव")}</button></div>
     <button id="forget">${l("Delete reference","सामान्य आवाज़ हटाएँ")}</button>
-    <p>${l("Only measurement summaries and confirmed edge patterns stay here. One machine per category. Clear references before changing machines. Scores measure change, not fault probability.","केवल माप और पुर्ज़े का पैटर्न इसी फ़ोन पर रहता है। हर श्रेणी में एक मशीन। मशीन बदलने से पहले नमूने हटाएँ। अंक खराबी की संभावना नहीं बताते।")}</p>
+    <p>${l("Only measurement summaries and confirmed edge patterns stay here. Choose the same unit for repeat readings. Scores measure change, not fault probability.","केवल माप और पुर्ज़े का पैटर्न इसी फ़ोन पर रहता है। हर मशीन की अलग प्रोफ़ाइल चुनें। अंक खराबी की संभावना नहीं बताते।")}</p>
   </div>`;
   const $=s=>root.querySelector(s), types=[...root.querySelectorAll(".types button")];
   const ui=$(".sound"), menu=$("#part"),canvas=$("canvas"), match=$("#match");
@@ -55,7 +58,8 @@ export function motor(root,hi){
   function lock(on,allowed=[]){
     ui.querySelectorAll("button,select").forEach(el=>el.disabled=on&&!allowed.includes(el));
   }
-  const viewKey=()=>"bhav.views.v1."+machine;
+  const unit=()=>$("#unitProfile").value==="1"?"":"."+$("#unitProfile").value;
+  const viewKey=()=>"bhav.views.v1."+machine+unit();
   function saveViews(){
     try{localStorage.setItem(viewKey(),JSON.stringify(views));}
     catch{match.textContent=l("Storage unavailable.","स्टोरेज उपलब्ध नहीं।");}
@@ -99,7 +103,7 @@ export function motor(root,hi){
   function ready(i){
     types.forEach((el,j)=>el.setAttribute("aria-pressed",String(i===j)));
     machine=i;
-    key="bhav.motor.v1."+i+(part==="general"?"":"."+part);
+    key="bhav.motor.v1."+i+unit()+(part==="general"?"":"."+part);
     menu.value=part;
     try{views=JSON.parse(localStorage.getItem(viewKey()))||{};}catch{views={};}
     $("#forget-view").hidden=!views[part];
@@ -117,6 +121,7 @@ export function motor(root,hi){
     paint(a,b,demo?l("SIMULATED SIGNAL","डेमो"):l("ON DEVICE","फ़ोन पर"),
       score+" / 100 · "+l("Sound change","आवाज़ में बदलाव"),lines.join("\n"));
   }
+  $("#unitProfile").onchange=()=>{part="general";clearPhoto();ready(machine);};
   types.forEach((el,i)=>el.onclick=()=>{part="general";clearPhoto();ready(i);});
   const demo=changed=>({...example(changed),motion:motionExample(changed)});
   $("#normal").onclick=()=>result(demo(false),demo(false),true);

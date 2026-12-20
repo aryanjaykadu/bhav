@@ -1,3 +1,4 @@
+import {farmScreen} from "./farm-ui.js";
 import {circle} from "./circle-ui.js";
 import {warning,circleText} from "./circle.js";
 import {badgeArt} from "./pastel.js";
@@ -65,7 +66,7 @@ addEventListener("scroll", () => {
 addEventListener("resize", () => { placeThumbs(); refract(); });
 
 let leaveMotor;
-const VIEWS = { circle:()=>circle($("#view"),META,S,api), motor: () => { leaveMotor=motor($("#view"), S.lang==="hi"); }, whatsapp: vWhatsapp, home: vHome, markets: vMarkets, prices: vPrices, slip: vSlip, atlas: vAtlas, settings: vSettings, about: vAbout, design: vDesign };
+const VIEWS = { farm:()=>farmScreen($("#view"),META,S,api), circle:()=>circle($("#view"),META,S,api), motor: () => { leaveMotor=motor($("#view"), S.lang==="hi"); }, whatsapp: vWhatsapp, home: vHome, markets: vMarkets, prices: vPrices, slip: vSlip, atlas: vAtlas, settings: vSettings, about: vAbout, design: vDesign };
 let H = {};   // per-view control handlers: H[id](value)
 document.fonts?.ready.then(()=>placeThumbs());
 let glassDrag;
@@ -168,6 +169,9 @@ function vHome() {
         <button type="button" class="icon-btn" id="mic" aria-label="mic">${icon("mic", 22)}</button>
         <button class="icon-btn filled" aria-label="ask">${icon("send", 20, 2.2)}</button></form>
       <div id="best" style="--i:1">${S.crop && S.district ? `<div class="skeleton" style="height:210px;border-radius:22px"></div>` : setupCard()}</div>
+      <a href="#farm" class="pilot-hero"><small>BHAV　/　3.0</small>
+        <h2>${S.lang==="hi"?"खेत साथी":"Farm Autopilot"} ↗</h2>
+        ${S.lang==="hi"?"समूह बिक्री · खरीद · खेत मॉडल · खेप":"Group sales · Procurement · Farm twin · Passport"}</a>
       <div class="tool-grid">
         <a href="#circle" class="circle-link">${badgeArt(true)}<strong>${words.title}</strong><small>${words.intro}</small></a>
         <a class="motor-link" href="#motor">${badgeArt(false)}<strong>${S.lang==="hi"?"मोटर जाँच":"Motor check"}</strong><small>${S.lang==="hi"?"फ़ोटो, आवाज़ और कंपन":"Photo, sound & vibration"}</small></a>

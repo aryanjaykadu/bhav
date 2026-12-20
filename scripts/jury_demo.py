@@ -9,7 +9,7 @@ def read(name):
 pack = json.loads(read("mobile/src/pack.json"))
 assert pack["meta"]["data_end"] == "2026-12-20", "Recheck the pitch numbers before using a new snapshot."
 history = [dict(date=d,price=p) for d,p in pack["history"]["Kannuj_Potato"]]
-modules = [read("static/js/"+name+".js") for name in ["field","circle","pastel","circle-ui","landscape","replay-data","replay","replay-ui","risk-model","risk","part-model","parts","condition","motor"]]
+modules = [read("static/js/"+name+".js") for name in ["field","farm","farm-ui","circle","pastel","circle-ui","landscape","replay-data","replay","replay-ui","risk-model","risk","part-model","parts","condition","motor"]]
 js = "\n".join(line for m in modules for line in m.splitlines() if not line.startswith("import "))
 js = js.replace("export const ","const ").replace("export default ","const model = ").replace("export function ","function ")
 css = read("static/css/app.css").split("/* Field tools */")[1]
@@ -50,7 +50,7 @@ footer{font-size:14px;color:#476055;flex-wrap:wrap}
 @media(max-width:760px){.grid{grid-template-columns:1fr}body{font-size:16px}.amount{font-size:47px}h1{margin-top:30px}}
 </style></head><body><main>
 <section id="farm">
-<header><span id="brand">BHAV_MARK Bhav</span><a href="#circle">Farmer circle ↗</a><a href="#motor">Motor check　↗</a></header>
+<header><span id="brand">BHAV_MARK Bhav</span><a href="#farm">Farm Autopilot ↗</a><a href="#circle">Farmer circle ↗</a><a href="#motor">Motor check　↗</a></header>
 <div class="postcard" style="margin-top:24px"><div class="farm-art" id="art"></div><h1 style="margin-top:0">Is the trip to Jalalabad worth it?</h1>
 <p>50 quintals of potatoes in Kannauj. The estimated trip is 118.5 km.</p></div>
 <div class="grid">
@@ -97,7 +97,9 @@ function show(){
  stopCheck?.();
  const active=location.hash==="#motor";
  const board=location.hash==="#circle";
- get("farm").hidden=active||board;get("tool").hidden=!active&&!board;
+ const pilot=location.hash==="#farm";
+ get("farm").hidden=active||board||pilot;get("tool").hidden=!active&&!board&&!pilot;
+ if(pilot)farmScreen(get("tool"),localPack.meta,{lang:"en",district:"Kannuj",crop:"Potato"},pulse);
  if(board)circle(get("tool"),{...localPack.meta,circle:false},{lang:"en",district:"Kannuj",crop:"Potato",qty:50},pulse);
  if(active)stopCheck=motor(get("tool"),false);
  window.scrollTo(0,0);

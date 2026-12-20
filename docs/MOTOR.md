@@ -6,7 +6,7 @@ Motor check is an offline prototype in English and Hindi. It can compare a pump,
 
 ## First use
 
-1. Open Motor check and choose a machine. Each category supports one machine. Clear its saved views and references for each part before changing machines.
+1. Open Motor check and choose a machine. Select Unit 1, 2 or 3 within a category. Each has separate part patterns and sound and motion references. Existing readings remain under Unit 1. Use the same unit on future visits. Clear saved views and per-part references before reassigning a unit.
 2. With the machine off, photograph one visible external part from a safe distance. Keep guards in place. Centre a fan grille, finned case, bolted flange or belt drive. Check the suggestion or choose the part yourself. If unsure, use Whole machine. Never approach or operate equipment to obtain a reading.
 3. Confirming a label teaches the phone an edge pattern. Try a second view if the angle changes. Forget view clears the selected part's patterns. The app keeps up to three per part. Photos in your device library remain under your control.
 4. Only during an independently known normal run, use **Save normal run**. Leave the phone flat on a dry solid surface at a safe distance, never on equipment. Allow microphone and motion access. Keep people away from the microphone. Record the position, speed and load for next time.

@@ -478,3 +478,28 @@ code.url{font:500 13px ui-monospace,Menlo,monospace;background:var(--fill);paddi
 }
 .seg[data-seg=glass]{touch-action:pan-y;user-select:none}
 .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.pilot{max-width:720px;margin:auto;line-height:1.45;color:var(--label,#183c36);padding-bottom:100px}
+.pilot-head,.pilot-nav,.pilot-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.pilot-head{justify-content:space-between;font-weight:600}
+.pilot-hero,.pilot article{display:block;position:relative;overflow:hidden;border-radius:26px;padding:21px;margin:14px 0;background:linear-gradient(130deg,#d4f4e7,#e2ecff);color:#163f39;line-height:1.45}
+.pilot-hero{background:radial-gradient(circle at 92% 12%,#fff4c9 0 6%,transparent 6.4%),radial-gradient(ellipse at 94% 108%,#addccb 0 22%,transparent 22.6%),linear-gradient(125deg,#dbf7ea,#ddeaff)}
+.pilot-hero small{font-weight:750;letter-spacing:.14em}
+.pilot h1,.pilot-hero h2,.pilot h2{margin:5px 0;letter-spacing:-.03em;font-size:clamp(21px,4vw,28px);line-height:1.25}
+.pilot p{margin:7px 0 0;overflow-wrap:anywhere}
+.pilot article{font-variant-numeric:tabular-nums;margin:10px 0}
+.pilot article:nth-child(even){background:linear-gradient(125deg,#fff0db,#ffe4d8);color:#553622}
+.pilot article:nth-child(3){background:linear-gradient(125deg,#f1eaff,#e3e5ff);color:#393467}
+.pilot button{min-height:44px;padding:10px 14px;border:0;border-radius:22px;background:var(--accent-tint,#e2f2eb);color:var(--accent,#20594c);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.pilot button[aria-pressed=true],#savePilot{background:#175749;color:white}
+.pilot-nav button{flex:auto;padding-inline:9px}
+#pilotInputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+#pilotInputs label{display:grid;align-content:end;gap:6px;font-size:14px;font-weight:600}
+#pilotInputs input{width:100%;min-width:0;padding:14px;border:1px solid #819d954d;border-radius:16px;color:inherit;background:var(--surface,#f7fbfa);font:inherit;font-size:18px}
+#sampleBox img:not([hidden]){display:block;border-radius:18px;margin:10px 0}
+#sampleBox button{margin-top:8px}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-motion=reduce]) .pilot-hero{transition:transform .2s}
+ :root:not([data-motion=reduce]) .pilot-hero:active{transform:scale(.985)}
+ :root:not([data-motion=reduce]) .pilot-nav button{transition:background .2s,color .2s}
+}
