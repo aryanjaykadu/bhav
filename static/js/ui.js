@@ -48,6 +48,7 @@ export function seg(id, options, value, cls = "") {
 export function placeThumbs(root = document) {
   root.querySelectorAll(".seg").forEach(s => {
     const on = s.querySelector("button.on"), th = s.querySelector(".thumb");
+    s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===on)));
     if (on && th) { th.style.left = on.offsetLeft + "px"; th.style.width = on.offsetWidth + "px"; }
   });
 }

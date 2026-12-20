@@ -31,7 +31,7 @@ export function validLot(qty,price){
 export function localBoard(drafts,action){
   const examples=[
     ["sell","Potato","Kannuj",30,790],["buy","Wheat","Hardoi",50,2600],
-    ["buy","Potato","Kannuj",25,820],["sell","Onion","Agra",12,1850]
+    ["buy","Potato","Kannuj",25,820],["buy","Potato","Kannuj",15,805],["sell","Onion","Agra",12,1850]
   ].map(([side,crop,district,qty,price],i)=>({side,crop,district,qty,price,id:-1-i,mine:false,example:true}));
   let next=drafts;
   if(action.op==="post"){
@@ -92,4 +92,41 @@ export function priceCheck(history,asOf,price,hi){
   const text=hi?"ज़िले का मध्य भाव ₹"+mid+"/क्विंटल · ":"District median ₹"+mid+"/q · ";
   const note=hi?"भाव अलग है। इकाई और गुणवत्ता जाँचें।":"Unusual price. Check units and grade.";
   return {flag,mid,text:text+rows.at(-1).date+(flag?" · "+note:"")};
+}
+
+// Divisible lots, fixed unit prices. Best marginal price first maximises
+// gross proceeds (or minimises spend) for the volume within the limit.
+export function planLots(items,draft){
+  const {side,crop,district,qty,price}=draft;
+  if(!validLot(qty,price)||!["buy","sell"].includes(side))return null;
+  const sell=side==="sell",direction=sell?1:-1;
+  const rows=items.filter(r=>!r.mine&&!r.reserved&&!r.matched&&r.crop===crop&&
+    r.district===district&&r.side===(sell?"buy":"sell")&&validLot(r.qty,r.price))
+    .sort((a,b)=>direction*(b.price-a.price)||b.qty-a.qty);
+  let left=+qty,total=0,gap=0;
+  const legs=[];
+  for(const r of rows){
+    if(!left)break;
+    const delta=direction*(price-r.price);
+    if(delta>0){gap=delta;break;}
+    const take=Math.min(left,+r.qty);
+    legs.push({id:r.id,take,price:+r.price});
+    total+=take*r.price;
+    left-=take;
+  }
+  return {legs,total,left,filled:+qty-left,gap};
+}
+
+export function planCopy(p,hi,online,sell){
+  const t=(a,b)=>hi?b:a;
+  const unit=t("q","क्विंटल"),money=n=>"₹"+n.toLocaleString("en-IN");
+  const title=(online?t("Local matches","स्थानीय मिलान"):t("Example plan","उदाहरण योजना"))+
+    " · "+p.filled+"/"+(p.left+p.filled)+" "+unit;
+  const lines=p.legs.map(r=>(online?"#"+r.id+" · ":"")+r.take+" "+unit+" × "+money(r.price)+" = "+money(r.take*r.price));
+  if(p.left)lines.push(p.left+" "+unit+t(" unmatched"," का मिलान बाकी"));
+  if(p.gap)lines.push(t("Next offer is ","अगला भाव ")+money(p.gap)+"/"+unit+
+    (sell?t(" below your minimum"," आपके न्यूनतम से कम है"):t(" above your limit"," आपकी सीमा से ऊपर है")));
+  return {title,lines,total:money(p.total)+t(sell?" gross sales":" purchase cost",sell?" कुल बिक्री":" खरीद लागत"),
+    note:t("Same crop and district. Assumes split loads, before fees and transport. No booking.",
+      "एक ही फ़सल और ज़िला। खेप बाँटने का अनुमान, भाड़ा और शुल्क अलग। बुकिंग नहीं हुई।")};
 }

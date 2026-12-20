@@ -1,6 +1,6 @@
 # Bhav evaluation guide
 
-[Open in English](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home) · [हिंदी में खोलें](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=hi&q=50#home) · [Offline demo](https://github.com/aryanjaykadu/bhav/releases/download/circle-20261220/Bhav-Offline.html) · [Source](../README.md)
+[Open in English](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home) · [हिंदी में खोलें](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=hi&q=50#home) · [Offline demo](https://github.com/aryanjaykadu/bhav/releases/download/evaluation-v2/Bhav-Offline.html) · [Source](../README.md)
 
 **The question**
 

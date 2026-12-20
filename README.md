@@ -4,7 +4,7 @@
   <a href="https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home"><img alt="Launch demo in English" width="176" src="docs/img/launch.svg"></a>
   <a href="https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=hi&q=50#home"><img alt="हिंदी में देखें" width="148" src="docs/img/hindi.svg"></a>
   <a href="submission/README.md"><img alt="90-second walkthrough" width="192" src="docs/img/guide.svg"></a>
-  <a href="https://github.com/aryanjaykadu/bhav/releases/download/evaluation-v1/Bhav-Evaluation.zip"><img alt="Download evaluation ZIP" width="166" src="docs/img/kit.svg"></a>
+  <a href="https://github.com/aryanjaykadu/bhav/releases/download/evaluation-v2/Bhav-Evaluation.zip"><img alt="Download evaluation ZIP" width="166" src="docs/img/kit.svg"></a>
 </p>
 
 **Bhav helps farmers in Uttar Pradesh decide where to sell and what price to accept.** It compares take-home pay after transport, labour and market fees. The Hindi and English field app works offline using saved reports.
@@ -36,6 +36,7 @@ The farmer can now call back with a figure she can explain. **“₹769 से �
 | Question | Try it | What Bhav shows |
 |---|---|---|
 | **What if I wait?** | [Hold back half the load](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home) and change the loss limit from ₹1,000 to ₹1,250. | The quantity that would have fit the limit across nine similar weeks rises from **8 to 10 quintals**. |
+| **Can I split a sale?** | [Open Farmer circle](https://aryanjaykadu.github.io/bhav-live/?lang=en&d=Kannuj&c=Potato#circle) → New listing → Selling → 50 q at ₹800/q. | Two example buyers cover 40 q for **₹32,575** before costs. Raise the minimum to ₹810 to see why the second buyer drops out. |
 | **Does this price look right?** | [Draft a listing](https://aryanjaykadu.github.io/bhav-live/?lang=en&d=Kannuj&c=Potato#circle) for Kannauj potatoes at ₹9,900/q. | A comparison with recent district prices prompts a unit and grade check. [Private offers](docs/CIRCLE.md) require a shared server. |
 | **Has my pump changed?** | [Open Motor check](https://aryanjaykadu.github.io/bhav-live/?lang=en#motor) and choose **Demo · changed**. | A simulated change in sound and vibration shows what to raise with a mechanic. [Part recognition is experimental](docs/MOTOR.md). |
 
@@ -52,7 +53,7 @@ These tests cover one historical period. They do not establish farmer income gai
 
 ## Run Bhav
 
-**No installation needed** · [Download the offline HTML](https://github.com/aryanjaykadu/bhav/releases/download/circle-20261220/Bhav-Offline.html) and open it in a browser. The [Android and iOS previews](https://github.com/aryanjaykadu/bhav/releases/tag/circle-20261220) include a development-signed APK and an Apple Silicon iOS Simulator build.
+**No installation needed** · [Download the offline HTML](https://github.com/aryanjaykadu/bhav/releases/download/evaluation-v2/Bhav-Offline.html) and open it in a browser. The [Android and iOS previews](https://github.com/aryanjaykadu/bhav/releases/tag/evaluation-v2) include a development-signed APK and an Apple Silicon iOS Simulator build.
 
 **Local server** · From the repository root, run the following commands and open [localhost](http://127.0.0.1:8000).
 

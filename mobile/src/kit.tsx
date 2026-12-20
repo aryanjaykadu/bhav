@@ -105,15 +105,16 @@ export function Row({ tile, lead, title, sub, value, valueSub, valueBold, right,
   right?: ReactNode; onPress?: () => void; chevron?: boolean;
 }) {
   const { c } = useApp();
+  const stacked = isValidElement(right) && right.type === Seg;
   const showChev = chevron ?? !!onPress;
   const body = (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 14, minHeight: 48, paddingVertical: 10, paddingHorizontal: 16 }}>
+    <View style={{ flexDirection: "row", alignItems: "center", flexWrap: stacked ? "wrap" : "nowrap", gap: 14, minHeight: 48, paddingVertical: 10, paddingHorizontal: 16 }}>
       {tile}{lead}
       <View style={{ flex: 1, minWidth: 0 }}>
         {titleNode ?? <Txt lines={2}>{title}</Txt>}
         {sub ? <Txt v="subhead" color={c.label2} lines={2}>{sub}</Txt> : null}
       </View>
-      {right ?? (value != null ? (
+      {stacked ? <View style={{width:"100%"}}>{right}</View> : right ?? (value != null ? (
         <View style={{ alignItems: "flex-end" }}>
           <Txt color={valueBold ? c.label : c.label2} weight={valueBold ? 600 : 400}>{value}</Txt>
           {valueSub ? <Txt v="footnote" color={c.label2}>{valueSub}</Txt> : null}
@@ -126,19 +127,34 @@ export function Row({ tile, lead, title, sub, value, valueSub, valueBold, right,
 
 /* ---------------- controls ---------------- */
 export function Seg<T extends string>({ options, value, onChange, full }: { options: [T, string][]; value: T; onChange: (v: T) => void; full?: boolean }) {
-  const { c, dark } = useApp();
+  const { c, dark, s } = useApp();
+  const start=React.useRef({x:0,y:0});
   const [lay, setLay] = useState<Record<string, { x: number; w: number }>>({});
   const x = useSharedValue(0), w = useSharedValue(0);
-  useEffect(() => { const l = lay[value]; if (l) { x.value = withTiming(l.x, { duration: 240 }); w.value = withTiming(l.w, { duration: 240 }); } }, [value, lay, w, x]);
+  useEffect(() => { const l = lay[value]; if (l) { x.value = withTiming(l.x, { duration: s.motion?0:240 }); w.value = withTiming(l.w, { duration: s.motion?0:240 }); } }, [value, lay, w, x, s.motion]);
   const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }], width: w.value }));
   return (
-    <View style={{ flexDirection: "row", backgroundColor: c.fill, borderRadius: 9, padding: 2, alignSelf: full ? "stretch" : "flex-start" }}>
+    <View
+      onTouchStart={e=>{start.current={x:e.nativeEvent.pageX,y:e.nativeEvent.pageY};}}
+      onMoveShouldSetResponderCapture={e=>{
+        const dx=Math.abs(e.nativeEvent.pageX-start.current.x);
+        return dx>10 && dx>1.5*Math.abs(e.nativeEvent.pageY-start.current.y);
+      }}
+      onResponderRelease={e=>{
+        const dx=e.nativeEvent.pageX-start.current.x;
+        if(Math.abs(dx)<10)return;
+        const i=options.findIndex(([k])=>k===value);
+        const steps=Math.max(1,Math.round(Math.abs(dx)/(lay[value]?.w||70)));
+        const next=options[Math.max(0,Math.min(options.length-1,i+Math.sign(dx)*steps))][0];
+        if(next!==value){Haptics.selectionAsync();onChange(next);}
+      }}
+      style={{ flexDirection: "row", backgroundColor: c.fill, borderRadius: 9, padding: 2, alignSelf: full ? "stretch" : "flex-start" }}>
       <Animated.View style={[{ position: "absolute", top: 2, bottom: 2, left: 0, borderRadius: 7, backgroundColor: dark ? "#636366" : "#fff",
         shadowColor: "#000", shadowOpacity: 0.12, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 2 }, thumb]} />
       {options.map(([k, label]) => (
-        <Pressable key={k} style={{ flex: full ? 1 : undefined }} onLayout={e => { const { x: lx, width } = e.nativeEvent.layout; setLay(p => ({ ...p, [k]: { x: lx, w: width } })); }}
+        <Pressable accessibilityRole="button" accessibilityState={{selected:k===value}} key={k} style={{ flex: full ? 1 : undefined }} onLayout={e => { const { x: lx, width } = e.nativeEvent.layout; setLay(p => ({ ...p, [k]: { x: lx, w: width } })); }}
           onPress={() => { Haptics.selectionAsync(); onChange(k); }}>
-          <Txt v="footnote" weight={k === value ? 600 : 500} style={{ paddingHorizontal: 13, paddingVertical: 6, textAlign: "center" }}>{label}</Txt>
+          <Txt v="footnote" weight={k === value ? 600 : 500} style={{ paddingHorizontal: 9, paddingVertical: 10, textAlign: "center" }}>{label}</Txt>
         </Pressable>
       ))}
     </View>

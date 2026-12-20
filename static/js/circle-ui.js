@@ -1,4 +1,5 @@
-import {circleText,localBoard,visibleLots,listingText,validLot,priceCheck} from "./circle.js";
+import {downside,riskText} from "./risk.js";
+import {planLots,planCopy,circleText,localBoard,visibleLots,listingText,validLot,priceCheck} from "./circle.js";
 import {badgeArt} from "./pastel.js";
 import {esc,inr} from "./ui.js";
 
@@ -20,6 +21,7 @@ export function circle(root,meta,s,api){
       <label>${w.crop}<select name="crop">${crops}</select></label>
       <label>${w.qty}<input required name="qty" type="number" min="1" max="10000" value="${esc(s.qty||50)}"></label>
       <label>${w.price}<input required name="price" type="number" min="1" max="99999"></label>
+      <section id="tradePlan" hidden aria-live="polite"></section>
       <div id="priceCheck" role="status" hidden></div>
       <button>${online?w.publish:w.draft}</button>
     </form>
@@ -35,6 +37,7 @@ export function circle(root,meta,s,api){
   const label=(arr,k,v)=>{const a=arr.find(x=>x[k]===v);return (hi?a?.hi:a?.name)||v;};
   const crop=r=>label(meta.crops,"name",r.crop),district=r=>label(meta.districts,"key",r.district);
   function render(){
+    updatePlan();
     host.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===filter)));
     const rows=visibleLots(items,filter,$("#area").value,$("#product").value);
     list.innerHTML=rows.map(r=>{
@@ -54,7 +57,20 @@ export function circle(root,meta,s,api){
     }).join("")||`<p>${w.empty}</p>`;
   }
   let history,request=0;
+  function updatePlan(){
+    const box=$("#tradePlan"),draft=Object.fromEntries(new FormData(form));
+    const p=planLots(items,draft);
+    box.hidden=!p;
+    if(!p)return;
+    const copy=planCopy(p,hi,online,draft.side==="sell");
+    const risk=downside(draft.crop,history,meta.data_end);
+    box.innerHTML=`<b>${esc(copy.title)}</b><progress value="${p.filled}" max="${p.left+p.filled}"></progress>
+      <strong>${esc(copy.total)}</strong>${copy.lines.map(line=>"<span>"+esc(line)+"</span>").join("")}
+      <small>${esc(copy.note)}</small>${risk?"<small>"+esc(riskText(risk,hi))+"</small>":""}`;
+  }
+  form.elements.side.onchange=form.elements.qty.oninput=updatePlan;
   function checkPrice(){
+    updatePlan();
     const result=priceCheck(history,meta.data_end,form.elements.price.value,hi);
     const hint=$("#priceCheck");
     hint.hidden=!result;

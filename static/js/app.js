@@ -67,6 +67,34 @@ addEventListener("resize", () => { placeThumbs(); refract(); });
 let leaveMotor;
 const VIEWS = { circle:()=>circle($("#view"),META,S,api), motor: () => { leaveMotor=motor($("#view"), S.lang==="hi"); }, whatsapp: vWhatsapp, home: vHome, markets: vMarkets, prices: vPrices, slip: vSlip, atlas: vAtlas, settings: vSettings, about: vAbout, design: vDesign };
 let H = {};   // per-view control handlers: H[id](value)
+document.fonts?.ready.then(()=>placeThumbs());
+let glassDrag;
+document.addEventListener("pointerdown",e=>{
+  const seg=e.target.closest('[data-seg="glass"]');
+  if(seg&&e.isPrimary&&e.button===0)glassDrag={seg,id:e.pointerId,x:e.clientX};
+});
+document.addEventListener("pointercancel",()=>{glassDrag=null;});
+document.addEventListener("pointermove",e=>{
+  if(glassDrag?.id!==e.pointerId||Math.abs(e.clientX-glassDrag.x)<8)return;
+  const seg=glassDrag.seg;
+  if(!seg.isConnected)return;
+  seg.setPointerCapture(e.pointerId);
+  const buttons=[...seg.querySelectorAll("button")];
+  const target=buttons.find(b=>e.clientX<b.getBoundingClientRect().right)||buttons.at(-1);
+  if(!target.classList.contains("on"))target.click();
+});
+document.addEventListener("pointerup",()=>{glassDrag=null;});
+document.addEventListener("keydown",e=>{
+  const button=e.target.closest(".seg button");
+  if(!button||!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+  e.preventDefault();
+  const group=button.parentElement.dataset.seg;
+  const opts=[...button.parentElement.querySelectorAll("button")];
+  const i=e.key==="Home"?0:e.key==="End"?opts.length-1:
+    Math.max(0,Math.min(opts.length-1,opts.indexOf(button)+(e.key==="ArrowLeft"?-1:1)));
+  opts[i].click();
+  document.querySelector(`[data-seg="${group}"] button.on`)?.focus({preventScroll:true});
+});
 function route() {
   leaveMotor?.(); leaveMotor=null;
   const v = (location.hash || "#home").slice(1);
@@ -532,12 +560,13 @@ function vSettings() {
       row({ tile: tile("swatch", "pink"), title: t("settings.design"), href: "#design" }),
       row({ tile: tile("shield", "green"), title: t("settings.version"), value: "2.0" })])}`);
   $("#nm").addEventListener("change", e => { save({ name: e.target.value.trim().slice(0, 24) }); });
+  requestAnimationFrame(()=>placeThumbs());
   const step = (k, d, min, max, inc) => { save({ [k]: Math.min(max, Math.max(min, +(S[k] + d * inc).toFixed(1))) }); vSettings(); };
   Object.assign(H, {
     dist: () => pickDistrict(vSettings), crop: () => pickCrop(vSettings),
     qty: d => step("qty", d, 1, 5000, S.qty >= 50 ? 10 : 5), com: d => step("commission", d, 0, 10, .5), fee: d => step("fee", d, 0, 5, .5), lab: d => step("labour", d, 0, 100, 1),
     unit: v => { save({ unit: v }); vSettings(); },
-    lang: v => { save({ lang: v }); renderShell(); route(); },
+    lang: v => { const y=scrollY; save({ lang: v }); renderShell(); route(); scrollTo(0,y); },
     theme: v => save({ theme: v }), glass: v => { save({ glass: v }); refract(); }, text: v => save({ text: v }),
     speak: v => save({ speak: v }), motion: v => save({ motion: v }),
     alang: () => {
@@ -585,6 +614,12 @@ function vDesign() {
   const qp = new URLSearchParams(location.search);
   if ([...qp.keys()].length) save(Object.fromEntries([["district", qp.get("d")], ["crop", qp.get("c")], ["name", qp.get("n")], ["lang", qp.get("lang")],
     ["qty", qp.get("q") ? +qp.get("q") : null], ["theme", qp.get("theme")], ["motion", qp.has("still") ? true : null]].filter(([, v]) => v != null && v !== "")));
+  // Apply demo preferences once, so refresh respects subsequent changes.
+  const seeds=["d","c","n","lang","q","theme","still"];
+  if(seeds.some(k=>qp.has(k))){
+    seeds.forEach(key=>qp.delete(key));
+    history.replaceState(history.state,"",location.pathname+(qp.toString()?"?"+qp:"")+location.hash);
+  }
   renderShell();
   try { META = await api("/api/meta"); }
   catch { if(location.hash==="#motor") route(); else $("#view").innerHTML = offline(); return; }

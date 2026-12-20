@@ -6,7 +6,8 @@ import Animated,{FadeInDown} from "react-native-reanimated";
 import {SafeAreaView} from "react-native-safe-area-context";
 import {SvgXml} from "react-native-svg";
 import {badgeArt} from "../../../static/js/pastel";
-import {circleText,localBoard,listingText,validLot,visibleLots,priceCheck} from "../../../static/js/circle";
+import {downside,riskText} from "../../../static/js/risk";
+import {planLots,planCopy,circleText,localBoard,listingText,validLot,visibleLots,priceCheck} from "../../../static/js/circle";
 import {inr,useApp,useFmt} from "../core";
 import {Btn,Chips,Loading,Tap,Txt} from "../kit";
 import {CropSheet,DistrictSheet} from "../sheets";
@@ -37,6 +38,9 @@ export default function Circle(){
     return ()=>{active=false;};
   },[api,compose,context,district,crop]);
   const check=recent?.key===context?priceCheck(recent.history,meta?.data_end,price,s.lang==="hi"):null;
+  const plan=compose?planLots(items,{crop,district,qty,price,side}):null;
+  const copy=plan&&planCopy(plan,s.lang==="hi",!!s.server,side==="sell");
+  const risk=plan&&recent?.key===context?downside(crop,recent.history,meta?.data_end):null;
   const lock=useRef(false);
   const run=useCallback(async(action:Command)=>{
     if(lock.current)return;
@@ -88,6 +92,16 @@ export default function Circle(){
         <Btn kind="tinted" title={f.crop(crop)+"  ⌄"} onPress={()=>picker("crop")}/>
         <Btn kind="tinted" title={f.district(district)+"  ⌄"} onPress={()=>picker("district")}/>
         <View style={{flexDirection:"row",gap:12}}>{numberField(w.qty,qty,setQty)}{numberField(w.price,price,setPrice)}</View>
+        {copy&&plan&&<View accessibilityLiveRegion="polite" style={{padding:16,gap:8,borderRadius:20,backgroundColor:"#DCF4EE"}}>
+          <Txt weight={600} color="#163E38">{copy.title}</Txt>
+          <View style={{height:6,borderRadius:3,backgroundColor:"#BCDAD1"}}>
+            <View style={{height:6,borderRadius:3,backgroundColor:"#177764",width:`${100*plan.filled/Number(qty)}%`}}/>
+          </View>
+          <Txt v="title2" weight={700} color="#163E38">{copy.total}</Txt>
+          {copy.lines.map((line:string,i:number)=><Txt key={i} v="subhead" color="#163E38">{line}</Txt>)}
+          <Txt v="footnote" color="#345758">{copy.note}</Txt>
+          {risk&&<Txt v="footnote" color="#345758">{riskText(risk,s.lang==="hi")}</Txt>}
+        </View>}
         {check&&<View accessibilityLiveRegion="polite" style={{padding:12,borderRadius:14,backgroundColor:check.flag?"#FFE4C8":"#DCF2E5"}}>
           <Txt v="footnote" weight={600} color={check.flag?"#774424":"#214D43"}>{check.text}</Txt>
         </View>}

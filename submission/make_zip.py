@@ -27,7 +27,9 @@ What will I take home?
 1. Extract this folder and open Bhav-Offline.html in a browser. No sign-in or install.
 2. Select Try ₹760. A ₹6,390 advantage becomes a ₹400 shortfall.
 3. Set the loss limit to ₹1,250. See why 10 whole quintals fit all nine past examples.
-4. Open Farmer circle and enter ₹9,900/q for potatoes in Kannauj. Check the unit warning.
+4. In Farmer circle, start a new listing for 50 q of Kannauj potatoes at ₹800/q.
+   Two example buyers cover 40 q for ₹32,575 before costs. Raise the price to ₹810.
+5. Enter ₹9,900/q to see the unit warning.
 
 The offline demo uses a 20 December 2026 snapshot. Examples are estimates.
 Marketplace drafts stay on this device. For two-person testing see source/docs/CIRCLE.md.

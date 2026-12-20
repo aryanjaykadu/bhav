@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {validLot,localBoard,visibleLots,warning,priceCheck} from "../static/js/circle.js";
+import {planLots,planCopy,validLot,localBoard,visibleLots,warning,priceCheck} from "../static/js/circle.js";
 
 test("drafts are private and examples are excluded from My activity",()=>{
   const a=localBoard([],{op:"post",side:"buy",price:680,qty:20,crop:"Potato",district:"Kannuj"});
@@ -30,4 +30,24 @@ test("listing price check resists one outlier and abstains on old or missing dat
   assert.equal(priceCheck(gap,"2026-12-16",9999,false).mid,undefined);
   const resumed=[...rows.slice(0,2),...rows.slice(-8)];
   assert.equal(priceCheck(resumed,"2026-12-16",9999,false).flag,true);
+});
+
+test("split sales prioritise higher bids, respect the floor and show the next gap",()=>{
+  const draft={side:"sell",district:"Kannuj",crop:"Potato",qty:50,price:800};
+  const {items}=localBoard([],{op:"list"});
+  const p=planLots(items,draft);
+  assert.deepEqual([p.filled,p.left,p.total,p.gap],[40,10,32575,0]);
+  assert.equal(planLots(items,{...draft,price:810}).gap,5);
+  assert.equal(planLots(items,{...draft,qty:26}).total,21305);
+  assert.equal(planLots(items,{...draft,qty:""}),null);
+  assert.match(planCopy(p,true,false,true).title,/उदाहरण/);
+});
+
+test("buyers skip their own, reserved and unrelated lots and take cheap supply first",()=>{
+  const ask={side:"sell",district:"Kannuj",crop:"Potato",qty:10,price:500};
+  const items=[{...ask,price:700},...[{mine:true},{reserved:true},{matched:true},{crop:"Onion"},
+    {district:"Agra"},{side:"buy"},{price:800},{}].map(x=>({...ask,...x}))];
+  const p=planLots(items,{...ask,side:"buy",qty:25,price:730});
+  assert.deepEqual([p.filled,p.total,p.gap],[20,12000,70]);
+  assert.equal(p.legs[0].price,500);
 });

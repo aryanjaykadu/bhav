@@ -58,7 +58,7 @@ function Root({ go }: { go: (p: Page) => void }) {
       </Section>
       <Section title={t("settings.appearance")} foot={t("settings.glass_note")}>
         <Row tile={<Tile icon="moon" color="indigo" />} title={t("settings.theme")} right={<Seg options={[["system", t("theme.system")], ["light", t("theme.light")], ["dark", t("theme.dark")]]} value={s.theme} onChange={v => set({ theme: v })} />} />
-        <Row tile={<Tile icon="glass" color="teal" />} title={t("settings.glass")} right={<Seg options={[["full", t("glass.full")], ["reduced", t("glass.reduced")], ["off", t("glass.off")]]} value={s.glass} onChange={v => set({ glass: v })} />} />
+        <Row tile={<Tile icon="glass" color="teal" />} title={t("settings.glass")} right={<Seg full options={[["full", t("glass.full")], ["reduced", t("glass.reduced")], ["off", t("glass.off")]]} value={s.glass} onChange={v => set({ glass: v })} />} />
         <Row tile={<Tile icon="textSize" color="blue" />} title={t("settings.text_size")} right={<Seg options={[["standard", t("text.standard")], ["large", t("text.large")]]} value={s.text} onChange={v => set({ text: v })} />} />
         <Row tile={<Tile icon="motion" color="pink" />} title={t("settings.motion")} right={<Toggle value={s.motion} onChange={v => set({ motion: v })} />} />
       </Section>
