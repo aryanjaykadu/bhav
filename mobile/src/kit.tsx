@@ -192,9 +192,9 @@ export function Chips({ items, value, onChange, colors }: { items: [string, stri
         const on = k === value, col = colors?.[k];
         return (
           <Tap key={k} onPress={() => onChange(k)} style={{ flexDirection: "row", alignItems: "center", gap: 7, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999,
-            backgroundColor: on ? (col ?? c.label) : c.surface }}>
+            backgroundColor: on ? (col ?? c.accent) : c.surface }}>
             {col ? <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: on ? "#fff" : col }} /> : null}
-            <Txt v="subhead" weight={on ? 600 : 500} color={on ? "#fff" : c.label}>{l}</Txt>
+            <Txt v="subhead" weight={on ? 600 : 500} color={on ? (col?"#fff":c.onAccent) : c.label}>{l}</Txt>
           </Tap>
         );
       })}

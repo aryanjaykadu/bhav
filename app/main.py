@@ -23,6 +23,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import advisor, card, channels, engine, parchi, pulse, telephony
+from .circle import router as circle_router
 from .crops import CROPS
 from .geo import DISTRICTS, info
 from .store import STALE_DAYS, Store, nan_to_none
@@ -41,6 +42,7 @@ async def lifespan(_app):
 
 
 app = FastAPI(title="Bhav", version="2.0.0", lifespan=lifespan)
+app.include_router(circle_router)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 RATE = int(os.environ.get("BHAV_RATE_PER_MIN", "120"))
@@ -125,7 +127,7 @@ def meta():
     m = store.metrics.get("horizons", {})
     present = set(store.panel.district.unique())
     return _clean({
-        "data_end": str(store.data_end.date()), "live": store.live_status, "llm": advisor.llm_available(),
+        "circle": True, "data_end": str(store.data_end.date()), "live": store.live_status, "llm": advisor.llm_available(),
         "pulse": pulse.available(), "rows": int(len(store.panel)), "markets": int(store.panel.market.nunique()),
         "districts": [info(d) for d in DISTRICTS if d in present],
         "crops": [{"name": k, "hi": v["hi"], "emoji": v["emoji"], "has_msp": k in store.msp} for k, v in CROPS.items()],

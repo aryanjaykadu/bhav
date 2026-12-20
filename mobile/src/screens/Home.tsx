@@ -3,7 +3,10 @@ import { downside, riskText } from "../../../static/js/risk";
 import { offer } from "../../../static/js/field";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useState } from "react";
-import { ScrollView, View } from "react-native";
+import {SvgXml} from "react-native-svg";
+import {warning,circleText} from "../../../static/js/circle";
+import {badgeArt} from "../../../static/js/pastel";
+import { Image, ScrollView, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {Farmland,ReplayCard} from "../FieldCard";
@@ -68,17 +71,21 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
   const price=bid??b?.price;
   const quote=b&&offer(best,price);
   const hi=s.lang==="hi";
+  const watch=warning(risk,quote,price,hi),words=circleText(hi);
   const v = hold?.verdict ?? "abstain";
   const submit = () => { if (q.trim()) onAsk(q.trim()); };
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 120, paddingHorizontal: 16 }}
       keyboardShouldPersistTaps="handled">
-      <LinearGradient colors={dark?["#102d27",c.bg]:["#dcefe5",c.bg]} pointerEvents="none" style={{position:"absolute",top:0,left:0,right:0,height:320}}/>
+      <LinearGradient colors={dark?["#102d27",c.bg]:["#D9F1E4","#F3F3EA",c.bg]} pointerEvents="none" style={{position:"absolute",top:0,left:0,right:0,height:320}}/>
 
       <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, marginBottom: 18 }}>
         <View style={{ flex: 1 }}>
-          <Txt v="footnote" weight={800} color={c.accent} style={{letterSpacing:2.5,marginBottom:5}}>BHAV  /  भाव</Txt>
+          <View style={{flexDirection:"row",alignItems:"center",gap:8,marginBottom:6}}>
+            <Image source={require("../../assets/favicon.png")} style={{width:29,height:29}}/>
+            <Txt v="headline" weight={700} color={c.accent}>Bhav</Txt>
+          </View>
           <Txt v="largeTitle">{title}</Txt>
           <Txt v="subhead" color={c.label2} style={{ marginTop: 2 }}>{today}{s.district ? ` · ${f.district(s.district)}` : ""}</Txt>
         </View>
@@ -142,6 +149,20 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
       {!ready&&!s.server&&<Tap style={{alignItems:"center",justifyContent:"center",minHeight:48}} onPress={()=>set({district:"Kannuj",crop:"Potato",qty:50})}>
         <Txt v="subhead" weight={600} color={c.accent}>{hi?"उदाहरण चुनें · कन्नौज, 50 क्विंटल आलू":"Use example · Kannauj, 50 q of potatoes"}  ↗</Txt>
       </Tap>}
+      <Animated.View entering={enter(2)} style={{flexDirection:"row",gap:12,marginTop:14}}>
+        {[true,false].map(shop=><View key={String(shop)} style={{flex:1}}>
+          <Tap onPress={()=>router.push(shop?"/circle":"/motor")} style={{borderRadius:24,overflow:"hidden"}}>
+            <LinearGradient colors={shop?["#FFEBD7","#FFDBC2"]:["#EFEBFF","#DDD9FC"]} style={{padding:15,minHeight:178,gap:5}}>
+              <View style={{flexDirection:"row",alignItems:"flex-start",justifyContent:"space-between"}}>
+                <SvgXml xml={badgeArt(shop)} width={70} height={58}/>
+                <Icon name="chevronRight" size={20} color={shop?"#754332":"#4B4076"}/>
+              </View>
+              <Txt color={shop?"#573422":"#382E5C"} weight={700}>{shop?words.title:hi?"मोटर जाँच":"Motor check"}</Txt>
+              <Txt color={shop?"#754332":"#4B4076"} v="footnote">{shop?words.intro:hi?"फ़ोटो, आवाज़ और कंपन":"Photo, sound & vibration"}</Txt>
+            </LinearGradient>
+          </Tap>
+        </View>)}
+      </Animated.View>
       {quote && <View style={{marginTop:14,padding:18,gap:9,borderRadius:22,backgroundColor:c.surface}}>
         <Txt weight={700}>{hi?"बराबरी का भाव":"Break-even bid"} · {inr(quote.floor)} {t("common.per_q")}</Txt>
         <Txt v="subhead">{mkt(b.market)} · {hi?"खरीदार का भाव बदलें":"Try the buyer’s offer"}</Txt>
@@ -149,21 +170,20 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
         <Txt v="subhead">{hi?"इस भाव पर हाथ में":"Net at this bid"} · {inr(best.baseline.net+quote.gain)}</Txt>
         <Txt color={quote.gain<0?c.negative:c.positive} weight={700}>{inr(quote.gain)} {hi?"अंतर":"vs"} {mkt(best.baseline.market)}</Txt>
       </View>}
-      <Tap onPress={()=>router.push("/motor")} style={{marginTop:16}}>
-        <LinearGradient colors={["#073B35","#126453"]} style={{borderRadius:22,padding:19,flexDirection:"row",gap:14,alignItems:"center"}}>
-          <View style={{flexDirection:"row",alignItems:"center",gap:3}}>{[12,27,44,22,34,14].map(h=><View key={h} style={{width:4,height:h,borderRadius:4,backgroundColor:"#C6FA97"}}/>)}</View>
-          <View style={{flex:1}}><Txt color="white" v="title3">{hi?"मोटर जाँच":"Motor check"}</Txt>
-            <Txt color="#BCF3D7" v="subhead">{hi?"फ़ोटो, आवाज़ और कंपन":"Photo, sound & vibration"}</Txt></View>
-          <Txt color="#C6FA97" v="title1">›</Txt>
-        </LinearGradient>
-      </Tap>
+      {ready&&b&&<Animated.View key={watch.kind} entering={enter(0)} accessibilityLiveRegion="polite" style={{
+        flexDirection:"row",alignItems:"flex-start",gap:12,marginTop:12,padding:16,borderRadius:22,
+        backgroundColor:watch.kind==="bid"?"#FFDCD9":watch.kind==="info"?"#DCEFF9":"#FFF0C9"}}>
+        <Icon name={watch.kind==="info"?"info":"warning"} color="#69442D" size={21}/>
+        <View style={{flex:1,gap:4}}><Txt weight={700} color="#473325">{watch.title}</Txt>
+          <Txt v="footnote" color="#5B4433">{watch.body}</Txt></View>
+      </Animated.View>}
       {ready&&b&&report&&<ReplayCard key={s.district+"."+s.crop} report={report} qty={s.qty}/>}
       {/* quick actions */}
       <Animated.View entering={enter(2)} style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 20, marginBottom: 26 }}>
         {QUICK.map(([k, ic, go]) => (
           <View key={k} style={{ width: "25%", alignItems: "center" }}>
             <Tap onPress={() => onGo(go)} style={{ alignItems: "center", gap: 7 }}>
-              <View style={{ width: 58, height: 58, borderRadius: 19, backgroundColor: c.surface, alignItems: "center", justifyContent: "center",
+              <View style={{ width: 58, height: 58, borderRadius: 19, backgroundColor: dark?c.surface:({markets:"#D6F1E0",prices:"#FFF0CC",slip:"#ECE6FF",truck:"#D8EBFE"} as Record<string,string>)[k], alignItems: "center", justifyContent: "center",
                 shadowColor: "#174d3d", shadowOpacity: 0.1, shadowRadius: 10, shadowOffset: { width: 0, height: 6 }, elevation: 2 }}>
                 <Icon name={ic} size={27} color={c.accent} sw={1.9} />
               </View>

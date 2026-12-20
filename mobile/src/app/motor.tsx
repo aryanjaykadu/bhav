@@ -146,7 +146,7 @@ export default function Motor(){
       <View pointerEvents={busy||scanning?"none":"auto"}>
         <Chips items={[[ "pump",l("Pump","पंप")],["tractor",l("Tractor","ट्रैक्टर")],["other",l("Other","अन्य")]]} value={id} onChange={v=>{select(v);setPart("general");reset();}}/>
       </View>
-      <View style={{backgroundColor:c.surface,borderRadius:22,padding:16,gap:10}} pointerEvents={busy||scanning||!ready?"none":"auto"}>
+      <View style={{backgroundColor:dark?c.surface:"#EAE6FF",borderRadius:22,padding:16,gap:10}} pointerEvents={busy||scanning||!ready?"none":"auto"}>
         <Txt v="footnote" color={c.accent} weight={700}>{l("01   IDENTIFY PART","01   पुर्ज़ा पहचानें")}</Txt>
         <Txt v="title3">{partName(part)}</Txt>
         <Txt v="subhead">{l("With the machine off, centre one visible part. Keep guards in place.","मशीन बंद हो तो एक बाहरी पुर्ज़ा बीच में रखें। सुरक्षा कवर न हटाएँ।")}</Txt>
@@ -167,7 +167,7 @@ export default function Motor(){
           <Btn title={partName(k)} kind={scan?.prediction?.part===k?"filled":"gray"} onPress={()=>choose(k)}/>
         </View>)}
       </Sheet>
-      <LinearGradient colors={["#176355","#052f34"]} start={{x:1,y:0}} end={{x:0,y:1}} style={{borderRadius:28,padding:22,gap:14}}>
+      <LinearGradient colors={["#594F82","#2D3155"]} start={{x:1,y:0}} end={{x:0,y:1}} style={{borderRadius:28,padding:22,gap:14}}>
         <Txt color="#B8FBA9" weight={700}>{demo?l("SIMULATED","डेमो"):busy?l("Listening…","सुन रहे हैं…"):base?l("Reference","सामान्य")+" · "+new Date(base.at).toLocaleDateString():l("First recording","पहली रिकॉर्डिंग")}</Txt>
         <Animated.View key={result} entering={s.motion?undefined:FadeIn.duration(320)} style={{height:105,flexDirection:"row",alignItems:"flex-end",gap:5}}>
           {Array.from({length:14},(_,i)=><View key={i} style={{flex:1,flexDirection:"row",alignItems:"flex-end"}}>

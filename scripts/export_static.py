@@ -57,6 +57,7 @@ def main_export() -> None:
     shutil.copytree(ROOT / "static", OUT)
 
     meta = main.meta()
+    meta["circle"] = False
     dump("meta.json", meta)
     dump("atlas.json", main.atlas())
     dump("model.json", main.model_card())

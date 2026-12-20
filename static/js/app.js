@@ -1,3 +1,6 @@
+import {circle} from "./circle-ui.js";
+import {warning,circleText} from "./circle.js";
+import {badgeArt} from "./pastel.js";
 import {landscape} from "./landscape.js";
 import {renderReplay} from "./replay-ui.js";
 import { downside, riskText } from "./risk.js";
@@ -43,11 +46,11 @@ const offline = () => `<div class="card empty">${icon("server", 28)}<div class="
 const skeleton = (h = 120) => `<div class="skeleton" style="height:${h}px;margin-bottom:12px"></div>`;
 
 /* ===================== shell ===================== */
-const NAV = [["home", "home"], ["markets", "markets"], ["prices", "prices"], ["slip", "slip"], ["whatsapp", "chat"], ["atlas", "atlas"], ["settings", "settings"]];
+const NAV = [["home", "home"], ["markets", "markets"], ["prices", "prices"], ["slip", "slip"], ["circle", "people"], ["whatsapp", "chat"], ["atlas", "atlas"], ["settings", "settings"]];
 const TABS = ["home", "markets", "prices", "slip", "settings"];
 function renderShell() {
-  $("#side-nav").innerHTML = NAV.map(([k, ic]) => `<a href="#${k}" data-nav="${k}">${icon(ic, 21)}<span>${t("tab." + k)}</span></a>`).join("");
-  $("#tabbar").innerHTML = TABS.map(k => `<a href="#${k}" data-nav="${k}">${icon(NAV.find(n => n[0] === k)[1], 24)}<span>${t("tab." + k)}</span></a>`).join("");
+  $("#side-nav").innerHTML = NAV.map(([k, ic]) => `<a href="#${k}" data-nav="${k}">${icon(ic, 21)}<span>${k==="circle"?circleText(S.lang==="hi").title:t("tab." + k)}</span></a>`).join("");
+  $("#tabbar").innerHTML = TABS.map(k => `<a href="#${k}" data-nav="${k}">${icon(NAV.find(n => n[0] === k)[1], 24)}<span>${k==="circle"?circleText(S.lang==="hi").title:t("tab." + k)}</span></a>`).join("");
   $("#side-foot").innerHTML = META ? `<span class="dot"></span>${S.lang==="hi"?"भाव":"Prices"} · ${fmtDate(META.data_end)}` : "";
   $(".brand-word").textContent = S.lang === "hi" ? "भाव" : "Bhav";
   document.title = S.lang === "hi" ? "भाव" : "Bhav";
@@ -62,7 +65,7 @@ addEventListener("scroll", () => {
 addEventListener("resize", () => { placeThumbs(); refract(); });
 
 let leaveMotor;
-const VIEWS = { motor: () => { leaveMotor=motor($("#view"), S.lang==="hi"); }, whatsapp: vWhatsapp, home: vHome, markets: vMarkets, prices: vPrices, slip: vSlip, atlas: vAtlas, settings: vSettings, about: vAbout, design: vDesign };
+const VIEWS = { circle:()=>circle($("#view"),META,S,api), motor: () => { leaveMotor=motor($("#view"), S.lang==="hi"); }, whatsapp: vWhatsapp, home: vHome, markets: vMarkets, prices: vPrices, slip: vSlip, atlas: vAtlas, settings: vSettings, about: vAbout, design: vDesign };
 let H = {};   // per-view control handlers: H[id](value)
 function route() {
   leaveMotor?.(); leaveMotor=null;
@@ -123,12 +126,13 @@ const EXAMPLES = {
 };
 const QUICK = [["markets", "markets", "#markets"], ["prices", "prices", "#prices"], ["slip", "slip", "#slip"], ["truck", "truck", "#markets"]];
 function vHome() {
+  const words=circleText(S.lang==="hi");
   const today = new Date().toLocaleDateString(S.lang === "hi" ? "hi-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" });
   const name = (S.name || "").trim();
   const title = name ? t("home.hello_name", { greet: greeting(), name: esc(name) }) : greeting();
   const initial = (name || (S.lang === "hi" ? "भ" : "B")).slice(0, 1).toUpperCase();
   $("#view").innerHTML = `<div class="sky" style="${skyNow()}"></div>
-    <div class="home-head"><div style="flex:1"><h1 class="large-title">${title}</h1><div class="subhead l2" style="margin-top:4px">${today}${S.district ? ` · ${dname(S.district)}` : ""}</div></div>
+    <div class="home-head"><div style="flex:1"><div class="brand-line"><img src="/static/brand/mark.svg" alt=""> Bhav</div><h1 class="large-title">${title}</h1><div class="subhead l2" style="margin-top:4px">${today}${S.district ? ` · ${dname(S.district)}` : ""}</div></div>
       <a class="avatar" href="#settings" aria-label="${t("tab.settings")}">${esc(initial)}</a></div>
     <div id="body" class="stagger">
       <form class="search" id="ask" autocomplete="off" style="--i:0;margin-bottom:22px">
@@ -136,12 +140,12 @@ function vHome() {
         <button type="button" class="icon-btn" id="mic" aria-label="mic">${icon("mic", 22)}</button>
         <button class="icon-btn filled" aria-label="ask">${icon("send", 20, 2.2)}</button></form>
       <div id="best" style="--i:1">${S.crop && S.district ? `<div class="skeleton" style="height:210px;border-radius:22px"></div>` : setupCard()}</div>
+      <div class="tool-grid">
+        <a href="#circle" class="circle-link">${badgeArt(true)}<strong>${words.title}</strong><small>${words.intro}</small></a>
+        <a class="motor-link" href="#motor">${badgeArt(false)}<strong>${S.lang==="hi"?"मोटर जाँच":"Motor check"}</strong><small>${S.lang==="hi"?"फ़ोटो, आवाज़ और कंपन":"Photo, sound & vibration"}</small></a>
+      </div>
       <div id="bid"></div>
-      <a class="motor-link" href="#motor">
-        <svg viewBox="0 0 60 48" width="54" height="48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M4 21v6m9-15v24m9-31v38m9-27v16m9-23v30m9-24v18m8-12v6"/></svg>
-        <div><strong>${S.lang==="hi"?"मोटर जाँच":"Motor check"}</strong><small>${S.lang==="hi"?"फ़ोटो, आवाज़ और कंपन":"Photo, sound and vibration"}</small></div>
-        <span>›</span>
-      </a>
+      <div id="warning" aria-live="polite"></div>
       <div id="replay"></div>
       <nav class="quick" style="--i:2">${QUICK.map(([k, ic, href]) => `<a href="${href}"><i style="background:${TOKENS.action[k]};color:${TOKENS.action[k]}"><span style="color:#fff;display:grid">${icon(ic, 26, 1.9)}</span></i>${t("home.quick_" + k)}</a>`).join("")}</nav>
       <div id="risk"></div>
@@ -190,6 +194,16 @@ async function loadBest() {
         ${sparkSvg(hist)}
       </a>`;
     const quote=offer(c,b.price);
+    const risk=downside(c.commodity,p?.history,c.data_end);
+    const showWarning=price=>{
+      const el=$("#warning");
+      if(!el)return;
+      const message=warning(risk,quote,price,S.lang==="hi");
+      if(el.dataset.kind===message.kind)return;
+      el.dataset.kind=message.kind;
+      el.innerHTML=`<aside>${icon(message.kind==="info"?"info":"warning",22)}<div><strong>${esc(message.title)}</strong><p>${esc(message.body)}</p></div></aside>`;
+    };
+    showWarning(b.price);
     if(quote&&$("#bid")){
       const hi=S.lang==="hi", bid=$("#bid");
       bid.innerHTML=`<div class="bid"><div><strong>${hi?"बराबरी का भाव":"Break-even bid"} · ${inr(quote.floor)}/q</strong>
@@ -198,6 +212,7 @@ async function loadBest() {
         <output aria-live="polite"></output></div>`;
       const input=$("input",bid),out=$("output",bid);
       input.oninput=()=>{
+        showWarning(input.validity.valid?input.valueAsNumber:NaN);
         const gain=offer(c,input.valueAsNumber).gain;
         out.textContent=input.value&&input.validity.valid?inr(c.baseline.net+gain)+" "+(hi?"हाथ में":"net")+" · "+inr(gain)+" "+(hi?"अंतर":"vs")+" "+market(c.baseline.market):"—";
         out.style.color=gain<0?"var(--negative)":"var(--positive)";
@@ -205,7 +220,7 @@ async function loadBest() {
       input.oninput();
     }
     renderReplay($("#replay"),c.commodity,p?.history,c.data_end,c.qty,S.lang==="hi");
-    const risk=downside(c.commodity,p?.history,c.data_end);
+
     if($("#risk")){
       $("#risk").innerHTML=`<details class="risk"><summary>${S.lang==="hi"?"ज़िले के भाव का जोखिम":"District price risk"} · ${risk?risk.percent+"%":"—"} ${S.lang==="hi"?"पुराने मामले":"historical rate"}</summary><p></p></details>`;
       $("#risk p").textContent=riskText(risk,S.lang==="hi");
