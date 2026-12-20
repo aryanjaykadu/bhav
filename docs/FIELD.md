@@ -8,6 +8,7 @@ Run from the repository root with Node 24 and the project Python requirements.
 
 ```sh
 python ml/field_risk.py
+python ml/verify_field.py
 node --test tests/field.test.mjs
 python -m pytest -q
 cd mobile
@@ -36,4 +37,3 @@ The event is a decline of at least 5% in the rounded daily district median on ex
 To refresh the native data, first run `python scripts/export_static.py`, then `python scripts/field_pack.py` and rebuild the mobile app. The checked-in snapshot is dated 20 December 2026. The native pack is about 508 KB. The 1,031-byte model size refers to the generated JavaScript file on this build, excluding inference code, dependencies and the app itself.
 
 For field validation, use a phone and machine split, hold out entire sites and compare predictions with independently recorded mechanic findings. Include healthy runs, load changes and wind. Report missed faults, false alarms and rejection rates separately. Benchmark startup, recording latency, memory and battery on a real low-memory handset before promising compatibility.
-

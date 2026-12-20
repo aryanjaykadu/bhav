@@ -1,0 +1,67 @@
+name: Refresh and test Bhav simulator
+on:
+  workflow_dispatch:
+    inputs:
+      native_run:
+        description: Successful Bhav mobile simulator run with matching native code
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify native build provenance
+        env:
+          RUN_ID: ${{ inputs.native_run }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID")
+          jq -e '.path==".github/workflows/field-ios.yml" and .conclusion=="success" and .head_branch=="main" and .event=="workflow_dispatch"' <<< "$run"
+          sha=$(jq -r .head_sha <<< "$run")
+          git diff --exit-code "$sha" HEAD -- mobile/package.json mobile/package-lock.json
+          node -e "let a=JSON.parse(require('child_process').execFileSync('git',['show',process.argv[1]+':mobile/app.json'])), b=require('./mobile/app.json');for(const c of [a,b])delete c.expo.plugins.find(x=>x[0]==='expo-build-properties')[1].android.useLegacyPackaging;require('assert').deepStrictEqual(a,b)" "$sha"
+      - uses: actions/download-artifact@v4
+        with:
+          name: Bhav-iOS-simulator
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.native_run }}
+      - name: Embed current app screens and model
+        working-directory: mobile
+        env:
+          NODE_ENV: production
+        run: |
+          ditto -x -k ../Bhav-simulator.zip .
+          npm ci --include=dev
+          npx expo export:embed --platform ios --entry-file node_modules/expo-router/entry.js --dev false --bundle-output Bhav.app/main.jsbundle --assets-dest Bhav.app
+          codesign --force --deep --sign - Bhav.app
+          ditto -c -k --keepParent Bhav.app ../Bhav-Field-iOS.zip
+      - name: Launch on an iPhone simulator
+        run: |
+          dev=$(xcrun simctl list devices available -j | jq -r '[.devices|to_entries[]|select(.key|contains("iOS"))|.value[]|select(.name|startswith("iPhone"))][-1].udid')
+          xcrun simctl bootstatus "$dev" -b
+          xcrun simctl install "$dev" mobile/Bhav.app
+          xcrun simctl launch "$dev" in.bhav.app
+          sleep 12
+          xcrun simctl io "$dev" screenshot home.png
+          xcrun simctl openurl "$dev" bhav:///motor
+          sleep 6
+          xcrun simctl io "$dev" screenshot motor.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Bhav-preview
+          path: |
+            Bhav-Field-iOS.zip
+            home.png
+            motor.png
