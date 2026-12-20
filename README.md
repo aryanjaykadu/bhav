@@ -2,7 +2,7 @@
 
 [Try the jury demo](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home) · [Motor check](https://aryanjaykadu.github.io/bhav-live/?lang=en#motor) · [Pitch and rehearsal](submission/JURY.md) · [Offline build and evaluation](docs/FIELD.md)
 
-The Expo app starts with a dated offline snapshot. It estimates a break-even bid, checks district price risk on the phone and compares a motor with its own usual sound. Confirm rates before travel. A sound change requires follow-up and cannot diagnose a fault.
+The Expo app starts with a dated offline snapshot. It estimates a break-even bid, checks district price risk on the phone and compares sound and floor vibration with a motor’s usual run. [Teach Bhav your machine](docs/MOTOR.md) with a confirmed part photo. First-time suggestions are experimental. Confirm rates before travel. A sound change requires follow-up and cannot diagnose a fault.
 
 **Sahi bhav. Sahi samay.** Mandi intelligence for Uttar Pradesh farmers, built on a year of real Agmarknet data.
 The concept and evidence are in [CONCEPT.md](CONCEPT.md); how it was built, step by step, is in [docs/GUIDEBOOK.md](docs/GUIDEBOOK.md); the business model and launch checklist are in [docs/COMMERCIAL_PLAN.md](docs/COMMERCIAL_PLAN.md); hackathon form text is in [FORM_ANSWERS.md](FORM_ANSWERS.md).
