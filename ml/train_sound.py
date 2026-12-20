@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import balanced_accuracy_score, confusion_matrix
+from sklearn.metrics import balanced_accuracy_score, confusion_matrix, roc_auc_score
 from sklearn.model_selection import LeaveOneGroupOut
 
 def main():
@@ -29,9 +29,31 @@ def main():
         model = LogisticRegression(C=5, class_weight="balanced", max_iter=1000).fit(x[train],y[train])
         pred[test] = model.predict(x[test])
     model = LogisticRegression(C=5,class_weight="balanced",max_iter=1000).fit(x,y)
-    metrics = {"recordings":len(rows),"feature_accepted":sum(r["bands"] is not None for r in rows),
+    normal = [r for r in rows if r["condition"] == "normal"]
+    metrics = {"recordings":len(normal),"feature_accepted":sum(r["bands"] is not None for r in normal),
                "evaluated":len(valid),"balanced_accuracy":round(balanced_accuracy_score(y,pred),4),
                "confusion":confusion_matrix(y,pred,labels=model.classes_).tolist()}
+    # Separate single-machine anomaly experiment. Held-out files only;
+    # the threshold is set on normal validation recordings.
+    fan=[r for r in rows if r["kind"]=="fan" and r["machine"]=="id_06" and r["bands"] is not None]
+    normals=np.array([r["bands"] for r in fan if r["condition"]=="normal"])
+    faults=np.array([r["bands"] for r in fan if r["condition"]=="anomaly"])
+    if len(normals)>=15 and len(faults)>=5:
+        rng=np.random.default_rng(42)
+        normals=normals[rng.permutation(len(normals))]
+        train_end=int(len(normals)*.6)
+        validation_end=int(len(normals)*.8)
+        centre=normals[:train_end].mean(axis=0)
+        distance=lambda v: np.linalg.norm(v-centre,axis=1)
+        threshold=float(np.quantile(distance(normals[train_end:validation_end]),.95))
+        normal_test=distance(normals[validation_end:])
+        abnormal_test=distance(faults)
+        actual=np.r_[np.zeros(len(normal_test)),np.ones(len(abnormal_test))]
+        scores=np.r_[normal_test,abnormal_test]
+        metrics["fan_id_06"]={"normal_train":train_end,"normal_val":validation_end-train_end,
+                              "normal_test":len(normal_test),"anomaly_test":len(abnormal_test),
+                              "auc":round(float(roc_auc_score(actual,scores)),4),
+                              "balanced_accuracy":round(float(balanced_accuracy_score(actual,scores>=threshold)),4)}
     print(metrics)
     export = dict(classes=model.classes_.tolist(),weights=model.coef_.round(7).tolist(),
                   biases=model.intercept_.round(7).tolist(),metrics=metrics)
