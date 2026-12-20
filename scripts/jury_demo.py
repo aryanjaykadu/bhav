@@ -9,7 +9,7 @@ def read(name):
 pack = json.loads(read("mobile/src/pack.json"))
 assert pack["meta"]["data_end"] == "2026-12-20", "Recheck the pitch numbers before using a new snapshot."
 history = [dict(date=d,price=p) for d,p in pack["history"]["Kannuj_Potato"]]
-modules = [read("static/js/"+name+".js") for name in ["field","risk-model","risk","part-model","parts","condition","motor"]]
+modules = [read("static/js/"+name+".js") for name in ["field","landscape","replay-data","replay","replay-ui","risk-model","risk","part-model","parts","condition","motor"]]
 js = "\n".join(line for m in modules for line in m.splitlines() if not line.startswith("import "))
 js = js.replace("export const ","const ").replace("export default ","const model = ").replace("export function ","function ")
 css = read("static/css/app.css").split("/* Field tools */")[1]
@@ -41,8 +41,8 @@ footer{font-size:14px;color:#476055;flex-wrap:wrap}
 </style></head><body><main>
 <section id="farm">
 <header><span id="brand">Bhav</span><a href="#motor">Motor check　↗</a></header>
-<h1>Is the trip to Jalalabad worth it?</h1>
-<p>50 quintals of potatoes in Kannauj. The estimated trip is 118.5 km.</p>
+<div class="postcard" style="margin-top:24px"><div class="farm-art" id="art"></div><h1 style="margin-top:0">Is the trip to Jalalabad worth it?</h1>
+<p>50 quintals of potatoes in Kannauj. The estimated trip is 118.5 km.</p></div>
 <div class="grid">
 <div class="panel"><label for="bid">Buyer’s offer per quintal</label>
 <div class="amount" id="amount"></div>
@@ -53,7 +53,7 @@ footer{font-size:14px;color:#476055;flex-wrap:wrap}
 <div class="amount" id="total"></div><strong id="diff"></strong>
 <p>Local estimate ₹31,172. The trip breaks even at <b id="floor"></b> per quintal.</p>
 <p><small>Includes ₹5,688 freight, 3% fees and commission, and ₹400 labour.</small></p></div></div>
-<details class="risk"><summary>What if the farmer waits a week?</summary><p id="riskline"></p></details>
+<div id="replay"></div><details class="risk"><summary>How often did prices fall by 5% or more?</summary><p id="riskline"></p></details>
 <footer><span>Agmarknet snapshot, 20 Dec 2026. Illustrative estimates. Confirm rates before travel.</span><span>Offline demo</span></footer>
 </section><section id="tool" hidden></section>
 </main><script>
@@ -69,6 +69,8 @@ function draw(){
  get("diff").style.color=gain<0?"#ffd1aa":"#cbff96";
  get("ask").textContent=bid===760?"Reset to ₹900":"Try ₹760";
 }
+get("art").innerHTML=landscape();
+renderReplay(get("replay"),"Potato",HISTORY,"2026-12-20",50,false);
 get("bid").oninput=draw;
 get("ask").onclick=()=>{get("bid").value=+get("bid").value===760?900:760;draw()};
 get("riskline").textContent=riskText(downside("Potato",HISTORY,"2026-12-20"),false);

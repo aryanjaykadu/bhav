@@ -1,3 +1,4 @@
+import Animated,{FadeInDown,LinearTransition} from "react-native-reanimated";
 import { BlurTargetView } from "expo-blur";
 import { StatusBar } from "expo-status-bar";
 import React, { ComponentRef, useRef, useState } from "react";
@@ -17,7 +18,7 @@ const TABS = [["home", "home"], ["markets", "markets"], ["prices", "prices"], ["
 type Tab = (typeof TABS)[number][0];
 
 export default function Shell() {
-  const { c, t, dark, ready } = useApp();
+  const { c, t, dark, ready,s } = useApp();
   const insets = useSafeAreaInsets();
   const target = useRef<ComponentRef<typeof View>>(null);
   const [tab, setTab] = useState<Tab>("home");
@@ -29,11 +30,13 @@ export default function Shell() {
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <StatusBar style={dark ? "light" : "dark"} />
       <BlurTargetView ref={target} style={{ flex: 1, backgroundColor: c.bg }}>
+        <Animated.View key={tab} style={{flex:1}} entering={s.motion?undefined:FadeInDown.duration(220)}>
         {tab === "home" && <Home onAsk={setQuestion} onGo={k => setTab(k as Tab)} />}
         {tab === "markets" && <Markets onOpenMarket={openMarket} />}
         {tab === "prices" && <Prices />}
         {tab === "slip" && <Slip />}
         {tab === "settings" && <Settings />}
+        </Animated.View>
       </BlurTargetView>
 
       {/* status-bar material, like a scrolled iOS navigation bar */}
@@ -44,10 +47,12 @@ export default function Shell() {
       <View style={{ position: "absolute", left: 12, right: 12, bottom: insets.bottom + 10 }}>
         <Glass target={target} radius={32} style={{ shadowColor: "#000", shadowOpacity: 0.12, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 8 }}>
           <View style={{ flexDirection: "row", height: 64, padding: 5 }}>
+            <Animated.View pointerEvents="none" layout={s.motion?undefined:LinearTransition.duration(220)}
+              style={{position:"absolute",top:5,bottom:5,left:`${TABS.findIndex(([key])=>key===tab)*20}%`,width:"20%",backgroundColor:c.accentTint,borderRadius:28}}/>
             {TABS.map(([k, ic]) => {
               const on = tab === k;
               return (
-                <Pressable key={k} style={{ flex: 1, borderRadius: 26, alignItems: "center", justifyContent: "center", gap: 2, backgroundColor: on ? c.fill2 : "transparent" }}
+                <Pressable key={k} style={{ flex: 1, borderRadius: 26, alignItems: "center", justifyContent: "center", gap: 2, backgroundColor: "transparent" }}
                   onPress={() => { if (!on) Haptics.selectionAsync(); setTab(k); }}>
                   <Icon name={ic} size={24} color={on ? c.accent : c.label2} />
                   <Txt v="caption" weight={500} color={on ? c.accent : c.label2} style={{ fontSize: 10.5, lineHeight: 13 }}>{t("tab." + k)}</Txt>

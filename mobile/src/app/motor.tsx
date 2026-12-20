@@ -1,3 +1,5 @@
+import Animated,{FadeInDown,FadeIn} from "react-native-reanimated";
+import {LinearGradient} from "expo-linear-gradient";
 import { Button, Host } from "@expo/ui";
 import Storage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
@@ -165,17 +167,18 @@ export default function Motor(){
           <Btn title={partName(k)} kind={scan?.prediction?.part===k?"filled":"gray"} onPress={()=>choose(k)}/>
         </View>)}
       </Sheet>
-      <View style={{backgroundColor:"#083F36",borderRadius:28,padding:22,gap:14}}>
+      <LinearGradient colors={["#176355","#052f34"]} start={{x:1,y:0}} end={{x:0,y:1}} style={{borderRadius:28,padding:22,gap:14}}>
         <Txt color="#B8FBA9" weight={700}>{demo?l("SIMULATED","डेमो"):busy?l("Listening…","सुन रहे हैं…"):base?l("Reference","सामान्य")+" · "+new Date(base.at).toLocaleDateString():l("First recording","पहली रिकॉर्डिंग")}</Txt>
-        <View style={{height:105,flexDirection:"row",alignItems:"flex-end",gap:5}}>
+        <Animated.View key={result} entering={s.motion?undefined:FadeIn.duration(320)} style={{height:105,flexDirection:"row",alignItems:"flex-end",gap:5}}>
           {Array.from({length:14},(_,i)=><View key={i} style={{flex:1,flexDirection:"row",alignItems:"flex-end"}}>
             <View style={{flex:1,height:5+95*(ref?.bands[i]??0),backgroundColor:"#95D8C8",borderRadius:6}}/>
             {current&&<View style={{flex:1,height:5+95*current.bands[i],backgroundColor:"#FFD485",borderRadius:6}}/>}
           </View>)}
-        </View>
+        </Animated.View>
         <Txt color="#D6F2EA" v="footnote">{l("Mint · reference    Gold · new sound","हरा · सामान्य    पीला · नई आवाज़")}</Txt>
-        <Txt color="white" v="headline">{result||l("Save a known normal run first. Use the same machine, phone, distance and load each time.","पहले सही चलती मशीन की आवाज़ सेव करें। हर बार वही मशीन, फ़ोन, दूरी और लोड रखें।")}</Txt>
-      </View>
+        <Animated.View key={"text"+result} entering={s.motion?undefined:FadeInDown.duration(300)}><Txt color="white" v="headline">{result||l("Save a known normal run first. Use the same machine, phone, distance and load each time.","पहले सही चलती मशीन की आवाज़ सेव करें। हर बार वही मशीन, फ़ोन, दूरी और लोड रखें।")}</Txt>
+        </Animated.View>
+      </LinearGradient>
       <Txt v="footnote" weight={700} color={c.accent}>{l("02   SOUND + VIBRATION","02   आवाज़ और कंपन")}</Txt>
       <Txt v="subhead">{l("Lay the phone flat on the same dry, solid floor spot well away from machinery. Never on the machine. Keep still. Floor vibration may be too weak. This cannot certify safety.","फ़ोन मशीन से सुरक्षित दूरी पर उसी सूखी, ठोस ज़मीन पर सपाट रखें। मशीन पर कभी न रखें। फ़ोन न हिलाएँ। कंपन कम मिल सकता है। यह सुरक्षा का प्रमाण नहीं है।")}</Txt>
       {base&&!demo&&<Txt v="footnote">{base.motion?l("Reference vibration","सामान्य कंपन")+" · "+(base.motion.rms*1000).toFixed(1)+" mg · "+base.motion.hz+" Hz":l("Sound-only reference. Replace it to add vibration.","केवल आवाज़ का नमूना। कंपन के लिए नया नमूना लें।")}</Txt>}

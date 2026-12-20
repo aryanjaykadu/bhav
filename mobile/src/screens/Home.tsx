@@ -6,10 +6,11 @@ import React, { useEffect, useState } from "react";
 import { ScrollView, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Line } from "react-native-svg";
-import { ACTION, cropTheme, inr, mkt, skyNow, useApp, useFmt } from "../core";
+import {Farmland,ReplayCard} from "../FieldCard";
+import {replay} from "../../../static/js/replay";
+import { inr, mkt, useApp, useFmt } from "../core";
 import { Stepper, Icon, Loading, Offline, Row, SearchField, Section, Tap, Tile, Txt } from "../kit";
-import { CountUpInr, Sky, Sparkline } from "../life";
+import { CountUpInr, Sparkline } from "../life";
 import { CropSheet, DistrictSheet } from "../sheets";
 
 const EXAMPLES = {
@@ -32,22 +33,26 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
   const [pick, setPick] = useState<"" | "district" | "crop">("");
   const [cardW, setCardW] = useState(320);
   const ready = !!(s.crop && s.district);
-  const ct = cropTheme(s.crop);
-  const sky = skyNow(dark);
+
+  const [report,setReport]=useState<ReturnType<typeof replay>>(null);
   const enter = (i: number) => (s.motion ? undefined : FadeInDown.delay(60 * i).duration(420));
 
+  const sequence=React.useRef(0);
   const load = React.useCallback(() => {
+    const token=++sequence.current;
     if (!ready) return;
     setErr(false); setBid(null); setBest(null); setHold(null);
     Promise.all([
       api("/api/compare", { commodity: s.crop, qty: s.qty, home: s.district, costs: { commission_pct: s.commission, mandi_fee_pct: s.fee, labour_per_qtl: s.labour } }),
       api(`/api/pulse?commodity=${s.crop}&district=${encodeURIComponent(s.district!)}`).catch(() => null),
     ]).then(([cmp, p]: any[]) => {
+      if(token!==sequence.current)return;
+      setReport(replay(cmp.commodity,p?.history,cmp.data_end));
       setRisk(downside(cmp.commodity,p?.history,cmp.data_end));
       setBest(cmp);
       setHist((p?.history ?? []).slice(-30).map((h: any) => h.price));
-      if (cmp.best) api(`/api/hold?commodity=${s.crop}&market=${encodeURIComponent(cmp.best.market)}&qty=${s.qty}`).then(setHold).catch(() => setHold(null));
-    }).catch(() => setErr(true));
+      if (cmp.best) api(`/api/hold?commodity=${s.crop}&market=${encodeURIComponent(cmp.best.market)}&qty=${s.qty}`).then(value=>{if(token===sequence.current)setHold(value);}).catch(() => {});
+    }).catch(() => {if(token===sequence.current)setErr(true);});
   }, [s.crop, s.district, s.qty, s.commission, s.fee, s.labour, api, ready]);
   useEffect(() => {
     const timer = setTimeout(load, 0);
@@ -69,15 +74,16 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
   return (
     <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 120, paddingHorizontal: 16 }}
       keyboardShouldPersistTaps="handled">
-      <Sky colors={sky.colors} height={insets.top + 380} />
+      <LinearGradient colors={dark?["#102d27",c.bg]:["#dcefe5",c.bg]} pointerEvents="none" style={{position:"absolute",top:0,left:0,right:0,height:320}}/>
 
       <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, marginBottom: 18 }}>
         <View style={{ flex: 1 }}>
+          <Txt v="footnote" weight={800} color={c.accent} style={{letterSpacing:2.5,marginBottom:5}}>BHAV  /  भाव</Txt>
           <Txt v="largeTitle">{title}</Txt>
           <Txt v="subhead" color={c.label2} style={{ marginTop: 2 }}>{today}{s.district ? ` · ${f.district(s.district)}` : ""}</Txt>
         </View>
         <Tap onPress={() => onGo("settings")}>
-          <LinearGradient colors={ct.grad} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+          <LinearGradient colors={["#216e53","#073b35"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
             style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "rgba(255,255,255,0.6)" }}>
             <Txt v="headline" weight={700} color="#fff">{(name || (s.lang === "hi" ? "भ" : "B")).slice(0, 1).toUpperCase()}</Txt>
           </LinearGradient>
@@ -94,46 +100,48 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
       {/* the pass */}
       <Animated.View entering={enter(1)} onLayout={e => setCardW(e.nativeEvent.layout.width)}>
         {!ready ? (
-          <LinearGradient colors={ct.grad} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 22, padding: 20 }}>
-            <Txt v="subhead" weight={600} color={ct.ink}>{s.server?t("home.pass"):meta?.data_end}</Txt>
-            <Txt v="title1" color={ct.ink} style={{ marginTop: 8 }}>{t("home.setup_title")}</Txt>
-            <Txt v="subhead" color={ct.ink} style={{ opacity: 0.9, marginTop: 6, marginBottom: 16 }}>{t("home.setup_body")}</Txt>
+          <LinearGradient colors={["#216e53","#073b35"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 30, padding: 22, overflow:"hidden" }}>
+            <Farmland/>
+            <View style={{width:"67%"}}>
+            <Txt v="subhead" weight={600} color="#fff">{t("home.pass")}</Txt>
+            <Txt v="title1" color="#fff" style={{ marginTop: 8 }}>{t("home.setup_title")}</Txt>
+            <Txt v="subhead" color="#fff" style={{ opacity: 0.9, marginTop: 6, marginBottom: 16 }}>{t("home.setup_body")}</Txt>
             <Tap onPress={() => setPick("district")} style={{ alignSelf: "flex-start", backgroundColor: "#fff", borderRadius: 14, paddingHorizontal: 22, height: 48, justifyContent: "center" }}>
-              <Txt v="headline" color={ct.grad[1]}>{t("home.setup_cta")}</Txt>
+              <Txt v="headline" color="#115941">{t("home.setup_cta")}</Txt>
             </Tap>
+            </View>
           </LinearGradient>
         ) : err ? <Offline onRetry={load} /> : !best ? <Loading h={210} /> : b ? (
           <Tap onPress={() => onGo("markets")} haptic={false}>
-            <LinearGradient colors={ct.grad} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
-              style={{ borderRadius: 22, padding: 20, overflow: "hidden", shadowColor: ct.color, shadowOpacity: 0.4, shadowRadius: 20, shadowOffset: { width: 0, height: 12 }, elevation: 8 }}>
-              {/* furrows + sun glow: static decoration */}
-              <Svg width={cardW} height={110} style={{ position: "absolute", left: 0, bottom: 0, opacity: 0.16 }}>
-                {[-60, 80, 230, 380, 520].map((x, i) => <Line key={i} x1={cardW * 0.72} y1={0} x2={(x / 400) * cardW} y2={110} stroke="#fff" strokeWidth={1.4} />)}
-              </Svg>
-              <View style={{ position: "absolute", right: -50, top: -60, width: 200, height: 200, borderRadius: 100, backgroundColor: "rgba(255,255,255,0.16)" }} />
+            <LinearGradient colors={["#216e53","#073b35"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+              style={{ borderRadius: 30, padding: 20, overflow:"hidden" }}>
+              <Farmland/>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                <Icon name="pin" size={16} color={ct.ink} sw={2} />
-                <Txt v="subhead" weight={600} color={ct.ink} style={{ flex: 1, opacity: 0.92 }}>{s.server?t("home.pass"):meta?.data_end}</Txt>
-                <View style={{ backgroundColor: "rgba(255,255,255,0.22)", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}>
-                  <Txt v="footnote" weight={600} color={ct.ink}>{t("home.for_qty", { qty: s.qty, crop: f.crop(s.crop) })}</Txt>
+                <Icon name="pin" size={16} color="#fff" sw={2} />
+                <Txt v="subhead" weight={600} color="#fff" style={{ flex: 1, opacity: 0.92 }}>{s.server?t("home.pass"):meta?.data_end}</Txt>
+                <View style={{ backgroundColor: "rgba(0,38,36,0.60)", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}>
+                  <Txt v="footnote" weight={600} color="#fff">{t("home.for_qty", { qty: s.qty, crop: f.crop(s.crop) })}</Txt>
                 </View>
               </View>
-              <CountUpInr value={b.net} style={{ fontFamily: "Inter_800ExtraBold", fontSize: 50, letterSpacing: -2, color: ct.ink, marginTop: 8 }} />
-              <Txt v="headline" color={ct.ink}>{mkt(b.market)} <Txt v="body" color={ct.ink} style={{ opacity: 0.85 }}>· {f.district(b.district)} · {b.km} km</Txt></Txt>
-              <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: 12 }}>
-                <View style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: "rgba(255,255,255,0.2)", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, flexShrink: 1 }}>
-                  <Icon name={best.gain_vs_home > 0 ? "arrowUp" : "checkSmall"} size={15} color={ct.ink} sw={2.4} />
-                  <Txt v="footnote" weight={600} color={ct.ink} lines={2} style={{ flexShrink: 1 }}>
+              <CountUpInr value={b.net} style={{ fontFamily: "Inter_800ExtraBold", fontSize: 44, letterSpacing: -2, color: "#fff", marginTop: 8 }} />
+              <Txt v="headline" color="#fff">{mkt(b.market)} <Txt v="body" color="#fff" style={{ opacity: 0.85 }}>· {f.district(b.district)} · {b.km} km</Txt></Txt>
+              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 30, backgroundColor:"#062f2de6",padding:9,borderRadius:17 }}>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: "transparent", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, flexShrink: 1 }}>
+                  <Icon name={best.gain_vs_home > 0 ? "arrowUp" : "checkSmall"} size={15} color="#fff" sw={2.4} />
+                  <Txt v="footnote" weight={600} color="#fff" lines={2} style={{ flexShrink: 1 }}>
                     {best.gain_vs_home > 0 ? t("home.more_than", { amount: inr(best.gain_vs_home), market: mkt(best.baseline.market) }) : t("home.home_is_best")}
                   </Txt>
                 </View>
-                <Sparkline values={hist} width={Math.max(80, cardW * 0.34)} height={54} color={ct.ink} />
+                <Sparkline values={hist} width={Math.max(80, cardW * 0.34)} height={38} color="#fff" />
               </View>
             </LinearGradient>
           </Tap>
         ) : <Txt>{hi?"इस फसल का भाव उपलब्ध नहीं।":"No saved price for this crop."}</Txt>}
       </Animated.View>
 
+      {!ready&&!s.server&&<Tap style={{alignItems:"center",justifyContent:"center",minHeight:48}} onPress={()=>set({district:"Kannuj",crop:"Potato",qty:50})}>
+        <Txt v="subhead" weight={600} color={c.accent}>{hi?"उदाहरण चुनें · कन्नौज, 50 क्विंटल आलू":"Use example · Kannauj, 50 q of potatoes"}  ↗</Txt>
+      </Tap>}
       {quote && <View style={{marginTop:14,padding:18,gap:9,borderRadius:22,backgroundColor:c.surface}}>
         <Txt weight={700}>{hi?"बराबरी का भाव":"Break-even bid"} · {inr(quote.floor)} {t("common.per_q")}</Txt>
         <Txt v="subhead">{mkt(b.market)} · {hi?"खरीदार का भाव बदलें":"Try the buyer’s offer"}</Txt>
@@ -149,14 +157,15 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
           <Txt color="#C6FA97" v="title1">›</Txt>
         </LinearGradient>
       </Tap>
+      {ready&&b&&report&&<ReplayCard key={s.district+"."+s.crop} report={report} qty={s.qty}/>}
       {/* quick actions */}
       <Animated.View entering={enter(2)} style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 20, marginBottom: 26 }}>
         {QUICK.map(([k, ic, go]) => (
           <View key={k} style={{ width: "25%", alignItems: "center" }}>
             <Tap onPress={() => onGo(go)} style={{ alignItems: "center", gap: 7 }}>
-              <View style={{ width: 58, height: 58, borderRadius: 19, backgroundColor: ACTION[k], alignItems: "center", justifyContent: "center",
-                shadowColor: ACTION[k], shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 6 }, elevation: 5 }}>
-                <Icon name={ic} size={27} color="#fff" sw={1.9} />
+              <View style={{ width: 58, height: 58, borderRadius: 19, backgroundColor: c.surface, alignItems: "center", justifyContent: "center",
+                shadowColor: "#174d3d", shadowOpacity: 0.1, shadowRadius: 10, shadowOffset: { width: 0, height: 6 }, elevation: 2 }}>
+                <Icon name={ic} size={27} color={c.accent} sw={1.9} />
               </View>
               <Txt v="footnote" weight={500} lines={1}>{t("home.quick_" + k)}</Txt>
             </Tap>

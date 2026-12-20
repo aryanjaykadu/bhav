@@ -336,3 +336,65 @@ code.url{font:500 13px ui-monospace,Menlo,monospace;background:var(--fill);paddi
 #confirm button,#forget-view{margin:10px 6px 0 0}
 #confirm button:first-child{background:#176448;color:#fff}
 #next{white-space:pre-line}
+
+/* A single illustrated horizon across the native and browser editions. */
+.home-head .large-title:before{content:"BHAV  /  भाव";display:block;letter-spacing:.17em;font:700 12px/1.6 var(--font);color:var(--accent);margin-bottom:6px}
+.sky{background:linear-gradient(180deg,var(--accent-tint),transparent)!important}
+.sky:after,.pass:before{display:none}
+.avatar{background:linear-gradient(150deg,#267a5d,#063e33);box-shadow:0 4px 14px #093d3324}
+.pass,.postcard{isolation:isolate;display:block;position:relative;border-radius:30px;overflow:hidden;background:#08392f;color:white;padding:clamp(18px,4vw,30px);box-shadow:0 14px 27px -16px #00392670}
+.farm-art{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pass.welcome>*:not(.farm-art),.postcard h1,.postcard p{max-width:64%}
+.pass.welcome button{color:#164e38!important}
+.pass .pass-top .pill,.pass-gain{background:#002924a8;backdrop-filter:blur(10px)}
+.pass-gain{margin-top:32px;max-width:65%}
+.pass .spark{width:29%;height:43px;bottom:22px;background:#063d35b8;border-radius:12px;padding:6px}
+.pass-where{max-width:72%;text-shadow:0 1px 4px #003028}
+.pass-amt{font-size:clamp(36px,10vw,54px)}
+.quick a i{background:var(--surface)!important;box-shadow:0 5px 16px #183e3210}
+.quick a i span{color:var(--accent)!important}
+#ask.search,.bid,.part-box,.replay{border:1px solid #7293831a;box-shadow:0 6px 24px #153d3109}
+.motor-link,.sound article{background:radial-gradient(ellipse at 100% 5%,#307f62,transparent 72%),linear-gradient(130deg,#062d32,#08493c)}
+.motor-link,.sound button,.replay button{transition:transform .24s ease,background .24s,color .24s}
+.motor-link:active,.sound button:active,.replay button:active{transform:scale(.97)}
+.sound button,#listen,.part-box select{border-radius:17px}
+.sound article{border-radius:28px}
+.replay{background:var(--surface,white);padding:clamp(17px,3vw,26px);border-radius:26px;margin:16px 0;line-height:1.45;font-size:16px}
+.replay small{font-size:13px;font-weight:700;letter-spacing:.025em;color:var(--accent)}
+.replay h2{font-size:clamp(23px,4vw,30px);letter-spacing:-.04em;margin:3px 0}
+.replay-controls{display:flex;gap:2px;border-radius:18px;background:var(--fill,#edf2ef);padding:4px;margin:16px 0}
+.replay button{border:none;min-height:44px;border-radius:14px;flex:1;padding:0;background:transparent;font:650 14px var(--font)}
+.replay button[aria-pressed=true]{color:var(--on-accent,#fff);background:var(--accent)}
+.replay output{font-weight:650}
+.scenarios>div,.replay details div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-variant-numeric:tabular-nums;font-size:15px}
+.scenarios span{min-width:56px}
+.scenarios strong{color:var(--tone);min-width:68px;text-align:right}
+.scenarios i,.scenarios b{display:block;border-radius:12px;height:9px;flex:1;background:var(--fill,#edf2ef)}
+.scenarios b{background:var(--tone);transition:width .46s cubic-bezier(.19,1,.22,1)}
+.replay p,.replay details div{font-size:14px;color:var(--label2,#43594e)}
+.replay summary{cursor:pointer;background:var(--accent-tint);color:var(--accent);text-align:center;padding:13px 9px;border-radius:15px;font-weight:650}
+.replay details div{flex-wrap:wrap;margin:0;padding:8px 0;border-top:1px solid #81988a33}
+@keyframes sunrise{from{opacity:.4;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@keyframes revealCard{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-motion=reduce]) body .farm-art{animation:sunrise 1.1s cubic-bezier(.22,.61,.36,1)}
+ :root:not([data-motion=reduce]) body :is(.replay,.sound article,.part-box,.replay details[open] div,#match:not(:empty)){animation:revealCard .42s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.scenarios b,.motor-link,.replay button,.sound button{transition:none}}
+
+.loss-limit{padding:15px;border-radius:18px;background:var(--fill,#f1f5ef);font-size:15px;margin-bottom:14px}
+.loss-limit label{font-weight:650;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.loss-limit input{width:112px;min-height:44px;border-radius:12px;padding:8px 12px;border:1px solid #7f948533;background:var(--surface,white);margin:0}
+.loss-limit div{margin-top:10px}
+.pass,.postcard{background:#022e2b}
+.farm-art{left:auto;width:auto;aspect-ratio:5/3;max-width:100%;height:100%}
+:root[data-motion=reduce] .scenarios b{transition:none}
+@media(min-width:1180px){
+ #view:has(.home-head){max-width:1250px}
+ #body:has(.replay){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px 24px;align-items:start}
+ #body:has(.replay)>*{grid-column:1;margin-block:0!important}
+ #body:has(.replay)>#replay{grid-column:2;grid-row:2/8}
+ #body:has(.replay)>#ask{grid-column:1/-1}
+ #body:has(.replay) .replay,#body:has(.replay) .bid{margin:0}
+ .pass-gain{max-width:67%}
+}

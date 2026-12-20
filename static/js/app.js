@@ -1,3 +1,5 @@
+import {landscape} from "./landscape.js";
+import {renderReplay} from "./replay-ui.js";
 import { downside, riskText } from "./risk.js";
 import { motor } from "./motor.js";
 import { offer } from "./field.js";
@@ -46,7 +48,7 @@ const TABS = ["home", "markets", "prices", "slip", "settings"];
 function renderShell() {
   $("#side-nav").innerHTML = NAV.map(([k, ic]) => `<a href="#${k}" data-nav="${k}">${icon(ic, 21)}<span>${t("tab." + k)}</span></a>`).join("");
   $("#tabbar").innerHTML = TABS.map(k => `<a href="#${k}" data-nav="${k}">${icon(NAV.find(n => n[0] === k)[1], 24)}<span>${t("tab." + k)}</span></a>`).join("");
-  $("#side-foot").innerHTML = META ? `<span class="dot"></span>${t("common.live")} · ${fmtDate(META.data_end)}` : "";
+  $("#side-foot").innerHTML = META ? `<span class="dot"></span>${S.lang==="hi"?"भाव":"Prices"} · ${fmtDate(META.data_end)}` : "";
   $(".brand-word").textContent = S.lang === "hi" ? "भाव" : "Bhav";
   document.title = S.lang === "hi" ? "भाव" : "Bhav";
 }
@@ -140,6 +142,7 @@ function vHome() {
         <div><strong>${S.lang==="hi"?"मोटर जाँच":"Motor check"}</strong><small>${S.lang==="hi"?"फ़ोटो, आवाज़ और कंपन":"Photo, sound and vibration"}</small></div>
         <span>›</span>
       </a>
+      <div id="replay"></div>
       <nav class="quick" style="--i:2">${QUICK.map(([k, ic, href]) => `<a href="${href}"><i style="background:${TOKENS.action[k]};color:${TOKENS.action[k]}"><span style="color:#fff;display:grid">${icon(ic, 26, 1.9)}</span></i>${t("home.quick_" + k)}</a>`).join("")}</nav>
       <div id="risk"></div>
       <div id="best-rows" style="--i:3"></div>
@@ -153,7 +156,7 @@ function vHome() {
   if (S.crop && S.district) loadBest();
 }
 function setupCard() {
-  return `<div class="pass" style="margin-bottom:6px">
+  return `<div class="pass welcome" style="margin-bottom:6px">${FURROWS}
     <div class="pass-top">${icon("leaf", 18, 2)}<span>${t("home.pass")}</span></div>
     <div class="pass-amt" style="font-size:30px;line-height:1.2">${t("home.setup_title")}</div>
     <p style="position:relative;margin:4px 0 16px;opacity:.9">${t("home.setup_body")}</p>
@@ -168,8 +171,7 @@ function sparkSvg(hist) {
   const last = pts.at(-1);
   return `<svg class="spark" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><path class="area" d="${d}L${W} ${Hh}L0 ${Hh}Z"/><path d="${d}" pathLength="1"/><circle cx="${last[0]}" cy="${last[1]}" r="3.5"/></svg>`;
 }
-const FURROWS = `<svg class="furrows" viewBox="0 0 400 120" preserveAspectRatio="none"><g stroke="#fff" stroke-width="1.4" fill="none">
-  <path d="M290 0 L-60 120"/><path d="M290 0 L80 120"/><path d="M290 0 L230 120"/><path d="M290 0 L380 120"/><path d="M290 0 L520 120"/></g></svg>`;
+const FURROWS = `<div class="farm-art" aria-hidden="true">${landscape()}</div>`;
 async function loadBest() {
   try {
     const [c, p] = await Promise.all([
@@ -202,6 +204,7 @@ async function loadBest() {
       };
       input.oninput();
     }
+    renderReplay($("#replay"),c.commodity,p?.history,c.data_end,c.qty,S.lang==="hi");
     const risk=downside(c.commodity,p?.history,c.data_end);
     if($("#risk")){
       $("#risk").innerHTML=`<details class="risk"><summary>${S.lang==="hi"?"ज़िले के भाव का जोखिम":"District price risk"} · ${risk?risk.percent+"%":"—"} ${S.lang==="hi"?"पुराने मामले":"historical rate"}</summary><p></p></details>`;
@@ -419,7 +422,7 @@ function vWhatsapp() {
   const base = location.origin;
   page(t("wa.title"), t("wa.sub"), `<div class="wa-wrap">
     <div class="wa">
-      <div class="wa-head"><img src="/static/brand/mark.svg" alt=""><div><b>${S.lang === "hi" ? "भाव" : "Bhav"}</b><small id="wa-mem">${t("common.live")}</small></div></div>
+      <div class="wa-head"><img src="/static/brand/mark.svg" alt=""><div><b>${S.lang === "hi" ? "भाव" : "Bhav"}</b><small id="wa-mem">${S.lang==="hi"?"भाव":"Prices"}</small></div></div>
       <div class="wa-body" id="wa-body"></div>
       <div class="wa-quick">${WA_QUICK[S.lang].map(q => `<button type="button" data-action="waq" data-v="${esc(q)}">${esc(q)}</button>`).join("")}</div>
       <form class="wa-in" id="wa-form" autocomplete="off"><input id="wa-q" placeholder="${t("wa.placeholder")}">

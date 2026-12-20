@@ -147,7 +147,7 @@ export function Seg<T extends string>({ options, value, onChange, full }: { opti
 export function Stepper({ label, onDec, onInc }: { label: string; onDec: () => void; onInc: () => void }) {
   const { c } = useApp();
   const b = (icon: string, f: () => void) => (
-    <Pressable onPress={() => { Haptics.selectionAsync(); f(); }} style={{ width: 42, height: 32, alignItems: "center", justifyContent: "center" }}>
+    <Pressable accessibilityRole="button" accessibilityLabel={icon==="minus"?"−":"+"} onPress={() => { Haptics.selectionAsync(); f(); }} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
       <Icon name={icon} size={18} sw={2} />
     </Pressable>);
   return (
