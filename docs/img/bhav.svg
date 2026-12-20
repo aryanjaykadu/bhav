@@ -5,8 +5,8 @@
 <rect width="1280" height="410" fill="#022e2b"/>
 <svg xmlns="http://www.w3.org/2000/svg" x="480" y="-41" width="820" height="492" viewBox="0 0 500 300" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="skyB" x2="0" y2="1"><stop stop-color="#19545a"/><stop offset=".38" stop-color="#91b8a0"/><stop offset=".64" stop-color="#ffce80"/></linearGradient>
-    <linearGradient id="veilB"><stop stop-color="#022e2b"/><stop offset=".46" stop-color="#073632" stop-opacity=".91"/><stop offset="1" stop-color="#073632" stop-opacity="0"/></linearGradient>
+    <linearGradient id="skyB" x2="0" y2="1"><stop stop-color="#92C8C0"/><stop offset=".38" stop-color="#F9D5C0"/><stop offset=".64" stop-color="#FFE5A8"/></linearGradient>
+    <linearGradient id="veilB"><stop stop-color="#022e2b"/><stop offset=".51" stop-color="#073632" stop-opacity=".88"/><stop offset="1" stop-color="#073632" stop-opacity="0"/></linearGradient>
     <linearGradient id="fieldB" x2=".8" y2=".25"><stop stop-color="#24714e"/><stop offset="1" stop-color="#d6dc78"/></linearGradient>
     <radialGradient id="glowB"><stop stop-color="#fff1a3"/><stop offset="1" stop-color="#ffb559" stop-opacity="0"/></radialGradient>
   </defs>
@@ -19,19 +19,26 @@
   <path fill="#537f68" d="M0 135Q235 98 377 176Q421 144 500 149V300H0Z"/>
   <path fill="#2c6652" d="M0 189Q214 128 363 185Q423 175 500 151V300H0Z"/>
   <path fill="#e2ce75" d="M0 190Q268 207 500 164V300H0Z"/>
-  <path fill="#9eb553" d="M0 215Q263 183 500 183V300H0Z"/>
+  <path fill="#B8D58F" d="M0 215Q263 183 500 183V300H0Z"/>
   <g transform="translate(354 154)"><path fill="#fff0b7" d="M0 16L12 4l14 12v17H0Z"/><path fill="#cc8752" d="M26 16h31v17H26z"/><path fill="#97442f" d="M-5 18L11 1h33l18 17H24L11 6 0 18Z"/><path fill="#254438" d="M9 20h8v13H9zM33 21h6v7h-6zM46 21h6v7h-6z"/></g>
   <g transform="translate(302 185) scale(1)"><path fill="#133f33" d="M-2 3v-18h4V3z"/><path fill="#195240" d="M0-53C-7-45-16-5 0-6 15-7 7-44 0-53"/><path fill="#47804e" d="M0-53Q2-28 0-8Q15-8 0-53"/></g><g transform="translate(318 184) scale(0.75)"><path fill="#133f33" d="M-2 3v-18h4V3z"/><path fill="#195240" d="M0-53C-7-45-16-5 0-6 15-7 7-44 0-53"/><path fill="#47804e" d="M0-53Q2-28 0-8Q15-8 0-53"/></g><g transform="translate(280 193) scale(0.54)"><path fill="#133f33" d="M-2 3v-18h4V3z"/><path fill="#195240" d="M0-53C-7-45-16-5 0-6 15-7 7-44 0-53"/><path fill="#47804e" d="M0-53Q2-28 0-8Q15-8 0-53"/></g><g transform="translate(458 164) scale(1.22)"><path fill="#133f33" d="M-2 3v-18h4V3z"/><path fill="#195240" d="M0-53C-7-45-16-5 0-6 15-7 7-44 0-53"/><path fill="#47804e" d="M0-53Q2-28 0-8Q15-8 0-53"/></g><g transform="translate(477 164) scale(0.86)"><path fill="#133f33" d="M-2 3v-18h4V3z"/><path fill="#195240" d="M0-53C-7-45-16-5 0-6 15-7 7-44 0-53"/><path fill="#47804e" d="M0-53Q2-28 0-8Q15-8 0-53"/></g><g transform="translate(246 193) scale(0.68)"><path fill="#133f33" d="M-2 3v-18h4V3z"/><path fill="#195240" d="M0-53C-7-45-16-5 0-6 15-7 7-44 0-53"/><path fill="#47804e" d="M0-53Q2-28 0-8Q15-8 0-53"/></g>
   <path fill="url(#fieldB)" d="M0 231Q185 164 500 201V300H0Z"/>
   <path fill="#43814a" d="M0 188Q262 196 500 246V300H0Z"/>
   <path fill="#175842" d="M500 194Q245 220 110 300H500Z"/>
-  <path d="M500 196 Q340 218 136 300h22 Q356 218 500 198Z" fill="#afca60"/><path d="M500 201 Q357 224 175 300h22 Q372 224 500 203Z" fill="#69a550"/><path d="M500 206 Q374 230 214 300h22 Q388 230 500 208Z" fill="#afca60"/><path d="M500 211 Q391 236 253 300h22 Q404 236 500 213Z" fill="#69a550"/><path d="M500 216 Q408 242 292 300h22 Q420 242 500 218Z" fill="#afca60"/><path d="M500 221 Q425 248 331 300h22 Q436 248 500 223Z" fill="#69a550"/><path d="M500 226 Q442 254 370 300h22 Q452 254 500 228Z" fill="#afca60"/><path d="M500 231 Q459 260 409 300h22 Q468 260 500 233Z" fill="#69a550"/><path d="M500 236 Q476 266 448 300h22 Q484 266 500 238Z" fill="#afca60"/><path d="M500 241 Q493 272 487 300h22 Q500 272 500 243Z" fill="#69a550"/>
+  <path d="M500 196 Q340 218 136 300h22 Q356 218 500 198Z" fill="#B7E5AD"/><path d="M500 201 Q357 224 175 300h22 Q372 224 500 203Z" fill="#76C4A0"/><path d="M500 206 Q374 230 214 300h22 Q388 230 500 208Z" fill="#B7E5AD"/><path d="M500 211 Q391 236 253 300h22 Q404 236 500 213Z" fill="#76C4A0"/><path d="M500 216 Q408 242 292 300h22 Q420 242 500 218Z" fill="#B7E5AD"/><path d="M500 221 Q425 248 331 300h22 Q436 248 500 223Z" fill="#76C4A0"/><path d="M500 226 Q442 254 370 300h22 Q452 254 500 228Z" fill="#B7E5AD"/><path d="M500 231 Q459 260 409 300h22 Q468 260 500 233Z" fill="#76C4A0"/><path d="M500 236 Q476 266 448 300h22 Q484 266 500 238Z" fill="#B7E5AD"/><path d="M500 241 Q493 272 487 300h22 Q500 272 500 243Z" fill="#76C4A0"/>
   <path fill="#0c4737" d="M0 228Q150 205 385 300H0Z"/>
   <path fill="url(#veilB)" d="M0 0h500v300H0z"/>
   </svg>
 <g font-family="Inter,Segoe UI,Arial,sans-serif">
-<circle cx="81" cy="76" r="7" fill="#c9f998"/>
-<text x="102" y="83" fill="#c9f998" font-weight="700" font-size="20" letter-spacing="4">UTTAR PRADESH  /  INDIA</text>
+<svg x="54" y="32" width="86" height="86" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="29" fill="#124940"/>
+    <g transform="">
+      <circle cx="64" cy="35" r="14" fill="#FFC59D"/>
+      <path d="M22 42C43 41 58 52 60 74C39 74 23 63 22 42Z" fill="#E4F5AE"/>
+      <path d="M68 74C69 52 86 38 108 38C105 60 91 73 68 74Z" fill="#90E1BD"/>
+      <path d="M25 76Q50 76 76 103Q41 110 25 76Z" fill="#90E1BD"/>
+      <path d="M64 83Q80 72 104 73Q98 90 84 99Z" fill="#FDF5DE"/>
+    </g></svg>
+<text x="158" y="83" fill="#c9f998" font-weight="700" font-size="20" letter-spacing="4">UTTAR PRADESH  /  INDIA</text>
 <text x="68" y="222" fill="white" font-size="132" font-weight="750" letter-spacing="-6">Bhav</text>
 <text x="416" y="220" fill="#d4f3ba" font-size="86" font-weight="600">भाव</text>
 <text x="75" y="302" fill="white" font-size="38" font-weight="600" letter-spacing="-1">What will I take home?</text>

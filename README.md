@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home"><b>Try in English</b></a>　·　
   <a href="https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=hi&q=50#home"><b>हिंदी में देखें</b></a>　·　
-  <a href="https://github.com/aryanjaykadu/bhav/releases/tag/harvest-20261220"><b>Download the apps</b></a>　·　
+  <a href="https://github.com/aryanjaykadu/bhav/releases/tag/circle-20261220"><b>Download the apps</b></a>　·　
   <a href="submission/JURY.md">Demo script</a>
 </p>
 
@@ -27,9 +27,9 @@ A potato farmer in Kannauj has 50 quintals ready to sell. A buyer in Jalalabad o
 The local estimate is ₹31,172. This example uses the **20 December 2026** snapshot. These are estimated outcomes. Confirm the actual bid, crop grade and truck rate before travelling.
 
 <p align="center">
-  <img src="docs/img/ios-start.png" width="30%" alt="Bhav first run on iOS Simulator, in Hindi">
-  <img src="docs/img/android-deal.png" width="30%" alt="Android market comparison in airplane mode">
-  <img src="docs/img/android-replay.png" width="30%" alt="Historical replay with a ₹1,000 loss limit">
+  <img src="docs/img/android-deal.png" width="30%" alt="Bhav in Hindi on Android in airplane mode">
+  <img src="docs/img/android-circle.png" width="30%" alt="Farmer circle with example crop listings">
+  <img src="docs/img/android-watch.png" width="30%" alt="Unusual price warning in a new potato listing">
 </p>
 
 ## What if she waits a week?
@@ -40,17 +40,26 @@ The local estimate is ₹31,172. This example uses the **20 December 2026** snap
 
 The phone searches 4,310 archived cases without calling a server. In a later test period, 462 of 5,435 matched outcomes were worse than all nine examples. Future losses can exceed the limit. [See the method, coverage and limitations](docs/REPLAY.md).
 
+## Farmer circle
+
+[Browse the marketplace](https://aryanjaykadu.github.io/bhav-live/?lang=en#circle) or [try a two-person negotiation](docs/CIRCLE.md). Post a crop, price and quantity. Filter by district. A seller can shortlist a private bid and a buyer can withdraw it. Listings expire after seven days.
+
+The public demo shows examples and saves personal drafts. A shared board needs a connected Bhav server. There is no payment or fulfilment service.
+
+**Try a price typo.** Start a potato listing for Kannauj and type ₹9,900 per quintal. The saved district median is ₹675. Bhav flags the difference and asks you to check the units and grade. On Home, changing the buyer’s bid to ₹760 replaces the historical alert with a trip warning.
+
 ## Try it in airplane mode
 
 | Tool | What to try | How it works |
 |---|---|---|
 | [Market comparison](docs/FIELD.md) | Change the buyer’s bid | Recalculate the break-even price and net proceeds |
 | [Price replay](docs/REPLAY.md) | Change the quantity held and the loss limit | Find historical neighbours and replay actual percentage changes |
+| [Farmer circle](docs/CIRCLE.md) | Draft a listing and check the price | Compare with recent district medians and share text when ready |
 | [Motor check](docs/MOTOR.md) | Confirm a part photo and try a simulated change | Match a saved view, then compare audio and floor vibration with a reference |
 
 Motor check is experimental. First-time shape suggestions use synthetic training data. Confirm the part yourself. A comparison cannot identify a failed component or certify safety.
 
-[Download the field preview](https://github.com/aryanjaykadu/bhav/releases/tag/harvest-20261220). The Android APK uses a development signature. The iOS package needs Apple Silicon and iOS Simulator. The HTML demo runs from a local file. The connected server adds updated data, slip reading and configured phone channels.
+[Download the field preview](https://github.com/aryanjaykadu/bhav/releases/tag/circle-20261220). The Android APK uses a development signature. The iOS package needs Apple Silicon and iOS Simulator. The HTML demo runs from a local file. The connected server adds updated data, slip reading and configured phone channels.
 
 ## Run locally
 
@@ -150,7 +159,7 @@ BHAV_DISABLE_LLM=1         # force offline rules (bad venue Wi-Fi)
 
 ## 2 · Field app for Android and iOS
 
-[Download the Android preview and offline laptop demo](https://github.com/aryanjaykadu/bhav/releases/tag/harvest-20261220). The APK is a development-signed hackathon preview for ARM Android devices. The laptop demo runs as one local HTML file. Both use the 20 December 2026 snapshot.
+[Download the Android preview and offline laptop demo](https://github.com/aryanjaykadu/bhav/releases/tag/circle-20261220). The APK is a development-signed hackathon preview for ARM Android devices. The laptop demo runs as one local HTML file. Both use the 20 December 2026 snapshot.
 
 Keep the server setting blank for offline use. Enter a trusted HTTPS backend in Settings for fresh market data and slip photos. The field app requires a native build because Expo Go lacks its audio module.
 

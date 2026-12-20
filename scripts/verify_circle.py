@@ -1,0 +1,76 @@
+"""Optional two-browser smoke test. Run from the repo root with Playwright Chromium."""
+import os
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from urllib.request import urlopen
+
+from playwright.sync_api import sync_playwright
+
+
+def check(url):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        try:
+            seller, buyer = [browser.new_page(viewport={"width": 375, "height": 820}) for _ in range(2)]
+            for page in (seller, buyer):
+                page.route("https://**/*", lambda route: route.abort())
+                page.set_default_timeout(12000)
+            seller.goto(url)
+            seller.click(".post-toggle")
+            seller.fill("[name=qty]", "22")
+            seller.fill("[name=price]", "765")
+            seller.click("#lotForm button")
+            seller.wait_for_selector("[data-op=close]")
+            buyer.goto(url)
+            buyer.fill("[data-lot] input", "710")
+            buyer.click("[data-op=reply]")
+            buyer.wait_for_selector("[data-op=withdraw]")
+            seller.click("#refreshLots")
+            seller.click("[data-op=select]")
+            seller.wait_for_selector('[data-op=select]:has-text("Shortlisted")')
+            buyer.click("#refreshLots")
+            buyer.wait_for_selector('article b:has-text("Shortlisted")')
+            buyer.click("[data-op=withdraw]")
+            buyer.wait_for_selector("[data-op=reply]")
+            seller.once("dialog", lambda dialog: dialog.accept())
+            seller.click("[data-op=close]")
+            seller.wait_for_selector("[data-op=close]", state="detached")
+            buyer.click("#refreshLots")
+            buyer.wait_for_selector("[data-lot]", state="detached")
+            print("Farmer circle passed across two browser contexts.")
+        finally:
+            browser.close()
+
+
+def main():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    base = f"http://127.0.0.1:{port}"
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, BHAV_STATE_DIR=tmp, BHAV_AS_OF="data", BHAV_REFRESH_HOURS="0",
+                   BHAV_DISABLE_LLM="1")
+        process = subprocess.Popen([sys.executable, "-m", "uvicorn", "app.main:app",
+                                    "--host", "127.0.0.1", "--port", str(port)], env=env)
+        try:
+            for _ in range(120):
+                if process.poll() is not None:
+                    raise RuntimeError("Bhav server stopped during startup")
+                try:
+                    with urlopen(base + "/healthz", timeout=3):
+                        break
+                except OSError:
+                    time.sleep(1)
+            else:
+                raise TimeoutError("Bhav server failed to start")
+            check(base + "/?lang=en&d=Kannuj&c=Potato#circle")
+        finally:
+            process.terminate()
+            process.wait(timeout=20)
+
+
+if __name__ == "__main__":
+    main()

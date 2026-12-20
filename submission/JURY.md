@@ -28,11 +28,15 @@ Before she spends money on a truck, she can call back and say, **सात स�
 
 ## Rehearse the handoff
 
-1. For a laptop without Wi-Fi, download the [single-file demo](https://github.com/aryanjaykadu/bhav/releases/download/harvest-20261220/Bhav-Offline.html) and open it in a desktop browser. For the full app, start with the prepared web link. Use the default 2% commission, 1% fee and ₹8 labour per quintal. For the native demo select Kannauj, Potato and 50 quintals. Leave Server blank to use the saved data. Test airplane mode on the installed app. GitHub Pages needs a connection to load.
+1. For a laptop without Wi-Fi, download the [single-file demo](https://github.com/aryanjaykadu/bhav/releases/download/circle-20261220/Bhav-Offline.html) and open it in a desktop browser. For the full app, start with the prepared web link. Use the default 2% commission, 1% fee and ₹8 labour per quintal. For the native demo select Kannauj, Potato and 50 quintals. Leave Server blank to use the saved data. Test airplane mode on the installed app. GitHub Pages needs a connection to load.
 2. Ask for a bid, then use ₹760 to show the reversal. A ₹10 change moves estimated net proceeds by ₹485. This compares two markets, with all other costs fixed. Confirm grade, rates and freight before travel.
 3. Open What if I wait a week? Set the loss limit to ₹1,250. Show the ten-quintal result and expand the nine historical weeks. [Review the calculation](../docs/REPLAY.md). Then open District price risk. The example uses Kannauj potato reports through 19 December 2026. The model groups records across crops and districts. Its group had 783 declines in 3,480 training examples. A later snapshot may produce different results.
 4. Open Motor check in airplane mode in the Android app. Select Photo and choose synthetic-housing.jpg from the demo pack. Confirm Finned motor case, scan the same image again to show Saved view and tap Try simulated change. Explain that the sample is synthetic, the phone learned a view and the mechanic makes the diagnosis. [Evidence and limitations](../docs/MOTOR.md). Use the labelled simulation in a noisy hall. On the web, steady gives 0 and changed gives 51. These are distances, never probabilities. For a live test use a steady, safely enclosed fan at a fixed distance. Never put a phone on machinery. If the app rejects the signal, explain the refusal. Avoid recording people.
 5. If asked about access, show Hindi mode or a spoken response. A basic phone still needs the separately configured phone service. The microphone feature needs a compatible smartphone.
+
+## Optional marketplace demonstration
+
+Open **Farmer circle**. Create a selling post for 22 quintals of potatoes in Kannauj. Enter ₹9,900/q to trigger the unusual price message, then correct it to ₹765/q. In the offline demo, save the draft and show My activity. Make clear that nobody else receives it. With [two connected sessions](../docs/CIRCLE.md), demonstrate a private price reply and shortlist it. No payment is involved.
 
 ## Questions to expect
 
