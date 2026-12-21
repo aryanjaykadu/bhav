@@ -60,6 +60,10 @@ python ml/verify_replay.py
 
 [Automated checks](https://github.com/aryanjaykadu/bhav/actions/workflows/server.yml) · [Simulator check](https://github.com/aryanjaykadu/bhav/actions/workflows/field-preview.yml) · [Build and deployment](../docs/DEVELOPMENT.md) · [Presentation notes](JURY.md)
 
+## Mentorship
+
+**Finance Mentor** — Ajay Gangadhar Kadu, CVO, PNB
+
 ## Earlier materials
 
 The [Round 1 deck](https://github.com/aryanjaykadu/bhav/blob/main/submission/adaptics/Bhav_Adaptics_Round1.pdf), [overview](https://github.com/aryanjaykadu/bhav/blob/main/submission/Bhav_onepager.pdf) and [Android recording](https://github.com/aryanjaykadu/bhav/blob/main/submission/Bhav_android_demo_720.mp4) document an earlier version. The interactive walkthrough above reflects the current field preview.

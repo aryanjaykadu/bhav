@@ -76,4 +76,8 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 [Reproduce the checks](submission/README.md#reproduce-the-checks) · [Architecture and setup](docs/DEVELOPMENT.md) · [Model code](ml/) · [Data sources](docs/DEVELOPMENT.md#data-sources) · [Pilot economics](docs/COMMERCIAL_PLAN.md)
 
+## Mentorship
+
+**Finance Mentor** — Ajay Gangadhar Kadu, CVO, PNB
+
 <sub>Built with React Native, Expo, FastAPI and Agmarknet data. Development included AI-assisted implementation, testing and documentation.</sub>
