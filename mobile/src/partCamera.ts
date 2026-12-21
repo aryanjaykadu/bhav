@@ -3,6 +3,7 @@ import { File, Paths } from "expo-file-system";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import * as Picker from "expo-image-picker";
 import { decode } from "jpeg-js";
+import { readBulletinQR } from "../../static/js/village";
 import { identify } from "../../static/js/parts";
 
 function discardCache(uri:string){
@@ -39,5 +40,24 @@ export async function scanPart(camera:boolean,templates:Record<string,number[]>,
         }finally{discardCache(jpeg.uri);}
       }finally{thumb.release();}
     }finally{crop.release();source.release();}
+  }finally{ctx.release();discardCache(uri);}
+}
+
+export async function scanVillageQR(camera:boolean){
+  const options:Picker.ImagePickerOptions={mediaTypes:["images"],exif:false};
+  if(camera&&!(await Picker.requestCameraPermissionsAsync()).granted)throw Error("permission");
+  const picked=await (camera?Picker.launchCameraAsync(options):Picker.launchImageLibraryAsync(options));
+  if(picked.canceled)return null;
+  const {uri}=picked.assets[0];
+  const ctx=ImageManipulator.manipulate(uri,{maxWidth:1024,maxHeight:1024});
+  try{
+    const image=await ctx.renderAsync();
+    try{
+      const photo=await image.saveAsync({format:SaveFormat.JPEG,compress:.95,base64:true});
+      try{
+        const decoded=decode(toByteArray(photo.base64!),{useTArray:true,maxResolutionInMP:2,maxMemoryUsageInMB:24});
+        return readBulletinQR(decoded.data,decoded.width,decoded.height);
+      }finally{discardCache(photo.uri);}
+    }finally{image.release();}
   }finally{ctx.release();discardCache(uri);}
 }

@@ -4,10 +4,18 @@
   <a href="https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home"><img alt="Launch demo in English" width="176" src="docs/img/launch.svg"></a>
   <a href="https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=hi&q=50#home"><img alt="हिंदी में देखें" width="148" src="docs/img/hindi.svg"></a>
   <a href="submission/README.md"><img alt="90-second walkthrough" width="192" src="docs/img/guide.svg"></a>
-  <a href="https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.0.1/Bhav-Evaluation.zip"><img alt="Download evaluation ZIP" width="166" src="docs/img/kit.svg"></a>
+  <a href="https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.1/Bhav-Evaluation.zip"><img alt="Download evaluation ZIP" width="166" src="docs/img/kit.svg"></a>
 </p>
 
 **Bhav helps farmers in Uttar Pradesh decide where to sell and what price to accept.** It compares take-home pay after transport, labour and market fees. The Hindi and English field app works offline using saved reports.
+
+## New in Bhav 3.1 · Village hub
+
+[Try the Village hub](https://aryanjaykadu.github.io/bhav-live/?lang=en&d=Kannuj&c=Potato#village) · [गाँव साथी](https://aryanjaykadu.github.io/bhav-live/?lang=hi&d=Kannuj&c=Potato#village) · [How the tools work](docs/VILLAGE.md)
+
+- **Village Mesh** exchanges anonymous crop bulletins through a QR photo or a portable text packet. Imported bulletins can be forwarded.
+- **Collection optimizer** plans capacity-constrained truck trips, compares estimated costs with separate deliveries and allocates freight by weight. The default four-point example saves ₹999.
+- **Financial Copilot** converts short Hindi and English transaction phrases into records for review and calculates cash, expected funding gaps and per-quintal costs. Bring a mesh sale into the collection planner and send the calculated freight to the ledger for confirmation.
 
 ## Bhav 3.0 · Would you accept a profitable deal that costs one farmer money?
 
@@ -63,7 +71,7 @@ These tests cover one historical period. They do not establish farmer income gai
 
 ## Run Bhav
 
-**No installation needed** · [Download the offline HTML](https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.0.1/Bhav-Offline.html) and open it in a browser. The [Android and iOS previews](https://github.com/aryanjaykadu/bhav/releases/tag/bhav-3.0.1) include a development-signed APK and an Apple Silicon iOS Simulator build.
+**No installation needed** · [Download the offline HTML](https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.1/Bhav-Offline.html) and open it in a browser. The [Android and iOS previews](https://github.com/aryanjaykadu/bhav/releases/tag/bhav-3.1) include a development-signed APK and an Apple Silicon iOS Simulator build.
 
 **Local server** · From the repository root, run the following commands and open [localhost](http://127.0.0.1:8000).
 

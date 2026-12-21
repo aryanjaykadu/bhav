@@ -503,3 +503,15 @@ code.url{font:500 13px ui-monospace,Menlo,monospace;background:var(--fill);paddi
  :root:not([data-motion=reduce]) .pilot-hero:active{transform:scale(.985)}
  :root:not([data-motion=reduce]) .pilot-nav button{transition:background .2s,color .2s}
 }
+
+.village-link{background:linear-gradient(125deg,#f8e4c7,#f1e9ff);color:#553622}
+.village-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.village label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.village input,.village select,.village textarea{width:100%;min-width:0;padding:12px;border-radius:15px;border:1px solid #819d954d;color:var(--label,#183E38);background:var(--surface,#fff);font:inherit}
+.village textarea{min-height:108px;resize:vertical}
+.village button{margin:5px 4px 5px 0}
+.village-packet{margin-top:12px}
+.village article{overflow-wrap:anywhere}
+
+.village-qr{background:white;color:#173D35;border-radius:20px;padding:14px;max-width:360px;margin:14px auto;text-align:center}
+.village-qr svg{display:block;width:100%;height:auto;aspect-ratio:1}

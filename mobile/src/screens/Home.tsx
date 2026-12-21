@@ -149,6 +149,12 @@ export default function Home({ onAsk, onGo }: { onAsk: (q: string) => void; onGo
       {!ready&&!s.server&&<Tap style={{alignItems:"center",justifyContent:"center",minHeight:48}} onPress={()=>set({district:"Kannuj",crop:"Potato",qty:50})}>
         <Txt v="subhead" weight={600} color={c.accent}>{hi?"उदाहरण चुनें · कन्नौज, 50 क्विंटल आलू":"Use example · Kannauj, 50 q of potatoes"}  ↗</Txt>
       </Tap>}
+      <Tap onPress={()=>router.push("/village")} style={{borderRadius:25,overflow:"hidden",marginTop:14}}>
+        <LinearGradient colors={["#F8E5CA","#F1E9FF"]} style={{padding:20,gap:6}}>
+          <Txt v="title2" weight={700} color="#553622">{hi?"गाँव साथी":"Village hub"} ↗</Txt>
+          <Txt v="subhead" color="#5E4C43">{hi?"गाँव नेटवर्क · ढुलाई · हिसाब":"Village Mesh · Route planning · Financial Copilot"}</Txt>
+        </LinearGradient>
+      </Tap>
       <Tap onPress={()=>router.push("/farm")} style={{borderRadius:25,overflow:"hidden",marginTop:14}}>
         <LinearGradient colors={["#D2F3E6","#DFEAFF"]} style={{padding:20,gap:6}}>
           <Txt v="footnote" weight={700} color="#236456">BHAV   /   3.0</Txt>
