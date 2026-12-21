@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {newBulletin,meshPacket,mergePacket,visibleMesh,routeDefaults,routeWithBulletin,optimizeRoutes,parseLedger,newLedger,financeDefaults,financeSummary,loadVillage,bulletinQR} from "../static/js/village.js";
+import {newBulletin,meshPacket,meshPackets,mergePacket,visibleMesh,routeDefaults,roadRouteDefaults,routeWithBulletin,optimizeRoutes,parseLedger,newLedger,financeDefaults,financeSummary,loadVillage,bulletinQR} from "../static/js/village.js";
 
 const now=1700000000000;
 const bulletin={side:"sell",crop:"Potato",district:"Kannuj",qty:"20",price:"800"};
@@ -19,6 +19,10 @@ test("village packets forward offline, deduplicate and expire",()=>{
   assert.throws(()=>mergePacket([],packet.replace('"price":800','"price":0'),now),/packet/);
   assert.throws(()=>newBulletin({...bulletin,qty:"0"},now));
   assert.match(bulletinQR(record,now),/<svg/);
+  const rows=Array.from({length:45},(_,i)=>newBulletin({...bulletin,qty:String(i+1)},now+i));
+  const forwarded=meshPackets(rows,now+45).reduce((board,packet)=>mergePacket(board,packet,now+45).rows,[]);
+  assert.equal(forwarded.length,45);
+  assert.ok(meshPackets(rows,now+45).every(packet=>JSON.parse(packet.split("\n")[1]).records.length<=20));
 });
 test("optimizer satisfies capacity and conserves charges",()=>{
   const result=optimizeRoutes(routeDefaults);
@@ -50,4 +54,16 @@ test("reviewed ledger recognizes Devanagari numbers and rejects ambiguity",()=>{
   assert.deepEqual([plan.income,plan.expenses,plan.balance,plan.projected,plan.breakEven,plan.gap],[12000,850,16150,13150,97,0]);
   assert.equal(financeSummary(rows,{...financeDefaults,yieldQty:"0"}),null);
   assert.equal(loadVillage({mesh:"bad",ledger:rows,route:null},now).ledger.length,2);
+});
+
+test("real Kannauj road graph produces capacity-constrained directed trips",()=>{
+  const p=optimizeRoutes(roadRouteDefaults);
+  assert.equal(p.mode,"road");
+  assert.equal(p.cost,1066);
+  assert.equal(p.saving,792);
+  assert.equal(p.trips.length,2);
+  assert.ok(p.trips.every(r=>r.qty===45&&r.roadPoints.length>2));
+  assert.match(p.roadSvg,/<polyline/);
+  assert.equal(p.accessMeters,0);
+  assert.equal(optimizeRoutes({...roadRouteDefaults,depotLat:"28"}),null);
 });

@@ -1,8 +1,8 @@
 # Bhav evaluation guide
 
-[Open in English](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home) · [हिंदी में खोलें](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=hi&q=50#home) · [Offline demo](https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.1/Bhav-Offline.html) · [Source](../README.md)
+[Open in English](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home) · [हिंदी में खोलें](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=hi&q=50#home) · [Offline demo](https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.2/Bhav-Offline.html) · [Source](../README.md)
 
-**Bhav 3.1 village demo** · [Open Village hub](https://aryanjaykadu.github.io/bhav-live/?lang=en&d=Kannuj&c=Potato#village). Create a bulletin and show its QR. Another device can import the QR while offline, forward it, and add the quantity to a collection plan. Use the default four points to show ₹999 estimated freight savings and open the Financial Copilot with the calculated cost. [Village hub details](../docs/VILLAGE.md).
+**Bhav 3.2 village demo** · [Open Village hub](https://aryanjaykadu.github.io/bhav-live/?lang=en&d=Kannuj&c=Potato#village). Create a bulletin and show its QR. Another device can import the QR while offline, forward it, and add the quantity to a collection plan. Load the Kannauj road example to show ₹792 estimated freight savings on mapped roads and open the Financial Copilot with the calculated cost. [Village hub details](../docs/VILLAGE.md).
 
 **Bhav 3.0 opening demo** · [Open Group in Farm Autopilot](https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en#farm), select **Group** and lower ₹830 to ₹810. The group gains ₹350 but B loses ₹175. Bhav suggests ₹815 so every member covers their local alternative. [See the assumptions and other tools](../docs/FARM.md).
 
@@ -44,7 +44,7 @@ Three numbers in this example answer different questions. **₹900** is the dest
 
 ### Offline and connected modes
 
-Download the HTML file and open it locally for an English presentation without Wi-Fi. The [Android preview](https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.1/Bhav-3.apk) also works in airplane mode. The [iOS package](https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.1/Bhav-3-iOS.zip) is for Apple Silicon **iOS Simulator**. Physical iPhones need a signed build.
+Download the HTML file and open it locally for an English presentation without Wi-Fi. The [Android preview](https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.2/Bhav-3.apk) also works in airplane mode. The [iOS package](https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.2/Bhav-3-iOS.zip) is for Apple Silicon **iOS Simulator**. Physical iPhones need a signed build.
 
 The browser demo uses precomputed comparisons for 25, 50, 100 and 200 quintals. The native app calculates estimates from its bundled data. Shared marketplace activity, slip photo processing and live data updates need the corresponding server configuration. A shortlist indicates interest only. No money changes hands.
 

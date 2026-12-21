@@ -1,5 +1,7 @@
 # Bhav 3.1 · Village hub
 
+For Bluetooth discovery, authenticated nearby exchange and real road routing in 3.2, see [Nearby Mesh and offline roads](NEARBY_ROADS.md).
+
 [Open the English demo](https://aryanjaykadu.github.io/bhav-live/?lang=en&d=Kannuj&c=Potato#village) · [हिन्दी](https://aryanjaykadu.github.io/bhav-live/?lang=hi&d=Kannuj&c=Potato#village)
 
 ## Village Mesh

@@ -1,3 +1,4 @@
+import {roadMatrix,roadSketch,packDepot} from "./roads.js";
 import qrGenerator from "./vendor/qrcode.js";
 import qrRead from "./vendor/jsqr.js";
 
@@ -6,8 +7,8 @@ import qrRead from "./vendor/jsqr.js";
 export const villageDefaults={mesh:[],ledger:[]};
 export const MESH_TTL=7*86400000;
 /** @typedef {{id:string,side:string,crop:string,district:string,qty:number,price:number,created:number}} Bulletin */
-/** @typedef {{name:string,x:number,y:number,qty:number}} RouteStop */
-/** @typedef {{path:RouteStop[],km:number,qty:number,cost:number}} Trip */
+/** @typedef {{name:string,x:number,y:number,qty:number,index:number}} RouteStop */
+/** @typedef {{path:RouteStop[],km:number,qty:number,cost:number,roadPoints?:number[][]}} Trip */
 /** @typedef {{cost:number,trips:Trip[]}} RoutePlan */
 const LIMIT=100, PREFIX="BHAV-MESH/1\n";
 const whole=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -31,6 +32,11 @@ export function newBulletin(fields,now=Date.now()){
   const entry=meshRecord({...fields,id:recordId(now),created:now,qty:number(fields.qty),price:number(fields.price)},now);
   if(!entry)throw Error("invalid");
   return entry;
+}
+export function meshPackets(rows,now=Date.now()){
+  const active=activeMesh(rows,now),packets=[];
+  for(let offset=0;offset<active.length;offset+=20)packets.push(PREFIX+JSON.stringify({records:active.slice(offset,offset+20)}));
+  return packets;
 }
 export function meshPacket(rows,now=Date.now()){
   return PREFIX+JSON.stringify({records:activeMesh(rows,now).slice(0,20)});
@@ -73,9 +79,13 @@ export function readBulletinQR(rgba,width,height){
 
 // Small exact capacitated route optimizer. Coordinates are local road-distance
 // estimates on a 2D grid in km; the user can adjust the road multiplier.
-export const routeDefaults={capacity:"60",perKm:"24",dispatch:"300",factor:"120",stops:[
+export const routeDefaults={mode:"estimate",packId:"kannauj",depotLat:"27.05538",depotLon:"79.91631",capacity:"60",perKm:"24",dispatch:"300",factor:"120",stops:[
   {name:"A",x:"4",y:"1",qty:"20"},{name:"B",x:"5",y:"4",qty:"25"},
   {name:"C",x:"-3",y:"2",qty:"30"},{name:"D",x:"-5",y:"1",qty:"15"}]};
+export const roadRouteDefaults={...routeDefaults,mode:"road",stops:[
+  {name:"A",x:"27.0582",y:"79.93055",qty:"20"},{name:"B",x:"27.03947",y:"79.92096",qty:"25"},
+  {name:"C",x:"27.07316",y:"79.88437",qty:"30"},{name:"D",x:"27.06249",y:"79.86594",qty:"15"}]};
+const decimal=v=>/^-?\d+(?:\.\d+)?$/.test(String(v))?Number(v):NaN;
 const signed=v=>/^-?\d+$/.test(String(v))?Number(v):NaN;
 export function routeWithBulletin(route,record){
   if(record?.side!=="sell"||!whole(record.qty,1,10000)||route.stops.length>=6)throw Error("route");
@@ -83,14 +93,23 @@ export function routeWithBulletin(route,record){
   if(route.stops.some(s=>s.name===name))throw Error("duplicate");
   return {...route,stops:[...route.stops,{name,x:"",y:"",qty:String(record.qty)}]};
 }
-export function optimizeRoutes(input){
+export function routeForPack(route,pack){
+  const [lat,lon]=packDepot(pack);
+  return {...route,mode:"road",packId:"custom",depotLat:String(lat),depotLon:String(lon),stops:route.stops.map(s=>({...s,x:"",y:""}))};
+}
+/** @param {any} input @param {any} [pack] */
+export function optimizeRoutes(input,pack=undefined){
   const cap=number(input.capacity),perKm=number(input.perKm),dispatch=number(input.dispatch),factor=number(input.factor);
   if(!whole(cap,1,10000)||!whole(perKm,1,10000)||!whole(dispatch,0,100000)||!whole(factor,100,300)||
     !Array.isArray(input.stops)||input.stops.length<1||input.stops.length>6)return null;
-  const stops=input.stops.map(s=>({name:s.name,x:signed(s.x),y:signed(s.y),qty:number(s.qty)})).filter(s=>s.qty!==0);
-  if(!stops.length||new Set(stops.map(s=>s.name)).size!==stops.length||stops.some(s=>!text(s.name,20)||!whole(s.x,-100,100)||!whole(s.y,-100,100)||!whole(s.qty,1,cap)))return null;
-  const origin={x:0,y:0},n=stops.length,full=(1<<n)-1;
-  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)*factor/100;
+  const roadMode=input.mode==="road",parse=roadMode?decimal:signed;
+  const stops=input.stops.map(s=>({name:s.name,x:parse(s.x),y:parse(s.y),qty:number(s.qty)})).filter(s=>s.qty!==0).map((s,i)=>({...s,index:i+1}));
+  if(!stops.length||new Set(stops.map(s=>s.name)).size!==stops.length||stops.some(s=>!text(s.name,20)||!(roadMode?Number.isFinite(s.x)&&Number.isFinite(s.y):whole(s.x,-100,100)&&whole(s.y,-100,100))||!whole(s.qty,1,cap)))return null;
+  const origin={x:roadMode?decimal(input.depotLat):0,y:roadMode?decimal(input.depotLon):0,index:0},n=stops.length,full=(1<<n)-1;
+  if(roadMode&&input.packId==="custom"&&!pack)return null;
+  const roads=roadMode?roadMatrix([origin,...stops].map(s=>({lat:s.x,lon:s.y})),input.packId==="custom"?pack:undefined):null;
+  if(roadMode&&!roads)return null;
+  const distance=(a,b)=>roads?roads.distances[a.index][b.index]:Math.hypot(a.x-b.x,a.y-b.y)*factor/100;
   /** @type {(Trip|null)[]} */
   const plans=Array(full+1).fill(null);
   for(let mask=1;mask<=full;mask++){
@@ -138,7 +157,8 @@ export function optimizeRoutes(input){
     charged+=cost;
     return {name:s.name,cost};
   });
-  return {...best,standalone,saving:standalone-best.cost,shares,qty};
+  if(roads){for(const trip of best.trips){const order=[origin,...trip.path,origin];trip.roadPoints=order.slice(1).flatMap((p,i)=>roads.path(order[i].index,p.index));}}
+  return {...best,standalone,saving:standalone-best.cost,shares,qty,mode:roadMode?"road":"estimate",roadDate:roads?.date,roadSvg:roads?roadSketch(best.trips):"",accessMeters:roads?Math.round(Math.max(...roads.snaps.map(s=>s.access))):0};
 }
 
 // Ledger parser supports simple amount-first or amount-last Hindi/English
@@ -177,14 +197,15 @@ export function financeSummary(rows,fields){
   return {income,expenses,balance,projected,breakEven:Math.ceil(costs/yieldQty),gap:Math.max(0,-projected)};
 }
 export const financeDefaults={cash:"5000",due:"0",future:"4000",yieldQty:"50"};
-export function loadVillage(value,now=Date.now()){
+/** @param {any} value @param {number} [now] @param {any} [pack] */
+export function loadVillage(value,now=Date.now(),pack=undefined){
   const defaults={mesh:[],ledger:[],route:JSON.parse(JSON.stringify(routeDefaults)),finance:{...financeDefaults}};
   if(!value||typeof value!=="object")return defaults;
   const mesh=Array.isArray(value.mesh)?activeMesh(value.mesh.slice(0,200),now):[];
   const ledger=Array.isArray(value.ledger)?value.ledger.slice(-500).filter(row=>row&&
     text(row.id,40)&&whole(row.created,0,now+300000)&&whole(row.amount,1,10000000)&&
     ["income","expense"].includes(row.kind)&&text(row.category,20)&&text(row.note,140)):[];
-  return {mesh,ledger,route: value.route&&optimizeRoutes(value.route)?value.route:defaults.route,
+  return {mesh,ledger,route: value.route&&optimizeRoutes(value.route,pack)?{...routeDefaults,...value.route}:defaults.route,
     finance:value.finance&&financeSummary(ledger,value.finance)?value.finance:defaults.finance};
 }
 export function villageText(hi){
@@ -204,6 +225,8 @@ export function villageText(hi){
     saved:t("Saved on this device","फ़ोन पर सेव हुआ"),imported:t("New bulletins imported","नई सूचनाएँ जुड़ीं"),
     cap:t("Truck capacity (q)","गाड़ी क्षमता (क्विंटल)"),km:t("₹ per km","₹ प्रति किमी"),dispatch:t("₹ per trip","₹ प्रति चक्कर"),factor:t("Road factor (%)","सड़क का गुणक (%)"),
     addStop:t("Add collection point","नई जगह जोड़ें"),stop:t("Collection point","माल उठाने की जगह"),name:t("Name","नाम"),x:t("East / west km","पूरब / पश्चिम किमी"),y:t("North / south km","उत्तर / दक्षिण किमी"),
+    importRoad:t("Import local road map","स्थानीय सड़क नक्शा जोड़ें"),customRoad:t("Use imported map","जोड़ा नक्शा इस्तेमाल करें"),roadMode:t("Kannauj road example","कन्नौज सड़क उदाहरण"),estimateMode:t("Distance estimate","दूरी का अनुमान"),roadNote:t("OpenStreetMap roads for the loaded local map. Latitude and longitude must be within 500 m of a mapped routable node. Off-road access is estimated; confirm truck restrictions and actual road conditions.","लोड किए क्षेत्र की OpenStreetMap सड़कें। अक्षांश व देशांतर सड़क के नोड से 500 मीटर के भीतर हों। सड़क तक की दूरी अनुमानित है; रास्ता पक्का करें।"),
+    depotLat:t("Depot latitude","केंद्र का अक्षांश"),depotLon:t("Depot longitude","केंद्र का देशांतर"),lat:t("Latitude","अक्षांश"),lon:t("Longitude","देशांतर"),roadError:t("No connected road path in the offline map. Check coordinates or reduce the stops.","ऑफ़लाइन नक्शे में रास्ता नहीं मिला। जगह जाँचें या कम करें।"),
     routeNote:t("Set collection coordinates relative to the depot; negative values mean west or south. Zero quantity removes a stop. Routes use estimated distances with a road factor, so confirm actual roads and access before dispatch.","केंद्र से जगह की दूरी भरें; ऋणात्मक संख्या पश्चिम या दक्षिण है। शून्य मात्रा से जगह हटेगी। असली सड़क व रास्ता पक्का करें।"),
     routeCost:t("Shared trips","साझे चक्कर"),separate:t("Separate trips","अलग चक्कर"),saving:t("Estimated saving","अनुमानित बचत"),shares:t("Cost share by weight","वज़न के अनुसार लागत"),
     cash:t("Starting cash ₹","शुरुआती नकद ₹"),due:t("Expected receipts ₹","अपेक्षित आमदनी ₹"),future:t("Upcoming costs ₹","आने वाला खर्च ₹"),yieldQty:t("Expected harvest (q)","अनुमानित उपज"),

@@ -9,7 +9,7 @@ def read(name):
 pack = json.loads(read("mobile/src/pack.json"))
 assert pack["meta"]["data_end"] == "2026-12-20", "Recheck the pitch numbers before using a new snapshot."
 history = [dict(date=d,price=p) for d,p in pack["history"]["Kannuj_Potato"]]
-modules = [read("static/js/"+name+".js") for name in ["field","village","village-ui","produce-model","farm","farm-ui","circle","pastel","circle-ui","landscape","replay-data","replay","replay-ui","risk-model","risk","part-model","parts","condition","motor"]]
+modules = [read("static/js/"+name+".js") for name in ["field","road-pack","roads","village","village-ui","produce-model","farm","farm-ui","circle","pastel","circle-ui","landscape","replay-data","replay","replay-ui","risk-model","risk","part-model","parts","condition","motor"]]
 qr_source = read("static/js/vendor/qrcode.js").replace("export const ", "const ").replace("export default qrcode;", "")
 qr_reader = read("static/js/vendor/jsqr.js").replace("export default jsQR;", "")
 qr_bundle = "const qrGenerator=(()=>{\n"+qr_source+"\nreturn qrcode;})();\nconst qrRead=(()=>{\n"+qr_reader+"\nreturn jsQR;})();\n"

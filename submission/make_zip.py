@@ -10,7 +10,7 @@ LIMIT = 20_000_000
 OUT = ROOT / "build/Bhav-Evaluation.zip"
 DIRECTORIES = (
     "app/", "static/", "ml/", "collectors/", "design/", "tests/", "scripts/",
-    "models/", "data/processed/", "mobile/src/", "mobile/assets/", "docs/", "ios/",
+    "models/", "data/processed/", "mobile/src/", "mobile/modules/", "mobile/assets/", "docs/", "ios/",
     ".github/workflows/",
 )
 FILES = {
@@ -29,7 +29,8 @@ What will I take home?
    Return Home.
 2. Select Try ₹760. A ₹6,390 advantage becomes a ₹400 shortfall.
 3. Set the loss limit to ₹1,250. See why 10 whole quintals fit all nine past examples.
-4. In Village hub, exchange a bulletin QR, calculate shared freight and review it in the ledger.
+4. In Village hub, exchange a bulletin QR, load the Kannauj road example, calculate shared freight and review it in the ledger.
+   Android nearby sharing uses the same private village phrase on both phones.
 5. In Farmer circle, start a new listing for 50 q of Kannauj potatoes at ₹800/q.
    Two example buyers cover 40 q for ₹32,575 before costs. Raise the price to ₹810.
 6. Enter ₹9,900/q to see the unit warning.
