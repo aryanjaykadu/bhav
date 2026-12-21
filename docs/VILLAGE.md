@@ -28,6 +28,12 @@ Starting cash plus received income less paid expenses gives cash balance. Expect
 
 The ledger is capped at 500 local rows. It is a cash planning tool and does not provide a formal audited account, lending decision, tax calculation or bank connection. The text parser and route optimizer are deterministic. They do not need a trained model or cloud service.
 
+## Android offline check
+
+<img src="img/village-finance-android.png" width="300" alt="Hindi financial copilot showing saved freight, remaining cash and funding gap in airplane mode">
+
+The signed ARM Android APK launched in airplane mode in 2.386 seconds on the available API 37 emulator. The emulator increased the requested 2 GB memory allocation to 4 GB (4,005,308 KiB reported by the guest). A QR captured from the browser was successfully imported through the Android photo picker. The Hindi route calculation showed ₹999 savings and transferred ₹1,309 freight into the ledger for review. Confirming changed cash to ₹3,691, projected a ₹309 funding gap and persisted after a force-stop and relaunch. Proportional process memory was 216,454 KiB after QR import and 236,890 KiB after the finance operation. Physical low-end device and actual phone-to-phone optical capture testing remain necessary.
+
 ## Reproduce the checks
 
 ```sh
@@ -37,4 +43,3 @@ python scripts/verify_village.py
 ```
 
 The browser check exchanges an actual QR image between isolated contexts with networking disabled, verifies replay deduplication and persistence, exercises the collection plan and confirms Hindi/English ledger entries. The public demo can be passed as an optional URL. This tests the software path rather than camera focus and physical proximity across different device models.
-

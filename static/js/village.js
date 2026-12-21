@@ -214,4 +214,3 @@ export function villageText(hi){
     read:t("Read summary","सार सुनें"),financeNote:t("Enter one cash transaction at a time. Use keyboard dictation if an offline voice pack is installed. Review the detected category and amount before saving. Expected receipts are a scenario; speech needs an installed system voice.","एक बार में एक नकद लेनदेन लिखें। ऑफ़लाइन वॉइस पैक हो तो कीबोर्ड से बोलें। सेव करने से पहले श्रेणी और राशि जाँचें। अपेक्षित आमदनी अनुमान है। सुनने के लिए फ़ोन की आवाज़ चाहिए।")
   };
 }
-

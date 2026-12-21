@@ -51,4 +51,3 @@ test("reviewed ledger recognizes Devanagari numbers and rejects ambiguity",()=>{
   assert.equal(financeSummary(rows,{...financeDefaults,yieldQty:"0"}),null);
   assert.equal(loadVillage({mesh:"bad",ledger:rows,route:null},now).ledger.length,2);
 });
-

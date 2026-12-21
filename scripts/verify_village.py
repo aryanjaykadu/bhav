@@ -67,4 +67,3 @@ if __name__=="__main__":
             verify(engine,Path("build/Bhav-Offline.html").resolve().as_uri(),True)
             if len(sys.argv)>1:
                 verify(engine,sys.argv[1],False)
-

@@ -127,4 +127,3 @@ export function villageScreen(root,settings){
   };
   draw();
 }
-
