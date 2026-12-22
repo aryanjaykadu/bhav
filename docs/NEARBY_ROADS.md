@@ -32,6 +32,17 @@ The app validates the file, limits its size to 1.5 MB and stores it locally. A c
 
 © OpenStreetMap contributors. The derived road graph in static/js/road-pack.js and exported JSON maps are distributed under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with [source attribution](https://www.openstreetmap.org/copyright). The application source and generated road data are separate.
 
+## Android verification
+
+<p align="center">
+  <img src="img/mesh-active-android.png" width="300" alt="Hindi nearby discovery running with zero connected peers">
+  <img src="img/road-result-android.png" width="300" alt="Hindi road routing result and OpenStreetMap route geometry">
+</p>
+
+The signed ARM Android APK was installed on an API 37 emulator with two virtual CPU cores. The emulator raised its requested 2 GB RAM allotment to 4 GB (4,007,036 KiB guest memory). Mobile data and Wi-Fi were disabled, and Bluetooth was enabled. The app requested and received the Android nearby permissions, successfully started advertising and discovery in low-power mode, and showed zero connected peers. Stopping the session produced the corresponding advertising/discovery shutdown events. The road screen rendered the ₹1,066 cost and ₹792 saving without internet. Proportional process memory measured 202,951 KiB during discovery and 226,768 KiB on the road results screen.
+
+The emulator does not establish two-device radio interoperability. Physical low-end phone tests, real pairing and packet delivery across two phones remain outstanding. The 3.2.1 build corrects the Wi-Fi state permission failure found during the earlier Android startup check.
+
 ## Reproduce
 
 ```sh
