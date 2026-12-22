@@ -106,7 +106,7 @@ BHAV_DISABLE_LLM=1         # force offline rules (bad venue Wi-Fi)
 
 ## 2 · Field app for Android and iOS
 
-[Download the Android preview and offline laptop demo](https://github.com/aryanjaykadu/bhav/releases/tag/bhav-3.2). The APK is a development-signed hackathon preview for ARM Android devices. The laptop demo runs as one local HTML file. Both use the 20 December 2026 snapshot.
+[Download the Android preview and offline laptop demo](https://github.com/aryanjaykadu/bhav/releases/tag/bhav-3.2.1). The APK is a development-signed hackathon preview for ARM Android devices. The laptop demo runs as one local HTML file. Both use the 20 December 2026 snapshot.
 
 Keep the server setting blank for offline use. Enter a trusted HTTPS backend in Settings for fresh market data and slip photos. The field app requires a native build because Expo Go lacks its audio module.
 

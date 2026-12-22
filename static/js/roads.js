@@ -132,4 +132,3 @@ export function roadSketch(trips){
   });
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220"><rect width="320" height="220" rx="18" fill="#e3f2e9"/>'+paths.join("")+'</svg>';
 }
-

@@ -4,7 +4,7 @@
   <a href="https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=en&q=50#home"><img alt="Launch demo in English" width="176" src="docs/img/launch.svg"></a>
   <a href="https://aryanjaykadu.github.io/bhav-live/?d=Kannuj&c=Potato&lang=hi&q=50#home"><img alt="हिंदी में देखें" width="148" src="docs/img/hindi.svg"></a>
   <a href="submission/README.md"><img alt="90-second walkthrough" width="192" src="docs/img/guide.svg"></a>
-  <a href="https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.2/Bhav-Evaluation.zip"><img alt="Download evaluation ZIP" width="166" src="docs/img/kit.svg"></a>
+  <a href="https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.2.1/Bhav-Evaluation.zip"><img alt="Download evaluation ZIP" width="166" src="docs/img/kit.svg"></a>
 </p>
 
 **Bhav helps farmers in Uttar Pradesh decide where to sell and what price to accept.** It compares take-home pay after transport, labour and market fees. The Hindi and English field app works offline using saved reports.
@@ -71,7 +71,7 @@ These tests cover one historical period. They do not establish farmer income gai
 
 ## Run Bhav
 
-**No installation needed** · [Download the offline HTML](https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.2/Bhav-Offline.html) and open it in a browser. The [Android and iOS previews](https://github.com/aryanjaykadu/bhav/releases/tag/bhav-3.2) include a development-signed APK and an Apple Silicon iOS Simulator build.
+**No installation needed** · [Download the offline HTML](https://github.com/aryanjaykadu/bhav/releases/download/bhav-3.2.1/Bhav-Offline.html) and open it in a browser. The [Android and iOS previews](https://github.com/aryanjaykadu/bhav/releases/tag/bhav-3.2.1) include a development-signed APK and an Apple Silicon iOS Simulator build.
 
 **Local server** · From the repository root, run the following commands and open [localhost](http://127.0.0.1:8000).
 

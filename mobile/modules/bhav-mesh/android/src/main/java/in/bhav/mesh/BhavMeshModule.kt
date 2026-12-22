@@ -70,11 +70,11 @@ class BhavMeshModule : Module() {
 
         fun start() {
             client.startAdvertising(name, serviceId, lifecycle,
-                AdvertisingOptions.Builder().setStrategy(Strategy.P2P_CLUSTER).build())
+                AdvertisingOptions.Builder().setStrategy(Strategy.P2P_CLUSTER).setLowPower(true).setDisruptiveUpgrade(false).build())
                 .addOnSuccessListener {
                     if (!current()) return@addOnSuccessListener
                     client.startDiscovery(serviceId, discovery,
-                        DiscoveryOptions.Builder().setStrategy(Strategy.P2P_CLUSTER).build())
+                        DiscoveryOptions.Builder().setStrategy(Strategy.P2P_CLUSTER).setLowPower(true).build())
                         .addOnSuccessListener { emit("running") }
                         .addOnFailureListener { fail("discovery_failed") }
                 }
@@ -87,7 +87,8 @@ class BhavMeshModule : Module() {
                 // One side initiates, whichever random session name sorts first.
                 if (name >= info.endpointName || !canConnect(id)) return
                 pending.add(id)
-                client.requestConnection(name, id, lifecycle)
+                client.requestConnection(name, id, lifecycle,
+                    ConnectionOptions.Builder().setLowPower(true).setDisruptiveUpgrade(false).build())
                     .addOnFailureListener { if (current()) disconnect(id) }
                 timeout(id)
             }
